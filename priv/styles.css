@@ -1,0 +1,182 @@
+/* Lucas Lemuth portfolio. Standalone CSS; no Readymag viewer or external imports.
+   Desktop positions are measured from the uploaded 1024px-wide artboards.
+   The original mobile layout was not saved; the mobile rules below are an adaptation.
+   Inter is used only when installed on the visitor's device. No font files are bundled. */
+:root {
+  color-scheme: light;
+  --paper: #e9eaec;
+  --ink: #0e0e0e;
+  --night: #090909;
+  --font: Inter, Arial, Helvetica, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+body.dialog-open { overflow: hidden; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .3em; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+img { max-width: 100%; }
+figure, p, h1, h2, h3 { margin: 0; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: 10px; left: 10px; padding: 12px 16px; background: white; color: black; z-index: 9999; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.artboard { position: relative; width: 100%; container-type: inline-size; aspect-ratio: 1024 / var(--design-height); }
+.positioned { position: absolute; left: calc(var(--x) / 1024 * 100%); top: calc(var(--y) / var(--design-height) * 100%); width: calc(var(--w) / 1024 * 100%); height: calc(var(--h) / var(--design-height) * 100%); z-index: var(--z, 1); }
+.home-section, .client-section, .contact-section { position: relative; overflow: clip; }
+.home-section { background: var(--night); color: #fff; }
+.collage { --design-height: 2159; }
+.edge-glow { position: absolute; top: -.5cqw; left: 0; width: 100%; height: auto; pointer-events: none; z-index: 450; }
+.edge-glow-bottom { top: auto; bottom: 0; transform: rotate(180deg); }
+.site-header { position: absolute; top: 0; left: 0; width: 100%; height: 7%; z-index: 500; pointer-events: none; }
+.site-header a { position: absolute; pointer-events: auto; }
+.site-header .logo { left: 47.08%; top: 1.33594cqw; width: 5.84%; line-height: 0; }
+.logo img { display: block; width: 100%; height: auto; }
+.site-header .nav-experience { left: 67.1875%; top: 1.5cqw; }
+.site-header .nav-contact { left: 87.8906%; top: 1.5625cqw; }
+.site-header > a:not(.logo), .contact-home, .contact-links { font-size: clamp(10px, .78125cqw, 23px); font-weight: 500; line-height: 1.2; }
+.section-title { font-size: 6.4453125cqw; font-weight: 572; font-variation-settings: 'wght' 572; line-height: .787879; letter-spacing: 0; }
+.artwork { display: block; padding: 0; border: 0; background: transparent; cursor: grab; user-select: none; touch-action: pan-y; will-change: auto; }
+.artwork img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; user-select: none; }
+.artwork:focus-visible { outline-color: #fff; outline-offset: 4px; }
+.artwork.is-dragging { cursor: grabbing; will-change: transform; }
+.client-artboard { --design-height: 1892; background: var(--paper); }
+.project-description { font-size: .87890625cqw; font-weight: 500; font-variation-settings: 'wght' 572; line-height: 1.1112; text-transform: uppercase; height: auto; }
+.project-description p + p { margin-top: 1em; }
+.project-description p:first-child::first-line { font-weight: 650; }
+.media-slot { margin: 0; overflow: hidden; background: transparent; }
+.media-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; gap: .75em; padding: 10%; background: #dfe0e3; border: 1px solid #c9cacf; color: #52545b; text-align: center; font-size: clamp(10px, .9cqw, 22px); line-height: 1.3; }
+.media-label { font-weight: 600; }
+.missing-label { font-size: .8em; font-weight: 400; }
+.play-symbol { width: 0; height: 0; border-top: .8em solid transparent; border-bottom: .8em solid transparent; border-left: 1.2em solid #7d8087; margin-bottom: .2em; }
+.media-slot video, .media-slot .media-poster { display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+.media-slot.is-ready { background: transparent; }
+/* Keep the heading beside the names, not above a large width-based spacer.
+   Viewport-based entrance/exit space lets both the first and last name reach
+   the reading line. Native sticky positioning also works without JavaScript. */
+.experience-section {
+  --experience-anchor: 43vh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 49% minmax(0, 1fr);
+  column-gap: 1.2%;
+  align-items: start;
+  padding: var(--experience-anchor) 1.6% max(40px, calc(57vh - 5.859375cqw));
+  background: var(--paper);
+  container-type: inline-size;
+}
+@supports (height: 1svh) {
+  .experience-section {
+    --experience-anchor: 43svh;
+    padding-bottom: max(40px, calc(57svh - 5.859375cqw));
+  }
+}
+.experience-section h2 {
+  position: sticky;
+  top: var(--experience-anchor);
+  align-self: start;
+  margin: 0;
+  min-width: 0;
+  font-size: 5.859375cqw;
+  line-height: 1;
+  font-weight: 572;
+  font-variation-settings: 'wght' 572;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.client-list { list-style: none; padding: .1884375cqw 0; margin: 0; min-width: 0; font-size: 5.1cqw; font-weight: 572; font-variation-settings: 'wght' 572; line-height: 1.075; letter-spacing: -.035em; }
+.client-list li { white-space: nowrap; transition: color .18s ease; }
+.experience-enhanced .client-list li { color: #b0b1b3; }
+.experience-enhanced .client-list li.is-active { color: var(--ink); }
+.contact-artboard { --design-height: 576; }
+.contact-home { position: absolute; top: 4.07%; left: 2.05%; z-index: 60; }
+.contact-piece, .contact-stamp { display: block; padding: 0; border: 0; background: transparent; }
+.contact-piece img, .contact-stamp img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.contact-piece img { opacity: 0; transition: opacity .65s ease; }
+.contact-piece:hover img, .contact-piece:focus-visible img { opacity: 1; }
+.contact-piece:focus-visible { outline-color: var(--ink); }
+.contact-diagram { display: block; object-fit: fill; pointer-events: none; }
+.contact-motion { opacity: 0; transition: opacity .5s ease; }
+.contact-motion:hover, .contact-motion:focus-within { opacity: 1; }
+.contact-links { position: absolute; top: 90.28%; left: 50.78%; right: 3.5%; z-index: 60; display: flex; justify-content: space-between; gap: 12px; }
+.contact-links a { padding: 8px 0; }
+.lightbox, .imprint-dialog { border: 0; padding: 0; }
+.lightbox::backdrop { background: rgba(0,0,0,.92); }
+.lightbox { width: 96vw; max-width: 1800px; height: 94vh; max-height: 94dvh; background: #111; color: #fff; overflow: hidden; }
+.lightbox[open] { display: grid; grid-template-columns: 58px minmax(0,1fr) 58px; align-items: center; padding: 56px 10px 20px; }
+.dialog-close { position: absolute; top: 16px; right: 18px; border: 0; padding: 10px; background: transparent; color: inherit; font-size: 12px; letter-spacing: .03em; z-index: 2; }
+.lightbox figure { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.lightbox figure img { max-width: 100%; max-height: calc(100% - 35px); width: auto; height: auto; object-fit: contain; }
+.lightbox figcaption { flex: 0 0 auto; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.lightbox-prev, .lightbox-next { border: 0; background: transparent; color: #fff; padding: 15px 8px; font-size: 25px; }
+.imprint-dialog::backdrop { background: rgba(0,0,0,.75); }
+.imprint-dialog { width: min(840px, 92vw); max-height: 88vh; background: var(--paper); color: var(--ink); padding: 60px 40px 40px; }
+.imprint-copy { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.imprint-copy h1, .imprint-copy h2 { margin: 0 0 28px; font-size: 32px; font-weight: 500; line-height: 1.1; }
+.imprint-copy h3 { margin: 28px 0 10px; font-size: 16px; font-weight: 600; }
+.imprint-copy p { margin: 0 0 12px; }
+.imprint-page { max-width: 860px; padding: 32px; margin: 0 auto; }
+.back-link { display: inline-block; font-size: 12px; margin-bottom: 48px; }
+.noscript-note { padding: 20px; font-size: 13px; }
+@media (hover: none) { .contact-piece img, .contact-motion { opacity: 1; } }
+@media (max-width: 900px) {
+  .collage { --design-height: 3159; aspect-ratio: 320 / 3159; }
+  .site-header { height: 80px; }
+  .site-header .logo { left: calc(50% - 27px); top: 18px; width: 54px; }
+  .site-header > a:not(.logo) { top: 27px; font-size: 10px; }
+  .site-header .nav-experience { left: 5%; }
+  .site-header .nav-contact { left: auto; right: 5%; }
+  .collage .section-title { left: 5%; top: calc(92 / 3159 * 100%); width: 90%; height: auto; font-size: 14cqw; line-height: .88; }
+  .artwork { left: calc(var(--mx) / 320 * 100%); top: calc(var(--my) / 3159 * 100%); width: calc(var(--mw) / 320 * 100%); height: calc(var(--mh) / 3159 * 100%); }
+  .client-artboard { aspect-ratio: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; padding: 58px 5% 48px; }
+  .client-artboard > .positioned { position: relative; left: auto; top: auto; width: auto; height: auto; z-index: auto; }
+  .client-artboard .section-title { grid-column: 1 / -1; order: 0; font-size: 14cqw; line-height: .88; margin-bottom: 26px; }
+  .project-description { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; max-width: 520px; }
+  .description-podcast { order: 9; margin-bottom: 10px; }
+  .media-podcast { order: 10; aspect-ratio: 1; }
+  [data-media="podcast-01"] { order: 11; }
+  [data-media="podcast-02"] { order: 12; }
+  [data-media="podcast-03"] { order: 13; }
+  [data-media="podcast-04"] { order: 14; }
+  [data-media="podcast-05"] { order: 15; }
+  .description-editorial { order: 20; margin-top: 40px; margin-bottom: 10px; }
+  .media-editorial { order: 22; aspect-ratio: 1; }
+  [data-media="editorial-01"] { order: 21; grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .description-social { order: 30; margin-top: 40px; margin-bottom: 10px; }
+  .media-social { order: 31; aspect-ratio: 4 / 5; }
+  .media-placeholder { font-size: 11px; padding: 12%; }
+  .experience-section { display: block; padding: 45px 5% 100px; }
+  .experience-section h2 { position: static; width: auto; padding: 0; margin: 0 0 56px; font-size: 11.6vw; line-height: .95; letter-spacing: -.04em; }
+  .client-list { margin: 0; padding: 0; font-size: 8vw; line-height: 1.28; letter-spacing: -.02em; }
+  .contact-artboard { margin-top: 20px; padding-bottom: 60px; aspect-ratio: 1024 / 700; }
+  .contact-artboard .positioned { top: calc(var(--y) / 700 * 100%); height: calc(var(--h) / 700 * 100%); }
+  .contact-home { top: 0; left: 5%; font-size: 10px; }
+  .contact-links { left: 5%; right: 5%; top: auto; bottom: 10px; font-size: 10px; gap: 15px; }
+  .contact-links a { padding: 16px 0; }
+  .contact-motion .media-placeholder { font-size: 7px; padding: 8%; }
+  .contact-piece img { opacity: 1; }
+  .lightbox[open] { grid-template-columns: 32px minmax(0,1fr) 32px; padding: 56px 0 20px; }
+  .lightbox-prev, .lightbox-next { padding: 12px 0; font-size: 22px; }
+  .imprint-dialog { padding: 65px 22px 28px; }
+  .imprint-copy { font-size: 13px; }
+  .imprint-page { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+  .experience-enhanced .client-list li { color: var(--ink); }
+}
+
+/* Optional: add your own appropriately licensed font file to self-host Inter.
+@font-face {
+  font-family: Inter;
+  src: url("assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+*/

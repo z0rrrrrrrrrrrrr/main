@@ -1,0 +1,75 @@
+/* Shared central play/pause button. No timeline, native controls or remote assets. */
+.media-slot { isolation: isolate; border-radius: 0; }
+.media-slot video, .media-slot .media-poster { border-radius: 0; }
+/* This clip has white rounded corners encoded in both the movie and its poster.
+   A 5% display zoom trims about 2.4% per edge without changing the source file,
+   audio, playback button, layout dimensions or the other eleven videos. */
+.media-slot[data-media="editorial-02"] video,
+.media-slot[data-media="editorial-02"] .media-poster {
+  object-fit: cover;
+  transform: scale(1.05);
+  transform-origin: center;
+}
+.video-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.video-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 6vw, 88px);
+  height: clamp(52px, 6vw, 88px);
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  background: rgba(15,15,15,.62);
+  box-shadow: 0 3px 18px rgba(0,0,0,.18);
+  opacity: 1;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+.video-toggle svg { display: block; width: 48%; height: 48%; fill: currentColor; }
+.video-toggle .video-pause-icon { display: none; }
+.is-playing > .video-toggle .video-play-icon { display: none; }
+.is-playing > .video-toggle .video-pause-icon { display: block; }
+.is-playing > .video-toggle .video-toggle-icon { opacity: 0; }
+.is-playing.show-video-control > .video-toggle .video-toggle-icon,
+.is-playing > .video-toggle:focus-visible .video-toggle-icon { opacity: 1; }
+.video-toggle:focus-visible { outline: none; }
+.video-toggle:focus-visible .video-toggle-icon {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px rgba(0,0,0,.7);
+}
+.video-message {
+  position: absolute;
+  z-index: 3;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  margin: 0;
+  padding: 9px 12px;
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  font: 12px/1.35 Arial, Helvetica, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+/* Retain the contact reveal effect, but do not hide a clip while it is playing. */
+.contact-motion.is-playing { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .video-toggle-icon { transition: none; }
+}

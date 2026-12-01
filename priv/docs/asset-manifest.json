@@ -1,0 +1,680 @@
+{
+  "sourceArchive": "HOME_files.zip",
+  "artworks": [
+    {
+      "index": 1,
+      "id": "66ed92047ad95c3da7bef136",
+      "pos": {
+        "x": 451.0,
+        "y": 271.51,
+        "w": 478.0,
+        "h": 268.57,
+        "z": 325.0,
+        "mx": 20.0,
+        "my": 182,
+        "mw": 280,
+        "mh": 157.32133891213388
+      },
+      "image": "assets/images/personal-01.webp",
+      "full": "assets/images/personal-01-full.webp",
+      "alt": "Interwoven silver and violet abstract forms in a desktop image window"
+    },
+    {
+      "index": 2,
+      "id": "66ed74facdcbfd926b2b7f86",
+      "pos": {
+        "x": 25.0,
+        "y": 359.37,
+        "w": 312.0,
+        "h": 360.0,
+        "z": 306.0,
+        "mx": 7,
+        "my": 304,
+        "mw": 217,
+        "mh": 250.3846153846154
+      },
+      "image": "assets/images/personal-02.webp",
+      "full": "assets/images/personal-02-full.webp",
+      "alt": "A sculptural metallic purple symbol on black in a desktop image window"
+    },
+    {
+      "index": 3,
+      "id": "67a4785e0f13c0adb905415c",
+      "pos": {
+        "x": 230.7,
+        "y": 441.48,
+        "w": 359.0,
+        "h": 321.4,
+        "z": 327.0,
+        "mx": 85,
+        "my": 426,
+        "mw": 228,
+        "mh": 204.12033426183842
+      },
+      "image": "assets/images/personal-03.webp",
+      "full": "assets/images/personal-03-full.webp",
+      "alt": "Red, silver and blue abstract composition in a desktop image window"
+    },
+    {
+      "index": 4,
+      "id": "66ed75928773c9211d03eb6f",
+      "pos": {
+        "x": 393.0,
+        "y": 494.47,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 313.0,
+        "mx": 7,
+        "my": 548,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-04.webp",
+      "full": "assets/images/personal-04-full.webp",
+      "alt": "A fragmented dark blue sculptural object against blue"
+    },
+    {
+      "index": 5,
+      "id": "66ed7566e450403e66118423",
+      "pos": {
+        "x": 601.0,
+        "y": 496.97,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 311.0,
+        "mx": 96,
+        "my": 670,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-05.webp",
+      "full": "assets/images/personal-05-full.webp",
+      "alt": "Two chrome compositions framed in a black graphic poster"
+    },
+    {
+      "index": 6,
+      "id": "66ed752d7ad95c3da7bb18f6",
+      "pos": {
+        "x": 228.0,
+        "y": 601.48,
+        "w": 312.0,
+        "h": 360.0,
+        "z": 308.0,
+        "mx": 7,
+        "my": 792,
+        "mw": 228,
+        "mh": 263.0769230769231
+      },
+      "image": "assets/images/personal-06.webp",
+      "full": "assets/images/personal-06-full.webp",
+      "alt": "A silver rib-like sculpture with decorative details on black"
+    },
+    {
+      "index": 7,
+      "id": "66ed7576b059553f6144ca20",
+      "pos": {
+        "x": 52.0,
+        "y": 656.12,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 312.0,
+        "mx": 96,
+        "my": 914,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-07.webp",
+      "full": "assets/images/personal-07-full.webp",
+      "alt": "A soft pale-blue abstract sculpture against a blue background"
+    },
+    {
+      "index": 8,
+      "id": "67a47aac73e592e83f9ba20e",
+      "pos": {
+        "x": 530.76,
+        "y": 662.51,
+        "w": 350.0,
+        "h": 312.93,
+        "z": 329.0,
+        "mx": 7,
+        "my": 1036,
+        "mw": 217,
+        "mh": 194.01659999999998
+      },
+      "image": "assets/images/personal-08.webp",
+      "full": "assets/images/personal-08-full.webp",
+      "alt": "A layered pastel abstract composition in a desktop image window"
+    },
+    {
+      "index": 9,
+      "id": "66ed7539c2ae90cd9c8904ba",
+      "pos": {
+        "x": 659.0,
+        "y": 731.86,
+        "w": 312.0,
+        "h": 360.0,
+        "z": 309.0,
+        "mx": 85,
+        "my": 1158,
+        "mw": 228,
+        "mh": 263.0769230769231
+      },
+      "image": "assets/images/personal-09.webp",
+      "full": "assets/images/personal-09-full.webp",
+      "alt": "A purple sculptural typographic composition on black"
+    },
+    {
+      "index": 10,
+      "id": "66ed759f37d9dcfe12a238d7",
+      "pos": {
+        "x": 493.0,
+        "y": 849.07,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 314.0,
+        "mx": 7,
+        "my": 1280,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-10.webp",
+      "full": "assets/images/personal-10-full.webp",
+      "alt": "A dark bronze organic sculpture against a warm beige background"
+    },
+    {
+      "index": 11,
+      "id": "67a47ac273e592e83f9ba31c",
+      "pos": {
+        "x": 102.76,
+        "y": 856.33,
+        "w": 333.0,
+        "h": 297.68,
+        "z": 330.0,
+        "mx": 96,
+        "my": 1402,
+        "mw": 217,
+        "mh": 193.9836636636637
+      },
+      "image": "assets/images/personal-11.webp",
+      "full": "assets/images/personal-11-full.webp",
+      "alt": "A silver, violet and yellow layered abstract composition"
+    },
+    {
+      "index": 12,
+      "id": "66ed75d1ff35dc863ff39024",
+      "pos": {
+        "x": 284.0,
+        "y": 886.43,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 317.0,
+        "mx": 7,
+        "my": 1524,
+        "mw": 228,
+        "mh": 203.8846153846154
+      },
+      "image": "assets/images/personal-12.webp",
+      "full": "assets/images/personal-12-full.webp",
+      "alt": "A horizontal floating fragmented sculpture against blue"
+    },
+    {
+      "index": 13,
+      "id": "66ed75ba9f0e015a8b06cb7b",
+      "pos": {
+        "x": 70.0,
+        "y": 941.26,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 316.0,
+        "mx": 96,
+        "my": 1646,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-13.webp",
+      "full": "assets/images/personal-13-full.webp",
+      "alt": "A cluster of sculptural organic forms against beige"
+    },
+    {
+      "index": 14,
+      "id": "66ed75de711153b91274be00",
+      "pos": {
+        "x": 547.0,
+        "y": 1083.55,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 318.0,
+        "mx": 7,
+        "my": 1768,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-14.webp",
+      "full": "assets/images/personal-14-full.webp",
+      "alt": "A colorful rounded abstract sculpture with orange and violet elements"
+    },
+    {
+      "index": 15,
+      "id": "66ed75470dd3900ce9afb042",
+      "pos": {
+        "x": 271.0,
+        "y": 1179.34,
+        "w": 312.0,
+        "h": 360.0,
+        "z": 310.0,
+        "mx": 85,
+        "my": 1890,
+        "mw": 228,
+        "mh": 263.0769230769231
+      },
+      "image": "assets/images/personal-15.webp",
+      "full": "assets/images/personal-15-full.webp",
+      "alt": "A densely layered yellow and orange graphic composition"
+    },
+    {
+      "index": 16,
+      "id": "66ed75ade8f0dedc6d0e8768",
+      "pos": {
+        "x": 16.0,
+        "y": 1185.26,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 315.0,
+        "mx": 7,
+        "my": 2012,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-16.webp",
+      "full": "assets/images/personal-16-full.webp",
+      "alt": "A twisting metallic bronze sculpture against beige"
+    },
+    {
+      "index": 17,
+      "id": "66ed7512e8f0dedc6d0e6fed",
+      "pos": {
+        "x": 619.0,
+        "y": 1337.98,
+        "w": 312.0,
+        "h": 360.0,
+        "z": 307.0,
+        "mx": 96,
+        "my": 2134,
+        "mw": 217,
+        "mh": 250.3846153846154
+      },
+      "image": "assets/images/personal-17.webp",
+      "full": "assets/images/personal-17-full.webp",
+      "alt": "A dark metallic composition with looping white graphic lines"
+    },
+    {
+      "index": 18,
+      "id": "66ed7cdc56cd9bc83b29f51f",
+      "pos": {
+        "x": 295.0,
+        "y": 1421.3,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 320.0,
+        "mx": 7,
+        "my": 2256,
+        "mw": 228,
+        "mh": 203.8846153846154
+      },
+      "image": "assets/images/personal-18.webp",
+      "full": "assets/images/personal-18-full.webp",
+      "alt": "Soft translucent pastel shapes against a warm background"
+    },
+    {
+      "index": 19,
+      "id": "66ed7ccdb826bc0613eaec46",
+      "pos": {
+        "x": 51.0,
+        "y": 1558.14,
+        "w": 312.0,
+        "h": 360.0,
+        "z": 319.0,
+        "mx": 96,
+        "my": 2378,
+        "mw": 217,
+        "mh": 250.3846153846154
+      },
+      "image": "assets/images/personal-19.webp",
+      "full": "assets/images/personal-19-full.webp",
+      "alt": "An abstract typographic poster with black and red details"
+    },
+    {
+      "index": 20,
+      "id": "66ed9222bb02daa448a067ca",
+      "pos": {
+        "x": 358.0,
+        "y": 1600.0,
+        "w": 480.0,
+        "h": 270.0,
+        "z": 326.0,
+        "mx": 20.0,
+        "my": 2500,
+        "mw": 280,
+        "mh": 157.5
+      },
+      "image": "assets/images/personal-20.webp",
+      "full": "assets/images/personal-20-full.webp",
+      "alt": "An intertwined silver and orange composition in a wide desktop image window"
+    },
+    {
+      "index": 21,
+      "id": "67a4798f90f371b7fbcb755b",
+      "pos": {
+        "x": 363.0,
+        "y": 1687.0,
+        "w": 377.0,
+        "h": 337.28,
+        "z": 328.0,
+        "mx": 85,
+        "my": 2622,
+        "mw": 228,
+        "mh": 203.97835543766578
+      },
+      "image": "assets/images/personal-21.webp",
+      "full": "assets/images/personal-21-full.webp",
+      "alt": "A silver and yellow abstract composition with patches of color"
+    },
+    {
+      "index": 22,
+      "id": "66ed751e0dd3900ce9afa9e2",
+      "pos": {
+        "x": 103.0,
+        "y": 1710.36,
+        "w": 312.0,
+        "h": 360.0,
+        "z": 322.0,
+        "mx": 7,
+        "my": 2744,
+        "mw": 217,
+        "mh": 250.3846153846154
+      },
+      "image": "assets/images/personal-22.webp",
+      "full": "assets/images/personal-22-full.webp",
+      "alt": "A textured pale-green sculpture against a dark green background"
+    },
+    {
+      "index": 23,
+      "id": "66ed7d40a628b6a73c005144",
+      "pos": {
+        "x": 657.0,
+        "y": 1728.0,
+        "w": 312.0,
+        "h": 279.0,
+        "z": 321.0,
+        "mx": 96,
+        "my": 2866,
+        "mw": 217,
+        "mh": 194.04807692307693
+      },
+      "image": "assets/images/personal-23.webp",
+      "full": "assets/images/personal-23-full.webp",
+      "alt": "An angular reflective sculpture against blue"
+    }
+  ],
+  "contactArtworks": [
+    {
+      "name": "contact-yellow",
+      "image": "assets/images/contact-yellow.webp",
+      "pos": {
+        "x": 616.0,
+        "y": 40.0,
+        "w": 216.0,
+        "h": 216.0,
+        "z": 312.0
+      },
+      "alt": "Yellow and blue layered abstract artwork"
+    },
+    {
+      "name": "contact-red",
+      "image": "assets/images/contact-red.webp",
+      "pos": {
+        "x": 112.0,
+        "y": 96.0,
+        "w": 192.0,
+        "h": 192.0,
+        "z": 313.0
+      },
+      "alt": "Red, silver and blue abstract artwork"
+    },
+    {
+      "name": "contact-liquid",
+      "image": "assets/images/contact-liquid.webp",
+      "pos": {
+        "x": 356.0,
+        "y": 228.0,
+        "w": 212.0,
+        "h": 212.0,
+        "z": 315.0
+      },
+      "alt": "A flowing bronze and teal abstract artwork"
+    },
+    {
+      "name": "contact-flowers",
+      "image": "assets/images/contact-flowers.webp",
+      "pos": {
+        "x": 720.0,
+        "y": 303.0,
+        "w": 201.0,
+        "h": 201.0,
+        "z": 314.0
+      },
+      "alt": "Red flowers against a silver and black patterned background"
+    }
+  ],
+  "missingMedia": [],
+  "otherMissingAssets": [
+    "Home background texture",
+    "Custom cursor images",
+    "Original favicon"
+  ],
+  "notes": [
+    "Original mobile positions and behavior were not saved. Mobile layout is an adaptation.",
+    "Source contact link uses lucaslemuth@gmail.com; source imprint uses lucaslemuth@yahoo.de.",
+    "Font files are not included. CSS uses installed Inter, then Arial or another system sans-serif.",
+    "Original imprint text is retained without legal review.",
+    "All 12 videos are click-to-play with a central play/pause button; no autoplay or hover-triggered playback. Page-1 instructions and reset button removed."
+  ],
+  "additionalSourceFiles": [
+    "vid1.mp4",
+    "LucasLemuth_Recovered_Streams.zip",
+    "LucasLemuth_Podcast_Streams.zip"
+  ],
+  "recoveredMedia": [
+    {
+      "id": "editorial-02",
+      "title": "Editorial motion 02",
+      "widgetId": "686f97caa866f44196dd1c7c",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f94d9b28d7e2270e9be13/Tc_gQKIDMgPk_kIRZwJst/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/editorial-02.mp4",
+      "localPoster": "assets/videos/editorial-02.jpg",
+      "sourceFile": "LucasLemuth_Recovered_Streams.zip:editorial-02/video/playlist.m3u8",
+      "durationSeconds": 7.893333,
+      "width": 1000,
+      "height": 1000,
+      "audioStreams": 1,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "editorial-03",
+      "title": "Editorial motion 03",
+      "widgetId": "6870fbb5d297a7af3a2daaa1",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/6870fbb5d297a7af3a2daaa1/x5Jdf-bF4tipQDMG5OBqj/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/editorial-03.mp4",
+      "localPoster": "assets/videos/editorial-03.jpg",
+      "sourceFile": "LucasLemuth_Recovered_Streams.zip:editorial-03/video/playlist.m3u8",
+      "durationSeconds": 12.0,
+      "width": 900,
+      "height": 900,
+      "audioStreams": 0,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "editorial-04",
+      "title": "Editorial motion 04",
+      "widgetId": "68710539baa46a3bb1799626",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/68710539baa46a3bb1799626/4_PVY8eqpFKbWHYeXbeuJ/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/editorial-04.mp4",
+      "localPoster": "assets/videos/editorial-04.jpg",
+      "sourceFile": "LucasLemuth_Recovered_Streams.zip:editorial-04/video/playlist.m3u8",
+      "durationSeconds": 5.8,
+      "width": 1440,
+      "height": 1440,
+      "audioStreams": 0,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "editorial-01",
+      "title": "Editorial website showcase",
+      "widgetId": "6870fc6dafa8ff2d52517e5a",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/6870d69c6de9782bef8c8c89/5jV6UGpJA1Fr3wdj8CKeI/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/editorial-01.mp4",
+      "localPoster": "assets/videos/editorial-01.jpg",
+      "sourceFile": "vid1.mp4",
+      "durationSeconds": 41.466667,
+      "width": 1920,
+      "height": 1080,
+      "audioStreams": 0,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "social-02",
+      "title": "Social media animation 02",
+      "widgetId": "6871020d4f6da8bd2a47e50b",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/6871020d4f6da8bd2a47e50b/JFhkHiwvW1siSD5f4SF9R/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/social-02.mp4",
+      "localPoster": "assets/videos/social-02.jpg",
+      "sourceFile": "LucasLemuth_Recovered_Streams.zip:social-02/video/playlist.m3u8",
+      "durationSeconds": 9.983333,
+      "width": 1080,
+      "height": 1350,
+      "audioStreams": 0,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "social-01",
+      "title": "Social media animation 01",
+      "widgetId": "68710186e68331a84d8f41db",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/68710186e68331a84d8f41db/lMZmlscS5EHNWUHETnGQE/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/social-01.mp4",
+      "localPoster": "assets/videos/social-01.jpg",
+      "sourceFile": "LucasLemuth_Recovered_Streams.zip:social-01/video/playlist.m3u8",
+      "durationSeconds": 14.647967,
+      "width": 1080,
+      "height": 1350,
+      "audioStreams": 0,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "contact-motion",
+      "title": "Contact hover animation",
+      "widgetId": "6883d5bde9670456ebfa436a",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/6883d5bde9670456ebfa436a/Rdni9KgI05Od-kwYWwl8t/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/contact-motion.mp4",
+      "localPoster": "assets/videos/contact-motion.jpg",
+      "sourceFile": "LucasLemuth_Recovered_Streams.zip:contact-motion/video/playlist.m3u8",
+      "durationSeconds": 20.053367,
+      "width": 1080,
+      "height": 1920,
+      "audioStreams": 0,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "podcast-01",
+      "title": "Podcast asset 01",
+      "widgetId": "686f95d3c8105f5f45710ddd",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95d3c8105f5f45710ddd/zmOYALe37L8l16pYaK9pV/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/podcast-01.mp4",
+      "localPoster": "assets/videos/podcast-01.jpg",
+      "sourceFile": "LucasLemuth_Podcast_Streams.zip:podcast-01/playlist.m3u8",
+      "durationSeconds": 11.861333,
+      "width": 1440,
+      "height": 1440,
+      "audioStreams": 1,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "podcast-02",
+      "title": "Podcast asset 02",
+      "widgetId": "686f95da5206b0b4f7b9b0e8",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95da5206b0b4f7b9b0e8/RwK2caChyAF2v5Y8lfVPW/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/podcast-02.mp4",
+      "localPoster": "assets/videos/podcast-02.jpg",
+      "sourceFile": "LucasLemuth_Podcast_Streams.zip:podcast-02/playlist.m3u8",
+      "durationSeconds": 11.1111,
+      "width": 1440,
+      "height": 1440,
+      "audioStreams": 0,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "podcast-03",
+      "title": "Podcast asset 03",
+      "widgetId": "686f95befe9db81fefc9af94",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95befe9db81fefc9af94/7vr6SsqxROhfvbcwzT5Vn/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/podcast-03.mp4",
+      "localPoster": "assets/videos/podcast-03.jpg",
+      "sourceFile": "LucasLemuth_Podcast_Streams.zip:podcast-03/playlist.m3u8",
+      "durationSeconds": 12.096,
+      "width": 1440,
+      "height": 1440,
+      "audioStreams": 1,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "podcast-05",
+      "title": "Podcast asset 05",
+      "widgetId": "686f95cc72086a9bbecdc1ee",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95cc72086a9bbecdc1ee/BUseJef4rfbPPjR_uFBk4/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/podcast-05.mp4",
+      "localPoster": "assets/videos/podcast-05.jpg",
+      "sourceFile": "LucasLemuth_Podcast_Streams.zip:podcast-05/playlist.m3u8",
+      "durationSeconds": 12.032,
+      "width": 1440,
+      "height": 1440,
+      "audioStreams": 1,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    },
+    {
+      "id": "podcast-04",
+      "title": "Podcast asset 04",
+      "widgetId": "686f95c68d356437859b5c25",
+      "sourcePoster": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95c68d356437859b5c25/sJaAtwisaI9t-OAGMOhBo/poster.jpg",
+      "sourceStatus": "Recovered, decoded successfully, and connected to a local MP4",
+      "localVideo": "assets/videos/podcast-04.mp4",
+      "localPoster": "assets/videos/podcast-04.jpg",
+      "sourceFile": "LucasLemuth_Podcast_Streams.zip:podcast-04/playlist.m3u8",
+      "durationSeconds": 19.925333,
+      "width": 1440,
+      "height": 1440,
+      "audioStreams": 1,
+      "posterStatus": "Generated from the supplied video; not the original Readymag poster"
+    }
+  ],
+  "removedMedia": [
+    {
+      "id": "personal-sequence",
+      "title": "Interactive personal-project image sequence",
+      "widgetId": "67a5c6567e7e63508b8cb34e",
+      "sourceStatus": "Canvas was saved without frames; no source URL in the HTML",
+      "localVideo": "assets/videos/personal-sequence.mp4",
+      "localPoster": "assets/videos/personal-sequence.jpg",
+      "displayStatus": "Placeholder and media-config entry removed at user request; original frames were not supplied"
+    }
+  ]
+}

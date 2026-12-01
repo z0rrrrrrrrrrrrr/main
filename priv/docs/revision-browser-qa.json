@@ -1,0 +1,1193 @@
+{
+  "testEnvironment": "Chromium offline inline harness. Site CSS and scripts unchanged; image/poster URLs embedded and selected MP4s provided as blobs. Direct file/HTTP navigation is blocked in this environment.",
+  "checks": [
+    {
+      "test": "All 12 players start paused, without autoplay or native controls",
+      "passed": true
+    },
+    {
+      "test": "Removed page-1 placeholder and reset interface remain absent",
+      "passed": true
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 320 x 740",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "scrollWidth": 320,
+        "heading": {
+          "x": 16,
+          "y": 5339.875,
+          "width": 288,
+          "height": 35.265625,
+          "top": 5339.875,
+          "right": 304,
+          "bottom": 5375.140625,
+          "left": 16
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "THE GAME",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "TERRITORY",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "MASH",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "ADIDAS",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "REEBOK",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "FRTWTY",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          },
+          {
+            "name": "Z-BAU",
+            "width": 288,
+            "scrollWidth": 288,
+            "right": 304
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 390 x 844",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 390,
+        "heading": {
+          "x": 19.5,
+          "y": 6194.765625,
+          "width": 351,
+          "height": 42.96875,
+          "top": 6194.765625,
+          "right": 370.5,
+          "bottom": 6237.734375,
+          "left": 19.5
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "THE GAME",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "TERRITORY",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "MASH",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "ADIDAS",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "REEBOK",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "FRTWTY",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          },
+          {
+            "name": "Z-BAU",
+            "width": 351,
+            "scrollWidth": 351,
+            "right": 370.5
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 481 x 800",
+      "passed": true,
+      "details": {
+        "width": 481,
+        "scrollWidth": 481,
+        "heading": {
+          "x": 24.046875,
+          "y": 7331.3125,
+          "width": 432.90625,
+          "height": 53,
+          "top": 7331.3125,
+          "right": 456.953125,
+          "bottom": 7384.3125,
+          "left": 24.046875
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "THE GAME",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "TERRITORY",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "MASH",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "ADIDAS",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "REEBOK",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "FRTWTY",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          },
+          {
+            "name": "Z-BAU",
+            "width": 432.90625,
+            "scrollWidth": 433,
+            "right": 456.953125
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 700 x 400",
+      "passed": true,
+      "details": {
+        "width": 700,
+        "scrollWidth": 700,
+        "heading": {
+          "x": 35,
+          "y": 10235.03125,
+          "width": 630,
+          "height": 77.140625,
+          "top": 10235.03125,
+          "right": 665,
+          "bottom": 10312.171875,
+          "left": 35
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "THE GAME",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "TERRITORY",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "MASH",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "ADIDAS",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "REEBOK",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "FRTWTY",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          },
+          {
+            "name": "Z-BAU",
+            "width": 630,
+            "scrollWidth": 630,
+            "right": 665
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 768 x 1024",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "scrollWidth": 768,
+        "heading": {
+          "x": 38.390625,
+          "y": 11147.09375,
+          "width": 691.21875,
+          "height": 84.625,
+          "top": 11147.09375,
+          "right": 729.609375,
+          "bottom": 11231.71875,
+          "left": 38.390625
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "THE GAME",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "TERRITORY",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "MASH",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "ADIDAS",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "REEBOK",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "FRTWTY",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          },
+          {
+            "name": "Z-BAU",
+            "width": 691.21875,
+            "scrollWidth": 691,
+            "right": 729.609375
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 900 x 900",
+      "passed": true,
+      "details": {
+        "width": 900,
+        "scrollWidth": 900,
+        "heading": {
+          "x": 45,
+          "y": 12917.53125,
+          "width": 810,
+          "height": 99.171875,
+          "top": 12917.53125,
+          "right": 855,
+          "bottom": 13016.703125,
+          "left": 45
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "THE GAME",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "TERRITORY",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "MASH",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "ADIDAS",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "REEBOK",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "FRTWTY",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          },
+          {
+            "name": "Z-BAU",
+            "width": 810,
+            "scrollWidth": 810,
+            "right": 855
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 901 x 900",
+      "passed": true,
+      "details": {
+        "width": 901,
+        "scrollWidth": 901,
+        "heading": {
+          "x": 14.40625,
+          "y": 3951.390625,
+          "width": 427.359375,
+          "height": 51.109375,
+          "top": 3951.390625,
+          "right": 441.765625,
+          "bottom": 4002.5,
+          "left": 14.40625
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "THE GAME",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "TERRITORY",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "MASH",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "ADIDAS",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "REEBOK",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "FRTWTY",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          },
+          {
+            "name": "Z-BAU",
+            "width": 434.375,
+            "scrollWidth": 434,
+            "right": 886.59375
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 1024 x 768",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "heading": {
+          "x": 16.375,
+          "y": 4381.234375,
+          "width": 485.703125,
+          "height": 58.078125,
+          "top": 4381.234375,
+          "right": 502.078125,
+          "bottom": 4439.3125,
+          "left": 16.375
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "THE GAME",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "TERRITORY",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "MASH",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "ADIDAS",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "REEBOK",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "FRTWTY",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          },
+          {
+            "name": "Z-BAU",
+            "width": 493.65625,
+            "scrollWidth": 494,
+            "right": 1007.625
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 1440 x 900",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "heading": {
+          "x": 23.03125,
+          "y": 6083.71875,
+          "width": 683.015625,
+          "height": 81.671875,
+          "top": 6083.71875,
+          "right": 706.046875,
+          "bottom": 6165.390625,
+          "left": 23.03125
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "THE GAME",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "TERRITORY",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "MASH",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "ADIDAS",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "REEBOK",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "FRTWTY",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          },
+          {
+            "name": "Z-BAU",
+            "width": 694.203125,
+            "scrollWidth": 694,
+            "right": 1416.96875
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow or clipped client names at 1920 x 1080",
+      "passed": true,
+      "details": {
+        "width": 1920,
+        "scrollWidth": 1920,
+        "heading": {
+          "x": 30.71875,
+          "y": 8060.015625,
+          "width": 910.6875,
+          "height": 108.90625,
+          "top": 8060.015625,
+          "right": 941.40625,
+          "bottom": 8168.921875,
+          "left": 30.71875
+        },
+        "names": [
+          {
+            "name": "BMW",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "BMW GLOBAL",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "BMW MOTORRAD",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "THE GAME",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "LOOPING ONE",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "TERRITORY",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "MASH",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "STUDIO BUTIK",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "ADIDAS",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "REEBOK",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "FRTWTY",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          },
+          {
+            "name": "Z-BAU",
+            "width": 925.578125,
+            "scrollWidth": 926,
+            "right": 1889.28125
+          }
+        ]
+      }
+    },
+    {
+      "test": "All 12 names activate individually in order on downward scrolling",
+      "passed": true,
+      "details": [
+        {
+          "expected": "BMW",
+          "active": [
+            "BMW"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "BMW GLOBAL",
+          "active": [
+            "BMW GLOBAL"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "BMW MOTORRAD",
+          "active": [
+            "BMW MOTORRAD"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "THE GAME",
+          "active": [
+            "THE GAME"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "LOOPING ONE",
+          "active": [
+            "LOOPING ONE"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "TERRITORY",
+          "active": [
+            "TERRITORY"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "MASH",
+          "active": [
+            "MASH"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "STUDIO BUTIK",
+          "active": [
+            "STUDIO BUTIK"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "ADIDAS",
+          "active": [
+            "ADIDAS"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "REEBOK",
+          "active": [
+            "REEBOK"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "FRTWTY",
+          "active": [
+            "FRTWTY"
+          ],
+          "headingTop": 387
+        },
+        {
+          "expected": "Z-BAU",
+          "active": [
+            "Z-BAU"
+          ],
+          "headingTop": 387
+        }
+      ]
+    },
+    {
+      "test": "Desktop heading stays pinned while names pass it",
+      "passed": true,
+      "details": {
+        "topPositions": [
+          387,
+          387,
+          387,
+          387,
+          387,
+          387,
+          387,
+          387,
+          387,
+          387,
+          387,
+          387
+        ]
+      }
+    },
+    {
+      "test": "All 12 names react correctly when scrolling upward",
+      "passed": true,
+      "details": [
+        {
+          "expected": "Z-BAU",
+          "active": [
+            "Z-BAU"
+          ]
+        },
+        {
+          "expected": "FRTWTY",
+          "active": [
+            "FRTWTY"
+          ]
+        },
+        {
+          "expected": "REEBOK",
+          "active": [
+            "REEBOK"
+          ]
+        },
+        {
+          "expected": "ADIDAS",
+          "active": [
+            "ADIDAS"
+          ]
+        },
+        {
+          "expected": "STUDIO BUTIK",
+          "active": [
+            "STUDIO BUTIK"
+          ]
+        },
+        {
+          "expected": "MASH",
+          "active": [
+            "MASH"
+          ]
+        },
+        {
+          "expected": "TERRITORY",
+          "active": [
+            "TERRITORY"
+          ]
+        },
+        {
+          "expected": "LOOPING ONE",
+          "active": [
+            "LOOPING ONE"
+          ]
+        },
+        {
+          "expected": "THE GAME",
+          "active": [
+            "THE GAME"
+          ]
+        },
+        {
+          "expected": "BMW MOTORRAD",
+          "active": [
+            "BMW MOTORRAD"
+          ]
+        },
+        {
+          "expected": "BMW GLOBAL",
+          "active": [
+            "BMW GLOBAL"
+          ]
+        },
+        {
+          "expected": "BMW",
+          "active": [
+            "BMW"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "Mobile retains stacked heading and readable list",
+      "passed": true
+    },
+    {
+      "test": "Laptop poster and video use square 5% display crop",
+      "passed": true,
+      "details": {
+        "radius": "0px",
+        "transform": "matrix(1.05, 0, 0, 1.05, 0, 0)",
+        "fit": "cover"
+      }
+    },
+    {
+      "test": "Hovering and scrolling do not autoplay videos",
+      "passed": true
+    },
+    {
+      "test": "Click starts laptop clip with sound enabled and central overlay hidden",
+      "passed": true
+    },
+    {
+      "test": "Click pauses and restores central Play button",
+      "passed": true
+    },
+    {
+      "test": "Starting a second visible video pauses the first",
+      "passed": true
+    },
+    {
+      "test": "Keyboard Space starts playback",
+      "passed": true
+    },
+    {
+      "test": "Keyboard Space pauses playback",
+      "passed": true
+    },
+    {
+      "test": "Reduced-motion mode keeps all client names dark and readable",
+      "passed": true
+    },
+    {
+      "test": "Touch tap starts playback and hides overlay",
+      "passed": true
+    },
+    {
+      "test": "Second touch tap pauses",
+      "passed": true
+    },
+    {
+      "test": "Separate media preview uses same square crop and paused players",
+      "passed": true
+    },
+    {
+      "test": "All client names remain visible without JavaScript",
+      "passed": true
+    },
+    {
+      "test": "No JavaScript errors in tested portfolio interactions",
+      "passed": true,
+      "details": []
+    },
+    {
+      "test": "Every original media/image file remains byte-identical",
+      "passed": true,
+      "details": {
+        "files": 79
+      }
+    }
+  ],
+  "errors": [],
+  "passed": 30,
+  "failed": 0
+}

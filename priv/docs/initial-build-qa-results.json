@@ -1,0 +1,289 @@
+{
+  "results": [
+    {
+      "test": "23 artworks, 13 media slots, 12 client names",
+      "pass": true
+    },
+    {
+      "test": "All local image assets render",
+      "pass": true
+    },
+    {
+      "test": "Mouse drag moves an artwork without opening viewer",
+      "pass": true,
+      "detail": "translate(55px, 35px)"
+    },
+    {
+      "test": "Reset restores original positions",
+      "pass": true
+    },
+    {
+      "test": "Keyboard arrow moves artwork",
+      "pass": true
+    },
+    {
+      "test": "Keyboard Home resets artwork",
+      "pass": true
+    },
+    {
+      "test": "Artwork viewer opens",
+      "pass": true
+    },
+    {
+      "test": "Artwork viewer next-image navigation",
+      "pass": true
+    },
+    {
+      "test": "Escape closes viewer and restores focus",
+      "pass": true
+    },
+    {
+      "test": "Imprint popup includes original email and address",
+      "pass": true
+    },
+    {
+      "test": "Contact anchor targets the correct section",
+      "pass": true
+    },
+    {
+      "test": "Contact artwork reveals on hover",
+      "pass": true
+    },
+    {
+      "test": "No CDN or remote runtime requests",
+      "pass": true
+    },
+    {
+      "test": "No horizontal overflow at 1920px",
+      "pass": true,
+      "detail": {
+        "width": 1920,
+        "scrollWidth": 1920,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 16.875,
+            "height": 204.375,
+            "scroll": 205
+          },
+          {
+            "font": 16.875,
+            "height": 277.5,
+            "scroll": 278
+          },
+          {
+            "font": 16.875,
+            "height": 183.75,
+            "scroll": 184
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow at 1024px",
+      "pass": true,
+      "detail": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 9,
+            "height": 109,
+            "scroll": 109
+          },
+          {
+            "font": 9,
+            "height": 148,
+            "scroll": 148
+          },
+          {
+            "font": 9,
+            "height": 98,
+            "scroll": 98
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow at 901px",
+      "pass": true,
+      "detail": {
+        "width": 901,
+        "scrollWidth": 901,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 7.91895,
+            "height": 95.875,
+            "scroll": 96
+          },
+          {
+            "font": 7.91895,
+            "height": 130.171875,
+            "scroll": 130
+          },
+          {
+            "font": 7.91895,
+            "height": 86.1875,
+            "scroll": 86
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow at 900px",
+      "pass": true,
+      "detail": {
+        "width": 900,
+        "scrollWidth": 900,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 12,
+            "height": 146.375,
+            "scroll": 146
+          },
+          {
+            "font": 12,
+            "height": 191.96875,
+            "scroll": 192
+          },
+          {
+            "font": 12,
+            "height": 124.78125,
+            "scroll": 125
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow at 768px",
+      "pass": true,
+      "detail": {
+        "width": 768,
+        "scrollWidth": 768,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 12,
+            "height": 146.375,
+            "scroll": 146
+          },
+          {
+            "font": 12,
+            "height": 191.96875,
+            "scroll": 192
+          },
+          {
+            "font": 12,
+            "height": 124.78125,
+            "scroll": 125
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow at 700px",
+      "pass": true,
+      "detail": {
+        "width": 700,
+        "scrollWidth": 700,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 12,
+            "height": 146.375,
+            "scroll": 146
+          },
+          {
+            "font": 12,
+            "height": 191.96875,
+            "scroll": 192
+          },
+          {
+            "font": 12,
+            "height": 124.78125,
+            "scroll": 125
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow at 390px",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 12,
+            "height": 179.96875,
+            "scroll": 180
+          },
+          {
+            "font": 12,
+            "height": 242.359375,
+            "scroll": 242
+          },
+          {
+            "font": 12,
+            "height": 158.375,
+            "scroll": 158
+          }
+        ]
+      }
+    },
+    {
+      "test": "No horizontal overflow at 320px",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320,
+        "badImages": 0,
+        "projectText": [
+          {
+            "font": 12,
+            "height": 196.765625,
+            "scroll": 197
+          },
+          {
+            "font": 12,
+            "height": 292.75,
+            "scroll": 293
+          },
+          {
+            "font": 12,
+            "height": 175.171875,
+            "scroll": 175
+          }
+        ]
+      }
+    },
+    {
+      "test": "Reduced-motion logo switches to still image",
+      "pass": true
+    },
+    {
+      "test": "No JavaScript errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "test": "All source-local URLs resolve to included files",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "test": "Imprint wording matches uploaded source after whitespace normalization",
+      "pass": true
+    },
+    {
+      "test": "No font binaries included",
+      "pass": true
+    }
+  ],
+  "requests": [],
+  "errors": []
+}

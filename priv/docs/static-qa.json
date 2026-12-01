@@ -1,0 +1,337 @@
+[
+  {
+    "name": "All local HTML and media-config references resolve",
+    "passed": true,
+    "details": {
+      "references": 161,
+      "missing": []
+    }
+  },
+  {
+    "name": "Exactly 12 complete media entries",
+    "passed": true
+  },
+  {
+    "name": "Every autoplay setting is false; no hover playback setting",
+    "passed": true
+  },
+  {
+    "name": "script.js: valid JavaScript syntax",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "video-player.js: valid JavaScript syntax",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "media-config.js: valid JavaScript syntax",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "No native video controls or autoplay attributes in either HTML page",
+    "passed": true
+  },
+  {
+    "name": "Requested page-one UI elements removed from source",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/contact-diagram.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/contact-flowers.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/contact-liquid.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/contact-red.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/contact-stamp.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/contact-yellow.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/edge-glow.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/logo-still.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/logo.gif",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-01-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-01.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-02-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-02.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-03-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-03.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-04-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-04.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-05-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-05.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-06-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-06.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-07-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-07.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-08-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-08.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-09-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-09.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-10-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-10.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-11-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-11.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-12-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-12.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-13-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-13.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-14-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-14.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-15-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-15.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-16-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-16.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-17-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-17.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-18-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-18.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-19-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-19.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-20-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-20.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-21-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-21.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-22-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-22.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-23-full.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/images/personal-23.webp",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/contact-motion.jpg",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/contact-motion.mp4",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-01.jpg",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-01.mp4",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-02.jpg",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-02.mp4",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-03.jpg",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-03.mp4",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-04.jpg",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/editorial-04.mp4",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/social-01.jpg",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/social-01.mp4",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/social-02.jpg",
+    "passed": true
+  },
+  {
+    "name": "Original asset unchanged: assets/videos/social-02.mp4",
+    "passed": true
+  },
+  {
+    "name": "Standalone imprint unchanged",
+    "passed": true
+  },
+  {
+    "name": "All 23 artwork positions, labels and attributes unchanged",
+    "passed": true
+  },
+  {
+    "name": "No font binaries bundled",
+    "passed": true
+  },
+  {
+    "name": "All five new videos decoded and source IDs matched",
+    "passed": true
+  },
+  {
+    "name": "Touch, preview and final regression checks all passed",
+    "passed": true
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "createdAt": "2026-12-01T11:38:16.303Z",
+  "note": "Original stream segments, not rendered MP4 files. Video choice is highest advertised bandwidth. Only one default external audio track is included. Subtitles and additional language tracks are not collected.",
+  "results": [
+    {
+      "id": "podcast-01",
+      "url": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95d3c8105f5f45710ddd/zmOYALe37L8l16pYaK9pV/playlist.m3u8",
+      "status": "complete",
+      "playlist": "podcast-01/playlist.m3u8",
+      "videoPlaylist": "podcast-01/video/playlist.m3u8",
+      "audioPlaylist": null,
+      "bytes": 5076028,
+      "videoSegments": 6,
+      "audioSegments": 0,
+      "variant": null
+    },
+    {
+      "id": "podcast-02",
+      "url": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95da5206b0b4f7b9b0e8/RwK2caChyAF2v5Y8lfVPW/playlist.m3u8",
+      "status": "complete",
+      "playlist": "podcast-02/playlist.m3u8",
+      "videoPlaylist": "podcast-02/video/playlist.m3u8",
+      "audioPlaylist": null,
+      "bytes": 5694535,
+      "videoSegments": 11,
+      "audioSegments": 0,
+      "variant": null
+    },
+    {
+      "id": "podcast-03",
+      "url": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95befe9db81fefc9af94/7vr6SsqxROhfvbcwzT5Vn/playlist.m3u8",
+      "status": "complete",
+      "playlist": "podcast-03/playlist.m3u8",
+      "videoPlaylist": "podcast-03/video/playlist.m3u8",
+      "audioPlaylist": null,
+      "bytes": 5394159,
+      "videoSegments": 7,
+      "audioSegments": 0,
+      "variant": null
+    },
+    {
+      "id": "podcast-04",
+      "url": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95c68d356437859b5c25/sJaAtwisaI9t-OAGMOhBo/playlist.m3u8",
+      "status": "complete",
+      "playlist": "podcast-04/playlist.m3u8",
+      "videoPlaylist": "podcast-04/video/playlist.m3u8",
+      "audioPlaylist": null,
+      "bytes": 6008272,
+      "videoSegments": 10,
+      "audioSegments": 0,
+      "variant": null
+    },
+    {
+      "id": "podcast-05",
+      "url": "https://v-p.rmcdn1.net/667c0397f1fa4e00168ad7d4/66ed6fb234a92e60aa0c9c78/686f95cc72086a9bbecdc1ee/BUseJef4rfbPPjR_uFBk4/playlist.m3u8",
+      "status": "complete",
+      "playlist": "podcast-05/playlist.m3u8",
+      "videoPlaylist": "podcast-05/video/playlist.m3u8",
+      "audioPlaylist": null,
+      "bytes": 5095392,
+      "videoSegments": 6,
+      "audioSegments": 0,
+      "variant": null
+    }
+  ]
+}

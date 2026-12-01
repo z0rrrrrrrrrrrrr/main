@@ -1,0 +1,128 @@
+{
+  "environment": "Headless Chromium; original local HTML/CSS/JS loaded in memory, with a test-only Blob URL resolver for supplied assets. No test adapters are included in the website.",
+  "desktopRun": {
+    "completedBehaviorChecks": 58,
+    "result": "All 58 completed behavioral checks passed. The later full-section screenshot operation hit the environment execution timeout; remaining checks from that run are not claimed.",
+    "verifiedMedia": [
+      "podcast-01",
+      "podcast-02",
+      "podcast-03",
+      "podcast-04",
+      "podcast-05",
+      "editorial-01",
+      "editorial-02",
+      "editorial-03",
+      "editorial-04",
+      "social-01",
+      "social-02",
+      "contact-motion"
+    ],
+    "verifiedForEveryVideo": [
+      "click starts playback and advances time",
+      "center icon fades during pointer-driven playback",
+      "native controls absent",
+      "click pauses and restores Play",
+      "seek near clip end decodes without media error"
+    ],
+    "otherVerifiedBehavior": [
+      "all 12 players initially paused",
+      "hover and scroll never start playback",
+      "page-one placeholder/instruction/reset removed",
+      "only one clip plays at a time",
+      "pointer movement reveals Pause and the icon fades again",
+      "offscreen video pauses and never auto-resumes",
+      "simulated visibilitychange pauses without autoresume",
+      "Space and Enter work",
+      "reduced motion never triggers playback but manual playback works"
+    ],
+    "responsiveWidthsWithoutHorizontalOverflow": [
+      320,
+      390,
+      768,
+      900,
+      901,
+      1024,
+      1440,
+      1920
+    ]
+  },
+  "touchAndPreviewChecks": [
+    {
+      "name": "Touch context starts all 12 videos paused with native controls disabled",
+      "passed": true
+    },
+    {
+      "name": "Touch tap starts playback and hides center button",
+      "passed": true
+    },
+    {
+      "name": "Second touch tap pauses and restores center button",
+      "passed": true
+    },
+    {
+      "name": "Mobile viewport screenshot captured",
+      "passed": true
+    },
+    {
+      "name": "Failed video displays readable fallback and hides dead control",
+      "passed": true
+    },
+    {
+      "name": "Preview includes 12 paused videos with the same central control",
+      "passed": true
+    },
+    {
+      "name": "Preview click-to-play works",
+      "passed": true
+    },
+    {
+      "name": "No JavaScript errors in touch and preview tests",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "finalRegressionChecksAfterLazySourceLoading": [
+    {
+      "name": "All 12 final players paused, no missing-video placeholders",
+      "passed": true
+    },
+    {
+      "name": "Final touch Play hides the center icon",
+      "passed": true
+    },
+    {
+      "name": "Untouched clips remain unloaded",
+      "passed": true
+    },
+    {
+      "name": "Final touch Pause restores Play",
+      "passed": true
+    },
+    {
+      "name": "Mobile poster layout rendered with no missing media",
+      "passed": true
+    },
+    {
+      "name": "Imprint dialog still opens",
+      "passed": true
+    },
+    {
+      "name": "Final player still pauses the previously active video",
+      "passed": true
+    },
+    {
+      "name": "Page-one removed elements remain absent",
+      "passed": true
+    },
+    {
+      "name": "No JavaScript errors in final checks",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "file:// navigation was blocked by the test environment; local resources were exercised through an in-memory harness instead",
+    "No real hosting, Firefox, Safari or physical-device testing",
+    "Touch was emulated in Chromium; hidden-tab behavior was tested with a simulated visibilitychange event",
+    "No claim of exact parity with original Readymag animation timing or its mobile layout"
+  ]
+}

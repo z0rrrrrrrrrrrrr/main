@@ -27,17 +27,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .soundrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--bd);border-radius:11px;padding:12px;margin:10px 0;font:500 12px system-ui,sans-serif}
 .soundrow input{flex:1;min-width:120px}
 .soundrow strong{font-size:13px}
-#suncontrol{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;width:min(470px,96vw);padding:11px 15px;pointer-events:auto;font:550 12px/1.35 system-ui,sans-serif}
-#suncontrol[hidden]{display:none!important}
-#suncontrol .sunrow{display:flex;align-items:center;gap:10px;width:100%}
-#suncontrol input{flex:1;min-width:80px;accent-color:#e3a23d;cursor:pointer}
-#suncontrol output{min-width:37px;text-align:right;font-variant-numeric:tabular-nums}
-#suncontrol .sunactions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:100%}
-#suncontrol .sunactions button{min-height:36px;font:550 12px system-ui,sans-serif;padding:7px 12px}
-#suncontrol .sunactions .pri{padding:7px 15px}
-#suntoggle.on{background:var(--acc);color:var(--onacc)}
-#suntoggle.on .ico{color:inherit}
-#suncontrol .sunhint{color:var(--mut);text-align:center;font-size:11px}
 
 
 #side{display:flex;flex-direction:column;gap:6px;pointer-events:auto;margin-left:auto}
@@ -164,13 +153,8 @@ textarea{height:120px;font:12px/1.3 ui-monospace,monospace}
 <body><div id="app">
 <canvas id="c"></canvas><div id="previewnote" class="card">Live preview · select a rock and a base</div>
 <div id="top"><div id="info" class="card"><div class="eyebrow">A little world of your own</div><div id="nm"></div><div id="day"></div><div id="bar"><i></i></div><div id="stat"></div><div id="ecostats"></div><div id="eventstatus" role="status"></div></div>
-<div id="side"><button data-a="sun" id="suntoggle" title="Face your rock toward the sun" aria-label="Sun positioning" aria-pressed="false"><span class="ico">&#9728;</span><span class="txt">Sun</span></button><button data-a="conditions" id="conditionstoggle" title="Show local moisture and sunlight" aria-label="Conditions: off" aria-pressed="false"><span class="ico">◒</span><span class="txt">Conditions</span></button><button data-a="shelf" title="Your collection" aria-label="Your collection"><span class="ico">▤</span><span class="txt">Collection</span></button><button data-a="tl" title="Growth timeline" aria-label="Growth timeline"><span class="ico">◷</span><span class="txt">Timeline</span></button><button data-a="compare" title="Before and after" aria-label="Before and after"><span class="ico">◐</span><span class="txt">Compare</span></button><button data-a="journal" title="Growth journal" aria-label="Growth journal"><span class="ico">✎</span><span class="txt">Journal</span></button><button data-a="photo" title="Photo mode" aria-label="Photo mode"><span class="ico">▣</span><span class="txt">Photo</span></button><button data-a="settings" title="Settings and data" aria-label="Settings and data"><span class="ico">⚙</span><span class="txt">Settings</span></button><button id="mu" data-a="mute" title="Toggle sound" aria-label="Toggle sound"><span class="ico">♪</span><span class="txt">Sound</span></button></div></div>
-<div id="bot"><div id="envlegend" class="card" hidden></div><div id="suncontrol" class="card" hidden>
- <strong>Turn the rock towards the sun</strong>
- <div class="sunrow"><label for="sunangle">Facing</label><input id="sunangle" type="range" min="0" max="359" step="1" value="0" aria-label="Stone orientation towards sunlight"><output id="sunangletext">0°</output></div>
- <div class="sunhint">Drag the rock left or right, or use the slider. Future plants favor the new light.</div>
- <div class="sunactions"><button data-a="sunreset">Reset facing</button><button class="pri" data-a="sundone">Done</button></div>
- </div><div id="toolwrap" class="card"><div id="tools"></div><div id="brushpanel" hidden><label for="bs">Brush size</label><input id="bs" type="range" min="0" max="5" step="1" value="2" aria-label="Brush size"><span id="brushtext">Small</span></div></div><div id="act"></div></div>
+<div id="side"><button data-a="conditions" id="conditionstoggle" title="Show local moisture and sunlight" aria-label="Conditions: off" aria-pressed="false"><span class="ico">◒</span><span class="txt">Conditions</span></button><button data-a="shelf" title="Your collection" aria-label="Your collection"><span class="ico">▤</span><span class="txt">Collection</span></button><button data-a="tl" title="Growth timeline" aria-label="Growth timeline"><span class="ico">◷</span><span class="txt">Timeline</span></button><button data-a="compare" title="Before and after" aria-label="Before and after"><span class="ico">◐</span><span class="txt">Compare</span></button><button data-a="journal" title="Growth journal" aria-label="Growth journal"><span class="ico">✎</span><span class="txt">Journal</span></button><button data-a="photo" title="Photo mode" aria-label="Photo mode"><span class="ico">▣</span><span class="txt">Photo</span></button><button data-a="settings" title="Settings and data" aria-label="Settings and data"><span class="ico">⚙</span><span class="txt">Settings</span></button><button id="mu" data-a="mute" title="Toggle sound" aria-label="Toggle sound"><span class="ico">♪</span><span class="txt">Sound</span></button></div></div>
+<div id="bot"><div id="envlegend" class="card" hidden></div><div id="toolwrap" class="card"><div id="tools"></div><div id="brushpanel" hidden><label for="bs">Brush size</label><input id="bs" type="range" min="0" max="5" step="1" value="2" aria-label="Brush size"><span id="brushtext">Small</span></div></div><div id="act"></div></div>
 <aside id="arrangePanel" class="card" hidden aria-label="Arrange ikebana stems"><div class="arr-head"><h3>Arrange studio</h3><div class="arr-head-buttons"><button data-a="arr-min" id="arrmin" aria-label="Collapse arrangement controls">Minimize</button><button data-a="arr-done" title="Close the arrangement studio">Done</button></div></div><div id="arrangeContents"></div></aside>
 <div id="can" style="display:none;position:absolute;font-size:44px;pointer-events:none;transform:translate(-50%,-50%)">🚿</div><div id="toast" class="card"></div><button id="ph" data-a="photo" aria-label="Exit photo mode">✕</button><button id="sn" data-a="snap" aria-label="Share picture">📸</button>
 <div id="modal" class="card" hidden></div>
@@ -197,15 +181,27 @@ const randomRockSeed=()=>Math.floor(Math.random()*900000)+100000;
 const parseRockSeed=value=>{const s=String(value).trim();if(!/^\d{1,10}$/.test(s))return null;const n=Number(s);return Number.isSafeInteger(n)&&n>=1&&n<=4294967295?n:null};
 let S=load(),V=null,tool="hand",pivot,tray,rockMesh,sel={r:"pebble",p:"moss",c:0,tray:"ceramic",relaxed:false,seed:randomRockSeed()},drops=[],rockN=100,rockMinY=-1,crit=[],hist=[],redo=[],brush=2,scrub=null,wm=null,pt=0,shelfG=null,preview=null,baseRockColors=null,wetMask=null,lastWet=-1,lastWetTick=0,rockRad=1,surfaceCDF=[],surfaceSum=0,forecast=null,forecastBuildingMeshes=[],forecastViewing=false;
 // Climate is evaluated on demand and on daily growth steps, never every animation frame.
-let faceClimate=[],envMode="off",lastClimatePaint=0,sunMode=false,prevSunEnv="off";
+let faceClimate=[],envMode="off",lastClimatePaint=0;
 // Moss carpets are a lightweight, surface-hugging mesh. They are derived from
 // existing plants and the day being viewed, never stored as thousands of extra plants.
 let mossCarpet=null,mossCoverage=0,mossRenderedDay=-1,mossCarpetRock=null;
 let arrangeKind="branch",selectedArrangement=null,selectedLayer=null,arrangeMarker=null,arrPanelCompact=false,arrControlEditing=false,arrTab="add",arrOpenGroups={arrangements:true,planted:true,wild:false},arrMoreWild=45,arrMoveArmed=false;
 // Fade moisture/material changes after watering instead of recolouring the whole rock in a single frame.
 let rockColorTween=null;
+// A single fixed world-space light. Rotating the rock changes the light-facing
+// surfaces, with no second orientation or separate Sun positioning mode.
 const SUN_DIR=new THREE.Vector3(.46,.79,.43).normalize();
-const sunVector=r=>SUN_DIR.clone().applyAxisAngle(new THREE.Vector3(0,1,0),-(((r&&Number(r.sunYaw))||0)*Math.PI/180));
+dl.position.copy(SUN_DIR).multiplyScalar(8);
+// Legacy v8-v14 collections stored a sunYaw. Read it when no full 3D orientation
+// has been saved yet, so existing gardens retain their former sun-facing side.
+function rockOrientation(r){
+ if(r&&Array.isArray(r.orient)&&r.orient.length===4&&r.orient.every(Number.isFinite)){
+  const q=new THREE.Quaternion().fromArray(r.orient);
+  if(q.lengthSq()>.0001)return q.normalize();
+ }
+ return new THREE.Quaternion().setFromAxisAngle(UP,((r&&Number(r.sunYaw))||0)*Math.PI/180)
+}
+const sunVector=r=>SUN_DIR.clone().applyQuaternion((r===V&&pivot?pivot.quaternion.clone():rockOrientation(r)).invert());
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const brushRadius=()=>brush===0?.055:.065+.075*brush,brushLabel=()=>["Detail","Fine","Small","Medium","Large","Broad"][brush];
 const viewTime=()=>scrub===null?Date.now():V.start+scrub*GROW*DAY;
@@ -224,15 +220,7 @@ const cv=$("c"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,p
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,60);let zoom=1;
 const hl=new THREE.HemisphereLight(0xffffff,0x6b5a4a,.95);sc.add(hl);const dl=new THREE.DirectionalLight(0xfff2dd,1.1);dl.position.set(3,5,4);sc.add(dl);
 const rimLight=new THREE.DirectionalLight(0xd0e9ff,.55);rimLight.position.set(-4,3,-2);sc.add(rimLight);
-// The visible sun is a small fixed light reference, shown only while positioning.
-const sunVisual=new THREE.Group(),sunCore=new THREE.Mesh(new THREE.SphereGeometry(.14,14,10),new THREE.MeshBasicMaterial({color:0xffe6a3}));
-sunVisual.add(sunCore);
-for(let i=0;i<10;i++){
- const a=i*Math.PI/5,beam=new THREE.Mesh(new THREE.CylinderGeometry(.010,.010,.08,6),new THREE.MeshBasicMaterial({color:0xf2bd62}));
- beam.position.set(Math.cos(a)*.235,Math.sin(a)*.235,0);
- beam.rotation.z=a-Math.PI/2;sunVisual.add(beam)
-}
-sunVisual.position.copy(SUN_DIR).multiplyScalar(2.55);sunVisual.visible=false;sc.add(sunVisual);
+// The sun stays in a fixed direction and does not need a visible positioning gizmo.
 function rs(){const w=$("app").clientWidth,h=$("app").clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  // The small-screen studio uses a split workspace: the rock remains visible ABOVE the editor.
  const shift=w<=720&&tool==="arrange"&&!arrPanelCompact&&!arrMoveArmed&&V&&!V.tmp?-.62:0;
@@ -479,7 +467,7 @@ function layerGroupsHTML(){
 }
 function renderArrangePanel(){
  const panel=$("arrangePanel");if(!panel)return;
- const active=tool==="arrange"&&editable()&&!sunMode&&!!pivot&&!shelfG;
+ const active=tool==="arrange"&&editable()&&!!pivot&&!shelfG;
  panel.hidden=!active;panel.classList.toggle("compact",arrPanelCompact);panel.classList.toggle("move-target",arrMoveArmed);
  const mobile=window.innerWidth<=720;
  document.body.classList.toggle("arranging",active&&mobile&&!arrPanelCompact&&!arrMoveArmed);
@@ -600,7 +588,7 @@ function siteClimate(r,faceIndex,p,n,checkShadow=true){
  const info=faceClimate[faceIndex]||null;
  const light=sunVector(r),radial=p.clone().normalize(),baseSun=clamp(n.dot(light));
  let sun=baseSun,crevice=info?info.crease:clamp(.09+(1-n.dot(radial))*.4);
- // The physical facing is saved separately from inspection/view rotation.
+ // Light exposure follows the current rock rotation, including vertical tilt.
  // Raycasting once per visited face detects rock walls that cast actual shadows.
  if(checkShadow&&info&&info.occluded===null&&sun>.09&&pivot&&rockMesh){
   pivot.updateMatrixWorld(true);
@@ -841,7 +829,7 @@ function build(r){
  let A=0;surfaceCDF=[];{const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();for(let f=0;f<P.count;f+=3){a.fromBufferAttribute(P,f);b.fromBufferAttribute(P,f+1).sub(a);c.fromBufferAttribute(P,f+2).sub(a);A+=b.cross(c).length()/2;surfaceCDF.push(A)}}surfaceSum=A;rockN=Math.max(40,Math.min(520,Math.round(2*A/.06)));
  g.computeVertexNormals();g.computeBoundingBox();
   pivot=new THREE.Group();rockMesh=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({vertexColors:true,flatShading:true,roughness:.82,metalness:.01,clearcoat:.13,clearcoatRoughness:.22}));pivot.add(rockMesh);sc.add(pivot);
-  pivot.quaternion.setFromAxisAngle(UP,((r.sunYaw||0)*Math.PI/180));
+  pivot.quaternion.copy(rockOrientation(r));
   baseRockColors=g.attributes.color.array.slice();wetMask=new Float32Array(g.attributes.position.count);lastWet=-1;
   faceClimate=makeFaceClimate(g);
   updateWet(r);
@@ -998,44 +986,32 @@ function stepRockColorTween(now){
  color.needsUpdate=true;
  if(t>=1)rockColorTween=null;
 }
-// Only deliberate Sun mode gestures change this saved physical orientation.
-// Ordinary Turn gestures are inspection only and do not change growth conditions.
-function updateSunYaw(value){
- if(!canGrow(V)||!pivot)return;
- const old=(Number(V.sunYaw)||0),next=((Math.round(value)%360)+360)%360;
- const delta=((next-old+540)%360)-180;
- V.sunYaw=next;
- if(delta){pivot.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(UP,delta*Math.PI/180));
-  for(const f of faceClimate)f.occluded=null;
-  lastWet=-1;updateWet(V);updateMossCarpet(V)
- }
- const slider=$("sunangle"),out=$("sunangletext");if(slider)slider.value=String(next);if(out)out.textContent=next+"°";
-}
-function toggleSunMode(force){
- const active=force===undefined?!sunMode:!!force;
- if(active===sunMode)return;
- if(active){
-  if(!canGrow(V)||!pivot||shelfG)return;
-  selectArrangement(null);closeM();sunMode=true;prevSunEnv=envMode;tool="hand";
-  if(wm){wm=null;$("can").style.display="none"}
-  // Recenter the displayed stone to its committed placement orientation.
-  pivot.quaternion.setFromAxisAngle(UP,((V.sunYaw||0)*Math.PI/180));
-  if(preview)preview.visible=false;sunVisual.visible=true;setEnvMode("light");
+// Commit a Turn gesture to the existing rock and invalidate growth forecasts.
+// Climate samples remain attached to local rock faces while the light stays fixed.
+function commitRockTurn(){
+ if(!pivot||!V||V.tmp)return;
+ pivot.quaternion.normalize();
+ V.orient=pivot.quaternion.toArray().map(x=>+x.toFixed(7));
+ // The old single-axis value is only a backwards-compatibility fallback.
+ for(const face of faceClimate)face.occluded=null;
+ pivot.updateMatrixWorld(true);
+ clearForecast();
+ if(scrub!==null){
+  const selected=Math.max(1,Math.round(scrub*GROW));
+  updateTimelineDay(selected);
  }else{
-  sunMode=false;sunVisual.visible=false;save();setEnvMode(prevSunEnv);
+  updateMossCarpet(V);
+  lastWet=-1;
+  updateWet(V,envMode==="off"); // Fade changed moisture, never flash the whole rock.
  }
- const button=$("suntoggle");button.classList.toggle("on",sunMode);
- button.setAttribute("aria-pressed",String(sunMode));
- $("suncontrol").hidden=!sunMode;
- if(sunMode){$("sunangle").value=String(V.sunYaw||0);$("sunangletext").textContent=(V.sunYaw||0)+"°"}
- ui();
+ save();
 }
 function setEnvMode(next){
  envMode=next;if(mossCarpet)mossCarpet.visible=next==="off"&&mossCarpet.geometry.attributes.position.count>0;
  const legend=$("envlegend"),btn=$("conditionstoggle");
  legend.hidden=next==="off";
  if(next==="moisture")legend.textContent="Moisture map · teal = wetter · exposed stone = drier";
- if(next==="light")legend.textContent="Sunlight map · gold = brighter · blue = shaded";
+ if(next==="light")legend.textContent="Sunlight map · turn the rock to change exposure · gold = brighter · blue = shaded";
  btn.setAttribute("aria-label","Conditions: "+(next==="off"?"off":next));
  btn.setAttribute("aria-pressed",String(next!=="off"));
  btn.title="Conditions: "+(next==="off"?"Off":next)+" · click for next view";
@@ -1180,12 +1156,11 @@ function updateTimelineDay(day){
  const desc=$("forecastnote");if(desc)desc.hidden=selected<=today;
 }
 
-let drag=null;
+let drag=null,lastTurnMap=0;
 cv.onpointerdown=e=>{
  if(!S.mute)unlockAudio();
  if(shelfG){const h=hit(e).intersectObjects(shelfG.children.filter(c=>c.userData.i!==undefined),true)[0];if(h){let o=h.object;while(o&&o.userData.i===undefined)o=o.parent;if(o){const i=o.userData.i;exit3d();show(S.shelf[i])}}return}
  cv.setPointerCapture(e.pointerId);
- if(sunMode){drag={x:e.clientX,y:e.clientY,sun:true};return}
  if(wm){wm.down=true;wm.x=e.clientX;wm.y=e.clientY;$("can").style.display="block";$("can").style.left=e.clientX+"px";$("can").style.top=e.clientY-45+"px";return}
  if(tool==="arrange"&&editable()){
   if(arrMoveArmed&&selectedLayer){
@@ -1204,10 +1179,6 @@ cv.onpointerdown=e=>{
  if(tool!=="hand"){act(e);if(tool!=="erase"&&!S.mute)rustle()}updateBrushPreview(e)
 };
 cv.onpointermove=e=>{
- if(sunMode){
-  if(drag&&drag.sun){updateSunYaw((V.sunYaw||0)+(e.clientX-drag.x)*.72);drag.x=e.clientX;drag.y=e.clientY}
-  return
- }
  if(wm){wm.x=e.clientX;wm.y=e.clientY;$("can").style.left=e.clientX+"px";$("can").style.top=e.clientY-45+"px";return}
  if(drag&&drag.arrange){
   if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
@@ -1218,13 +1189,20 @@ cv.onpointermove=e=>{
  if(tool==="hand"){
   if(!pivot)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),dx*.01).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),dy*.01));pivot.quaternion.premultiply(q)
+  const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),dx*.01).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),dy*.01));
+  pivot.quaternion.premultiply(q).normalize();
+  if(Math.abs(dx)+Math.abs(dy)>.15)drag.turned=true;
+  // In the sunlight/moisture view, update the local exposure while turning.
+  // Throttle map updates so normal rotation stays responsive on slower devices.
+  if(envMode!=="off"&&V&&!V.tmp&&performance.now()-lastTurnMap>280){
+   for(const face of faceClimate)face.occluded=null;
+   lastWet=-1;updateWet(V);lastTurnMap=performance.now();
+  }
  }else act(e);
  drag.x=e.clientX;drag.y=e.clientY;updateBrushPreview(e)
 };
 cv.onpointerleave=()=>{if(preview)preview.visible=false};
 cv.onpointerup=cv.onpointercancel=()=>{
- if(sunMode&&drag&&drag.sun)save();
  if(drag&&drag.arrange){
   if(drag.moved||drag.created)save();
   else if(drag.didRemember&&hist.length)hist.pop();
@@ -1234,7 +1212,14 @@ cv.onpointerup=cv.onpointercancel=()=>{
  if(drag&&tool!=="hand"&&editable()){
   const h=hist[hist.length-1];if(h&&JSON.stringify(h.p)===JSON.stringify(V.plants)&&JSON.stringify(h.a)===JSON.stringify(V.auto||[]))hist.pop()
  }
- if(drag&&V&&!V.tmp){save();if(tool!=="hand"&&tool!=="arrange")updateMossCarpet(V)}drag=null;ui()
+ if(drag&&V&&!V.tmp){
+  if(tool==="hand"){
+   if(drag.turned)commitRockTurn();
+  }else{
+   save();if(tool!=="arrange")updateMossCarpet(V)
+  }
+ }
+ drag=null;ui()
 };
 cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.min(1.7,Math.max(.5,zoom+e.deltaY*.001));rs()},{passive:false});
 let pinch=null;cv.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoom=Math.min(1.7,Math.max(.5,zoom*pinch/d));pinch=d;rs()}},{passive:true});cv.addEventListener("touchend",()=>pinch=null);
@@ -1477,7 +1462,7 @@ function water(){const m=new THREE.MeshStandardMaterial({color:0x4aa3e8,transpar
 const editable=()=>scrub===null&&canGrow(V)&&(grown(V)||V===S.active);
 function show(r){
  clearForecast();clearSeasonalParticles();hist=[];redo=[];
- sunMode=false;selectedArrangement=null;selectedLayer=null;arrangeMarker=null;arrControlEditing=false;arrMoveArmed=false;arrTab="add";document.body.classList.remove("arranging");$("arrangePanel").hidden=true;sunVisual.visible=false;$("suncontrol").hidden=true;$("suntoggle").classList.remove("on");$("suntoggle").setAttribute("aria-pressed","false");
+ selectedArrangement=null;selectedLayer=null;arrangeMarker=null;arrControlEditing=false;arrMoveArmed=false;arrTab="add";document.body.classList.remove("arranging");$("arrangePanel").hidden=true;
  if(wm){wm=null;$("can").style.display="none"}
  scrub=null;V=r;zoom=1;rs();build(r);setEnvMode("off");ui()
 }
@@ -1501,7 +1486,7 @@ function ui(){
  const kinds=new Set(living.map(x=>x.k));
  $("ecostats").textContent=living.length+" plant"+(living.length===1?"":"s")+"  ·  "+kinds.size+" " +(kinds.size===1?"variety":"varieties")+(r.eco&&r.eco.pollinations?"  ·  "+r.eco.pollinations+" pollinations":"")+(r.relaxed?"  ·  Relaxed":"");
  $("eventstatus").textContent=weatherDescription(r);
- const can=editable();$("toolwrap").style.display=can&&!sunMode?"flex":"none";
+ const can=editable();$("toolwrap").style.display=can?"flex":"none";
  if(can){
   const names=[["hand","✋","Turn"],...Object.entries(PL).map(([k,v])=>[k,v[0],v[1]]),["arrange","✿","Arrange"],["erase","⌫","Erase"]];
   $("tools").innerHTML=names.map(([k,e,n])=>`<button data-t="${k}" aria-label="${n}" title="${n}" class="${tool===k?"on":""}">${e}<small>${n}</small></button>`).join("")+`<span class="toolsep" aria-hidden="true"></span><button data-a="undo" title="Undo" aria-label="Undo" ${hist.length?"":"disabled"}>↶<small>Undo</small></button><button data-a="redo" title="Redo" aria-label="Redo" ${redo.length?"":"disabled"}>↷<small>Redo</small></button>`;
@@ -1509,7 +1494,7 @@ function ui(){
   if(preview&&(tool==="hand"||tool==="erase"||tool==="arrange"))preview.visible=false
  }
  renderArrangePanel();markArrangement();
- $("act").style.display=sunMode?"none":"flex";
+ $("act").style.display="flex";
  $("act").innerHTML=wm?`<div id="waterprogress" class="card"><span>Hold or drag across the rock to pour</span><div><i id="meter" style="width:${wm.t/1.5*100}%"></i></div></div><button data-a="water">Cancel</button>`:
    !a?`<button data-a="pv" aria-label="Previous rock">◀</button><button data-a="nx" aria-label="Next rock">▶</button>${grown(r)?'<button class="pri" data-a="water">Water this rock</button>':''}`+(S.active?`<button data-a="back">Back to ${esc(S.active.name)}</button>`:`<button data-a="new">Adopt a new rock</button>`):
    d?`<button class="pri" data-a="rest">Keep on shelf & adopt new</button>`:
@@ -1542,7 +1527,7 @@ function archive(st){
 }
 function adopt(){
  const name=($("in").value.trim()||"Rocky").slice(0,20),now=Date.now();
- const r={id:now.toString(36)+Math.random().toString(36).slice(2,6),name,type:sel.r,tint:sel.c,tray:sel.tray,w:sel.w,h:sel.h,ro:sel.ro,seed:sel.seed,sunYaw:0,start:now,last:now,wetAt:now,relaxed:!!sel.relaxed,status:"growing",plants:[],auto:[],eco:{lastStep:0,pollinations:0,events:[]}};
+ const r={id:now.toString(36)+Math.random().toString(36).slice(2,6),name,type:sel.r,tint:sel.c,tray:sel.tray,w:sel.w,h:sel.h,ro:sel.ro,seed:sel.seed,orient:[0,0,0,1],start:now,last:now,wetAt:now,relaxed:!!sel.relaxed,status:"growing",plants:[],auto:[],eco:{lastStep:0,pollinations:0,events:[]}};
  S.defaultRelaxed=!!sel.relaxed;S.active=r;show(r);
  const k=sel.p,n=k==="moss"?9:k==="bonsai"?1:5;
  for(let i=0;i<n;i++){
@@ -1551,7 +1536,7 @@ function adopt(){
  }
  logEvent(r,"You adopted "+name+" and planted the first "+PL[k][1].toLowerCase()+".",now);
  tool="hand";updateMossCarpet(r);save();ui();
- if(!S.seen){S.seen=1;save();openM(`<h2>Welcome to your little world</h2><p>Choose a plant and brush it onto the stone. The glowing circle shows your brush footprint. Plants spread gradually, and insects sometimes carry pollen or spores.</p><p><b>Rotate:</b> choose Turn and drag. <b>Water:</b> press and hold on the rock. After day 30, you can still tend it on the shelf.</p><div class="row"><button class="pri" data-a="close">Start gardening</button></div>`)}
+ if(!S.seen){S.seen=1;save();openM(`<h2>Welcome to your little world</h2><p>Choose a plant and brush it onto the stone. The glowing circle shows your brush footprint. Plants spread gradually, and insects sometimes carry pollen or spores.</p><p><b>Turn:</b> drag the rock to choose which areas face the fixed light. Its orientation is saved. <b>Water:</b> press and hold on the rock. After day 30, you can still tend it on the shelf.</p><div class="row"><button class="pri" data-a="close">Start gardening</button></div>`)}
  else{closeM();toast(name+" is yours")}
 }
 // ---------- modals ----------
@@ -1587,7 +1572,7 @@ function settings(){
  const r=V,can=canGrow(r);
  openM(`<h2>Garden settings</h2><p>Choose how you want to care for your miniature world. Your collection is stored locally in this browser.</p>
  ${can?`<label class="checkrow"><input type="checkbox" id="relax-current" ${r.relaxed?"checked":""}><span><b>Relaxed care for ${esc(r.name)}</b><br><span class="hint">Your rock won't die if you miss a few days. Growth still follows real time.</span></span></label>`:""}
- ${can?`<p class="hint"><b>Sun-facing position:</b> ${(r.sunYaw||0)}°. Close Settings and choose Sun to rotate the stone towards the light. This only changes future growth.</p>`:""}
+ ${can?`<p class="hint"><b>Sunlight:</b> Choose Turn and rotate the rock. The light stays fixed, and the side facing it receives more sunlight. Your rock's angle is saved for future growth. Use Conditions to see the light map.</p>`:""}
  ${can?`<label class="checkrow"><input type="checkbox" id="weather-current" ${r.weatherOff?"":"checked"}><span><b>Occasional nature events</b><br><span class="hint">Brief mist, sunbreaks and breezes can affect your rock. Seasonal snow and falling petals appear only in occasional short bursts. Disabling this stops all weather effects and falling particles.</span></span></label>`:""}
  <label class="checkrow"><input type="checkbox" id="wet-fx" ${S.waterFxOff?"":"checked"}><span><b>Wet-stone visuals</b><br><span class="hint">Show a gentle darkening where you water. Turn this off if your browser shows any flashes; watering still influences plant growth.</span></span></label>
  <h3>Sound</h3><div class="soundrow"><strong>Volume</strong><input type="range" id="soundvol" min="0" max="100" step="5" value="${Math.round(volume()*100)}" aria-label="Sound effects volume"><output id="soundvolvalue">${Math.round(volume()*100)}%</output><button type="button" data-a="sound-test">Test sound</button></div>
@@ -1596,7 +1581,7 @@ function settings(){
  <div class="row"><button data-a="data">Export / import collection</button><button data-a="help">How to play</button></div>
  <p class="hint">Tip: use M for moss, G for grass, F for flowers, A for Arrange, H for rotate and Ctrl+Z to undo.</p>`)
 }
-function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate:</b> Select Turn and drag to inspect without affecting the ecosystem. Select Sun to turn the rock toward the visible sun and influence future growth. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss first forms tufts, then creeps over the stone as a thin carpet. From day 1 to 30 its patches widen and merge, while dry, sunny parts remain exposed. Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Arrange / ikebana:</b> Select Arrange and open Add to place Branches, Reeds or Blossoms, or use Layers to select any manually planted or naturally grown element. Hide, lock, name, reorder and select individual layers. The Edit tab changes size, rotation, lean, curve and foliage; Height scales the whole arrangement proportionally. Drag a selected unlocked piece over the rock to move it. Use the Three-line study as a starting point. Arranged pieces do not self-propagate. A opens Arrange mode.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
+function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate & sunlight:</b> Select Turn and drag to rotate the rock. The light stays fixed, so turning and tilting it changes which areas receive sunlight, and your orientation is saved for future growth. Use Conditions to inspect its sunlight map. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss first forms tufts, then creeps over the stone as a thin carpet. From day 1 to 30 its patches widen and merge, while dry, sunny parts remain exposed. Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Arrange / ikebana:</b> Select Arrange and open Add to place Branches, Reeds or Blossoms, or use Layers to select any manually planted or naturally grown element. Hide, lock, name, reorder and select individual layers. The Edit tab changes size, rotation, lean, curve and foliage; Height scales the whole arrangement proportionally. Drag a selected unlocked piece over the rock to move it. Use the Three-line study as a starting point. Arranged pieces do not self-propagate. A opens Arrange mode.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
 function journal(){
  if(!V||V.tmp)return;const r=V,events=(r.eco&&r.eco.events||[]),days=Math.max(1,Math.floor((Date.now()-r.start)/DAY)+1),natural=(r.auto||[]).filter(p=>p.born).length;
  const rows=events.length?events.map(e=>`<div class="journalentry"><time>Day ${Math.max(1,Math.floor((e.at-r.start)/DAY)+1)}</time><span>${esc(e.what)}</span></div>`).join(""):`<p>New events will appear as your rock grows.</p>`;
@@ -1624,7 +1609,7 @@ let armed=null;
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const D=b.dataset;
  if(!S.mute)unlockAudio();
- if(D.t){arrMoveArmed=false;if(sunMode)toggleSunMode(false);tool=D.t;if(tool!=="arrange")selectArrangement(null);if(preview)preview.visible=false;ui();rs();return}
+ if(D.t){arrMoveArmed=false;tool=D.t;if(tool!=="arrange")selectArrangement(null);if(preview)preview.visible=false;ui();rs();return}
  if(D.arrKind){arrangeKind=D.arrKind;arrTab="add";renderArrangePanel();return}
  if(D.arrTab){arrMoveArmed=false;if(D.arrTab==="edit"&&!selectedLayer){toast("Select a layer first");arrTab="layers"}else arrTab=D.arrTab;renderArrangePanel();return}
  if(D.layerGroup){arrOpenGroups[D.layerGroup]=!arrOpenGroups[D.layerGroup];renderArrangePanel();return}
@@ -1668,9 +1653,6 @@ document.addEventListener("click",e=>{
  else if(a==="arr-prune"&&selectedArrangement&&!selectedLayer.locked){
   arrangeRemember();applyArrangementControl("fullness",Math.max(0,+(selectedArrangement.userData.p.arr.fullness||0)-.2));save();renderArrangePanel();ui()
  }
- else if(a==="sun")toggleSunMode();
- else if(a==="sundone")toggleSunMode(false);
- else if(a==="sunreset"){updateSunYaw(0);save()}
  else if(a==="close")closeM();
  else if(a==="undo")undo();else if(a==="redo")redoIt();
  else if(a==="photo"){document.body.classList.toggle("photo");if(preview)preview.visible=false}
@@ -1747,9 +1729,6 @@ document.addEventListener("input",e=>{
   if(!arrControlEditing){arrangeRemember();arrControlEditing=true}
   applyArrangementControl(e.target.dataset.arrField,+e.target.value);save();return
  }
- if(e.target.id==="sunangle"){
-  if(sunMode){updateSunYaw(+e.target.value);save()}
- }
  if(e.target.id==="bs"){brush=Math.max(0,Math.min(5,+e.target.value));$("brushtext").textContent=brushLabel();if(preview)preview.scale.setScalar(brushRadius())}
  if(e.target.id==="soundvol"){
   S.volume=clamp(+e.target.value/100);save();$("soundvolvalue").textContent=Math.round(S.volume*100)+"%"
@@ -1763,7 +1742,7 @@ document.addEventListener("keydown",e=>{
  if(tool==="arrange"&&selectedLayer&&(e.key==="Delete"||e.key==="Backspace")){e.preventDefault();removeSelectedLayer();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redoIt():undo();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redoIt();return}
- if(!editable()||sunMode)return;
+ if(!editable())return;
  const shortcuts={h:"hand",m:"moss",g:"grass",f:"pink",y:"yellow",u:"mush",a:"arrange",e:"erase"},k=shortcuts[e.key.toLowerCase()];
  if(k){tool=k;if(k!=="arrange")selectLayer(null);ui();rs()}
 });

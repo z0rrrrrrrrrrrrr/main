@@ -1,14 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moss Rock · Living Garden</title>
+<title>Moss Rock · Little World v25</title>
 <style>
 :root{--bg1:#edf4e9;--bg2:#a7c7b1;--ink:#24382e;--mut:#5a7765;--card:rgba(249,253,246,.90);--acc:#387954;--onacc:#fff;--bd:rgba(50,91,66,.16);--bad:#a74c3d;--shadow:0 12px 40px rgba(32,64,43,.12);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1a2921;--bg2:#344b3b;--ink:#e7f2e7;--mut:#b2c5b6;--card:rgba(30,46,36,.92);--acc:#8bd1a2;--onacc:#152a1c;--bd:rgba(220,244,221,.19);--bad:#e09b86;--shadow:0 12px 40px rgba(0,0,0,.2);color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:radial-gradient(ellipse at 48% 32%,var(--bg1),var(--bg2));color:var(--ink);font:15px/1.42 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;overflow:hidden}
-#app{position:relative;height:100dvh;min-height:320px;overflow:hidden}
+#app{position:relative;height:100dvh;min-height:320px;overflow:hidden;background:transparent!important}
+#worldSky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;background-color:var(--sky-color,#223b34);background-image:none;transition:background-color 1.8s ease}
+/* A single solid colour remains behind the entire scene. The translucent wash
+   provides dusk/night atmosphere without reintroducing a horizon or gradient. */
+#skyWash{position:absolute;inset:0;background:#0b1528;opacity:0;transition:opacity 5s ease,background-color 6s ease;pointer-events:none}
+
+#skyStars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(circle,#fffbdc 1px,transparent 1.8px),radial-gradient(circle,#fff 1px,transparent 2px);background-size:139px 115px,207px 166px;background-position:12px 30px,94px 70px;transition:opacity 4s ease}
+#skyMoon{position:absolute;pointer-events:none;border-radius:50%;opacity:0;transform:translate(-50%,-50%);will-change:transform,opacity}
+#skyMoon{width:clamp(35px,5.4vw,85px);height:clamp(35px,5.4vw,85px);background:radial-gradient(circle,#fcfcf0 0%,#dce7ea 35%,#dce6ee44 58%,transparent 75%)}
+/* Long, quiet cloud drifts only: no landscape, mountains or visual horizon. */
+#skyCloud{position:absolute;inset:-9% -22%;opacity:.10;pointer-events:none;filter:blur(19px);
+ transition:opacity 12s ease;animation:openSkyDrift 260s ease-in-out infinite alternate;
+ background:radial-gradient(ellipse 18% 6% at 20% 27%,rgba(245,248,241,.43),transparent 90%),
+ radial-gradient(ellipse 21% 7% at 53% 19%,rgba(245,249,245,.46),transparent 92%),
+ radial-gradient(ellipse 23% 8% at 86% 37%,rgba(233,242,241,.46),transparent 90%),
+ radial-gradient(ellipse 27% 9% at 22% 64%,rgba(221,233,233,.26),transparent 93%)}
+#skyCloud::before,#skyCloud::after{content:"";position:absolute;inset:0;pointer-events:none}
+#skyCloud::before{background:radial-gradient(ellipse 22% 5% at 40% 42%,rgba(242,246,243,.33),transparent 92%),radial-gradient(ellipse 17% 5% at 77% 58%,rgba(242,245,240,.29),transparent 92%)}
+#skyCloud::after{background:radial-gradient(ellipse 25% 7% at 63% 70%,rgba(235,240,234,.20),transparent 91%)}
+@keyframes openSkyDrift{from{transform:translateX(-2.2%)}to{transform:translateX(4.5%)}}
+@media(prefers-reduced-motion:reduce){#skyCloud{animation:none}}
+
+body.watching #worldSky{filter:saturate(.88)}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 #top{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:10px;align-items:flex-start;pointer-events:none;z-index:2}
@@ -24,6 +46,24 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #eventstatus:empty{display:none}
 #envlegend{padding:9px 13px;font:550 12px system-ui,sans-serif;max-width:92vw;white-space:normal;text-align:center;pointer-events:none}
 #envlegend[hidden]{display:none}
+#returnSummary.visit-summary{font:600 11px system-ui,sans-serif;text-align:left;min-height:32px;padding:8px 10px;margin-top:8px;max-width:100%;border-radius:8px;border-color:var(--bd);color:var(--acc)}
+#returnSummary[hidden]{display:none}
+.world-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0;font:500 12px system-ui,sans-serif}
+.world-row select{font:500 13px system-ui,sans-serif;border:1px solid var(--bd);color:var(--ink);background:var(--card);border-radius:10px;min-height:38px;padding:6px 9px}
+/* Preset colour swatches are large enough for mouse and touch use. */
+#sky-color-picker{margin:8px 0 15px;padding:13px;border:1px solid var(--bd);border-radius:14px}
+.sky-color-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;font:600 13px system-ui,sans-serif}
+#sky-preview-chip{width:26px;height:26px;border-radius:8px;border:1px solid var(--bd);background:#223b34;flex:none}
+#sky-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#sky-presets button{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:42px;padding:7px 8px;border-radius:10px;text-align:left;font:550 11px/1.2 system-ui,sans-serif;white-space:normal}
+#sky-presets button.on{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+.sky-swatch{display:inline-block;width:25px;height:25px;flex:none;border:1px solid rgba(75,90,84,.2);border-radius:8px}
+.sky-custom-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font:550 12px system-ui,sans-serif}
+#sky-custom-picker{width:54px;height:42px;padding:3px;border:1px solid var(--bd);border-radius:10px;background:var(--card);cursor:pointer}
+#sky-custom-hex{width:112px;min-width:100px;max-width:145px;font:600 13px ui-monospace,Consolas,monospace;text-transform:uppercase;padding:9px 10px}
+#sky-custom-error{color:var(--bad);font:500 11px system-ui,sans-serif;margin:3px 0 0}
+@media(max-width:480px){#sky-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .soundrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--bd);border-radius:11px;padding:12px;margin:10px 0;font:500 12px system-ui,sans-serif}
 .soundrow input{flex:1;min-width:120px}
 .soundrow strong{font-size:13px}
@@ -155,20 +195,52 @@ textarea{height:120px;font:12px/1.3 ui-monospace,monospace}
 #watchtoggle.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 #watchExit{display:none;position:absolute;z-index:8;right:13px;top:13px;min-height:36px;font:550 12px system-ui,sans-serif;opacity:.65;backdrop-filter:blur(8px)}
 #watchExit:hover,#watchExit:focus-visible{opacity:1}
+#watchFull{display:none;position:absolute;z-index:8;right:136px;top:13px;font:550 12px system-ui,sans-serif;opacity:.65;min-height:36px}
+#watchFull:hover,#watchFull:focus-visible{opacity:1}
 #watchNote{display:none;position:absolute;bottom:25px;left:50%;transform:translateX(-50%);z-index:7;color:var(--ink);font:500 13px system-ui,sans-serif;padding:9px 14px;max-width:85vw;text-align:center;opacity:0;transition:opacity 1.2s;pointer-events:none}
 body.watching #top,body.watching #bot,body.watching #arrangePanel{display:none!important}
-body.watching #watchExit,body.watching #watchNote{display:block}
+body.watching #watchExit,body.watching #watchNote,body.watching #watchFull{display:block}
+body.watching #watchExit,body.watching #watchFull{opacity:.16;transition:opacity .4s}
+body.watching #watchExit:hover,body.watching #watchFull:hover,body.watching #watchExit:focus-visible,body.watching #watchFull:focus-visible{opacity:1}
+@media(hover:none){body.watching #watchExit,body.watching #watchFull{opacity:.70}}
 body.watching #c{pointer-events:none}
 @media(prefers-reduced-motion:reduce){#watchNote{transition:none}}
+
+/* v25: three primary destinations, secondary tools only on demand. */
+#side{display:flex;flex-direction:column;gap:7px}
+#side button{min-width:51px;justify-content:center;min-height:44px}
+#side #gardentoggle.on,#side #watchtoggle.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#moretoggle[aria-expanded="true"]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#morePanel{position:absolute;top:66px;right:80px;width:210px;z-index:6;padding:7px;display:grid;gap:4px}
+#morePanel[hidden]{display:none!important}
+#morePanel button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;min-height:39px;font:550 12px system-ui,sans-serif;padding:9px 10px}
+#morePanel button:hover{background:color-mix(in srgb,var(--card),var(--acc) 12%)}
+body.watching #morePanel,body.photo #morePanel{display:none!important}
+#historyTabs{display:flex;gap:5px;padding:4px;background:rgba(127,151,131,.13);border-radius:11px;margin:12px 0}
+#historyTabs button{flex:1;padding:9px 6px;border:0;background:transparent;font:600 12px system-ui,sans-serif;min-height:39px}
+#historyTabs button.on{background:var(--card);box-shadow:0 1px 5px rgba(0,0,0,.1);color:var(--acc)}
+.history-body{min-height:120px}
+.settings-section{border:1px solid var(--bd);border-radius:13px;margin:10px 0;overflow:hidden}
+.settings-section summary{padding:13px 15px;cursor:pointer;font:650 13px system-ui,sans-serif;background:rgba(115,151,128,.08);list-style:none}
+.settings-section summary::-webkit-details-marker{display:none}
+.settings-section summary::after{content:"⌄";float:right;color:var(--mut)}
+.settings-section[open] summary::after{content:"⌃"}
+.settings-section .settings-content{padding:8px 14px 14px}
+.settings-section .hint{font-size:12px;line-height:1.55}
+#historyTabs button:focus-visible,#side button:focus-visible{outline-offset:1px}
+@media (min-width:1050px){#side{min-width:130px}#morePanel{right:158px;top:67px}#side button{justify-content:flex-start;padding-inline:12px}}
+@media (max-width:650px){#side{display:grid;grid-template-columns:repeat(2,minmax(38px,1fr));gap:5px;max-width:98px}#side button{min-width:39px;min-height:38px;padding:5px}#side #watchtoggle{grid-column:span 2}#side #gardentoggle{grid-column:1}#side #moretoggle{grid-column:2}#side button[data-a="settings"]{grid-column:span 2}#side .txt{display:block;font:600 9px/1 system-ui,sans-serif}#side button{flex-direction:column;gap:3px}#info{width:calc(100% - 114px)}#morePanel{right:9px;top:163px;width:min(240px,calc(100vw - 18px))}}
+@media (max-height:520px){#morePanel{top:8px;right:92px}}
 </style></head>
 <body><div id="app">
-<canvas id="c"></canvas><div id="previewnote" class="card">Live preview · select a rock and a base</div>
-<div id="top"><div id="info" class="card"><div class="eyebrow">A little world of your own</div><div id="nm"></div><div id="day"></div><div id="bar"><i></i></div><div id="stat"></div><div id="ecostats"></div><div id="eventstatus" role="status"></div></div>
-<div id="side"><button id="watchtoggle" data-a="watch" title="Distraction-free living view" aria-label="Watch living garden" aria-pressed="false"><span class="ico">◌</span><span class="txt">Watch</span></button><button id="cinematictoggle" data-a="cinematic" title="Cinematic wildlife camera (off)" aria-label="Cinematic wildlife camera" aria-pressed="false"><span class="ico">◉</span><span class="txt">Cinema</span></button><button data-a="conditions" id="conditionstoggle" title="Show local moisture and sunlight" aria-label="Conditions: off" aria-pressed="false"><span class="ico">◒</span><span class="txt">Conditions</span></button><button data-a="shelf" title="Your collection" aria-label="Your collection"><span class="ico">▤</span><span class="txt">Collection</span></button><button data-a="tl" title="Growth timeline" aria-label="Growth timeline"><span class="ico">◷</span><span class="txt">Timeline</span></button><button data-a="compare" title="Before and after" aria-label="Before and after"><span class="ico">◐</span><span class="txt">Compare</span></button><button data-a="journal" title="Growth journal" aria-label="Growth journal"><span class="ico">✎</span><span class="txt">Journal</span></button><button data-a="photo" title="Photo mode" aria-label="Photo mode"><span class="ico">▣</span><span class="txt">Photo</span></button><button data-a="settings" title="Settings and data" aria-label="Settings and data"><span class="ico">⚙</span><span class="txt">Settings</span></button><button id="mu" data-a="mute" title="Toggle sound" aria-label="Toggle sound"><span class="ico">♪</span><span class="txt">Sound</span></button></div></div>
+<div id="worldSky" aria-hidden="true"><div id="skyWash"></div><div id="skyStars"></div><div id="skyMoon"></div><div id="skyCloud"></div></div><canvas id="c"></canvas><div id="previewnote" class="card">Live preview · choose a rock and a world</div>
+<div id="top"><div id="info" class="card"><div class="eyebrow">A little world of your own</div><div id="nm"></div><div id="day"></div><div id="bar"><i></i></div><div id="stat"></div><div id="ecostats"></div><div id="eventstatus" role="status"></div><button id="returnSummary" class="visit-summary" data-a="catchup" hidden></button></div>
+<nav id="side" aria-label="Garden navigation"><button id="watchtoggle" data-a="watch" title="Watch the living world" aria-label="Watch" aria-pressed="false"><span class="ico">◌</span><span class="txt">Watch</span></button><button id="gardentoggle" data-a="garden" title="Show or hide gardening tools" aria-label="Garden tools" aria-pressed="false"><span class="ico">✿</span><span class="txt">Garden</span></button><button data-a="collection" title="Your rocks" aria-label="Collection"><span class="ico">▤</span><span class="txt">Collection</span></button><button id="moretoggle" data-a="more" title="History and extra tools" aria-label="More tools" aria-expanded="false"><span class="ico">···</span><span class="txt">More</span></button><button data-a="settings" title="Preferences" aria-label="Settings"><span class="ico">⚙</span><span class="txt">Settings</span></button></nav></div>
+<div id="morePanel" class="card" hidden role="group" aria-label="More tools"><button data-a="history">◷ &nbsp;Growth history</button><button data-a="conditions" id="conditionstoggle" aria-label="Conditions: off" aria-pressed="false">◒ &nbsp;Conditions</button><button data-a="photo">▣ &nbsp;Photo mode</button><button id="mu" data-a="mute" aria-label="Toggle sound"><span class="ico">♪</span> &nbsp;Sound</button><button data-a="data">⇩ &nbsp;Backup & restore</button></div>
 <div id="bot"><div id="envlegend" class="card" hidden></div><div id="toolwrap" class="card"><div id="tools"></div><div id="brushpanel" hidden><label for="bs">Brush size</label><input id="bs" type="range" min="0" max="5" step="1" value="2" aria-label="Brush size"><span id="brushtext">Small</span></div></div><div id="act"></div></div>
 <aside id="arrangePanel" class="card" hidden aria-label="Arrange ikebana stems"><div class="arr-head"><h3>Arrange studio</h3><div class="arr-head-buttons"><button data-a="arr-min" id="arrmin" aria-label="Collapse arrangement controls">Minimize</button><button data-a="arr-done" title="Close the arrangement studio">Done</button></div></div><div id="arrangeContents"></div></aside>
 <div id="can" style="display:none;position:absolute;font-size:44px;pointer-events:none;transform:translate(-50%,-50%)">🚿</div><div id="toast" class="card"></div><button id="ph" data-a="photo" aria-label="Exit photo mode">✕</button><button id="sn" data-a="snap" aria-label="Share picture">📸</button>
-<div id="modal" class="card" hidden></div><button id="watchExit" class="card" data-a="watch" aria-label="Exit watch mode">Exit watch · Esc</button><div id="watchNote" class="card" role="status" aria-live="polite"></div>
+<div id="modal" class="card" hidden></div><button id="watchExit" class="card" data-a="watch" aria-label="Exit Watch mode">Exit Watch · Esc</button><button id="watchFull" class="card" data-a="fullscreen" aria-label="Toggle fullscreen">Fullscreen</button><div id="watchNote" class="card" role="status" aria-live="polite"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -184,13 +256,13 @@ const ARR_TYPES={branch:{name:"Branch",icon:"⌇",hint:"A sculptural twig with s
 const isArrangement=p=>!!p&&Object.hasOwn(ARR_TYPES,p.k);
 const arrangementDefaults=k=>({branch:{yaw:0,tilt:10,height:1,curve:.38,fullness:.25},reeds:{yaw:0,tilt:8,height:1,curve:.25,fullness:.45},stem:{yaw:0,tilt:9,height:1,curve:.32,fullness:.55}}[k]||{yaw:0,tilt:0,height:1,curve:.25,fullness:.5});
 const PL={moss:["🟢","Moss"],grass:["🌾","Grass"],pink:["🌸","Pink"],yellow:["🌼","Yellow"],mush:["🍄","Mushroom"],bonsai:["🌳","Bonsai"]};
-const TRAYS={ceramic:{n:"Glazed ceramic",d:"Light, cool blue",c:"#bdd2da"},clay:{n:"Terracotta",d:"Warm earthenware",c:"#b77850"},slate:{n:"Slate plate",d:"Dark and minimal",c:"#52666c"},wood:{n:"Wooden stand",d:"Natural timber",c:"#966b46"},pond:{n:"Water bowl",d:"A shallow pool",c:"#5897a6"}};
+const TRAYS={float:{n:"Floating rock",d:"Open air · no stand",c:"#8cafb5"},shore:{n:"Pond edge",d:"Mossy earth · gentle water",c:"#4d8495"},ceramic:{n:"Glazed ceramic",d:"Light, cool blue",c:"#bdd2da"},clay:{n:"Terracotta",d:"Warm earthenware",c:"#b77850"},slate:{n:"Slate plate",d:"Dark and minimal",c:"#52666c"},wood:{n:"Wooden stand",d:"Natural timber",c:"#966b46"},pond:{n:"Water bowl",d:"A shallow pool",c:"#5897a6"}};
 const trayOptions=(selected)=>`<div class="grid traygrid">${Object.entries(TRAYS).map(([id,t])=>`<button class="opt ${id===(selected||"ceramic")?"on":""}" data-tray="${id}" aria-pressed="${id===(selected||"ceramic")}"><b><span class="tray-swatch" style="background:${t.c}"></span>${t.n}</b><span>${t.d}</span></button>`).join("")}</div>`;
 const NAMES=["Pebbles","Mossimo","Granite","Pip","Jade","Boulder","Stoney","Basalt"];
 // Integer seeds make the chosen silhouette repeatable.  Existing rocks already store their seed.
 const randomRockSeed=()=>Math.floor(Math.random()*900000)+100000;
 const parseRockSeed=value=>{const s=String(value).trim();if(!/^\d{1,10}$/.test(s))return null;const n=Number(s);return Number.isSafeInteger(n)&&n>=1&&n<=4294967295?n:null};
-let S=load(),V=null,tool="hand",pivot,tray,rockMesh,sel={r:"pebble",p:"moss",c:0,tray:"ceramic",relaxed:false,seed:randomRockSeed()},drops=[],rockN=100,rockMinY=-1,crit=[],hist=[],redo=[],brush=2,scrub=null,wm=null,pt=0,shelfG=null,preview=null,baseRockColors=null,wetMask=null,lastWet=-1,lastWetTick=0,rockRad=1,surfaceCDF=[],surfaceSum=0,forecast=null,forecastBuildingMeshes=[],forecastViewing=false;
+let S=load(),V=null,tool="hand",pivot,tray,rockMesh,sel={r:"pebble",p:"moss",c:0,tray:"float",relaxed:true,seed:randomRockSeed()},drops=[],rockN=100,rockMinY=-1,crit=[],hist=[],redo=[],brush=2,scrub=null,wm=null,pt=0,shelfG=null,preview=null,baseRockColors=null,wetMask=null,lastWet=-1,lastWetTick=0,rockRad=1,surfaceCDF=[],surfaceSum=0,forecast=null,forecastBuildingMeshes=[],forecastViewing=false;
 // Climate is evaluated on demand and on daily growth steps, never every animation frame.
 let faceClimate=[],envMode="off",lastClimatePaint=0;
 // Moss carpets are a lightweight, surface-hugging mesh. They are derived from
@@ -198,10 +270,22 @@ let faceClimate=[],envMode="off",lastClimatePaint=0;
 let mossCarpet=null,mossCoverage=0,mossRenderedDay=-1,mossCarpetRock=null;
 let arrangeKind="branch",selectedArrangement=null,selectedLayer=null,arrangeMarker=null,arrPanelCompact=false,arrControlEditing=false,arrTab="add",arrOpenGroups={arrangements:true,planted:true,wild:false},arrMoreWild=45,arrMoveArmed=false;
 // Fade moisture/material changes after watering instead of recolouring the whole rock in a single frame.
-let rockColorTween=null;
+let rockColorTween=null,visitChanges=[];
+let gardenOpen=false,moreOpen=false,historyTab="timeline";
+// Small, temporary puddles are visual-only and derive from existing watering records.
+// They do not add persistent meshes to the save data or change plant simulation.
+let crevicePools=null,poolVisuals=[],poolSignature="",lastPoolRefresh=0;
 // A single fixed world-space light. Rotating the rock changes the light-facing
 // surfaces, with no second orientation or separate Sun positioning mode.
+// The subtle 3D daylight travels across the rock; no sun disc is drawn in the background.
+// Rock orientation remains the user's choice; the clock moves the light instead.
 const SUN_DIR=new THREE.Vector3(.46,.79,.43).normalize();
+function sunWorldDirection(h=worldHour()){
+ const phase=clamp((h-5.6)/15);
+ const arc=phase*Math.PI;
+ return new THREE.Vector3(-Math.cos(arc)*.94,Math.sin(arc)*1.12-.07,.42).normalize();
+}
+let lastSunShadowDirection=null;
 // Legacy v8-v14 collections stored a sunYaw. Read it when no full 3D orientation
 // has been saved yet, so existing gardens retain their former sun-facing side.
 function rockOrientation(r){
@@ -211,8 +295,46 @@ function rockOrientation(r){
  }
  return new THREE.Quaternion().setFromAxisAngle(UP,((r&&Number(r.sunYaw))||0)*Math.PI/180)
 }
-const sunVector=r=>SUN_DIR.clone().applyQuaternion((r===V&&pivot?pivot.quaternion.clone():rockOrientation(r)).invert());
+const sunVector=r=>sunWorldDirection().applyQuaternion((r===V&&pivot?pivot.quaternion.clone():rockOrientation(r)).invert());
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const SKY_PRESETS=[
+ {name:"Forest",color:"#223b34"},
+ {name:"Deep green",color:"#142a25"},
+ {name:"Sage",color:"#768f83"},
+ {name:"Sea glass",color:"#6f9297"},
+ {name:"Slate",color:"#3d4d59"},
+ {name:"Warm stone",color:"#b3a58f"}
+];
+const DEFAULT_SKY=SKY_PRESETS[0].color;
+const normalizedSkyColor=value=>{
+ const s=String(value||"").trim();
+ if(/^#[0-9a-f]{6}$/i.test(s))return s.toLowerCase();
+ if(/^#[0-9a-f]{3}$/i.test(s))return "#"+s.slice(1).split("").map(c=>c+c).join("").toLowerCase();
+ return null;
+};
+const selectedSkyColor=()=>normalizedSkyColor(S.skyColor)||DEFAULT_SKY;
+function refreshBackdrop(){
+ const c=selectedSkyColor();
+ document.documentElement.style.setProperty("--sky-color",c);
+ $("worldSky").style.backgroundColor=c;
+ $("worldSky").style.backgroundImage="none";
+}
+function skyPickerMarkup(){
+ const selected=selectedSkyColor();
+ const swatches=SKY_PRESETS.map(x=>`<button type="button" data-sky-preset="${x.color}" class="${selected===x.color?"on":""}" aria-pressed="${selected===x.color}"><span class="sky-swatch" style="background:${x.color}"></span><span>${x.name}</span></button>`).join("");
+ return `<div id="sky-color-picker"><div class="sky-color-header"><span>Background colour</span><span id="sky-preview-chip" style="background:${selected}" aria-hidden="true"></span></div><div id="sky-presets">${swatches}</div><div class="sky-custom-row"><label for="sky-custom-picker">Custom</label><input id="sky-custom-picker" type="color" value="${selected}" aria-label="Custom background colour"><label for="sky-custom-hex">Hex</label><input id="sky-custom-hex" type="text" spellcheck="false" maxlength="7" value="${selected}" aria-label="Background hex colour" placeholder="#223B34"></div><p id="sky-custom-error" hidden>Enter a valid colour such as #223B34.</p><p class="hint">The sky stays a solid colour. Clouds, weather and gradual day/night lighting remain active without a visible sun disc. At night, a subtle uniform tint darkens the scene.</p></div>`;
+}
+function setSkyColor(color){
+ const c=normalizedSkyColor(color);if(!c)return false;
+ S.skyColor=c;save();refreshBackdrop();sky(true);
+ for(const b of document.querySelectorAll("[data-sky-preset]")){
+  const active=b.dataset.skyPreset===c;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));
+ }
+ const picker=$("sky-custom-picker"),hex=$("sky-custom-hex"),chip=$("sky-preview-chip"),err=$("sky-custom-error");
+ if(picker)picker.value=c;if(hex)hex.value=c;if(chip)chip.style.background=c;
+ if(err)err.hidden=true;
+ return true;
+}
 const brushRadius=()=>brush===0?.055:.065+.075*brush,brushLabel=()=>["Detail","Fine","Small","Medium","Large","Broad"][brush];
 const viewTime=()=>scrub===null?Date.now():V.start+scrub*GROW*DAY;
 const grown=r=>r&&!r.tmp&&r.status==="grown";
@@ -226,10 +348,15 @@ const prog=r=>Math.min(1,Math.max(0,((r.end||Date.now())-r.start)/(GROW*DAY)));
 const since=r=>Math.max(0,ld(Date.now())-ld(r.last)),miss=r=>Math.max(0,since(r)-1);
 const dead=r=>r&&r.status==="dead";const thirst=r=>r&&r===S.active&&r.status==="growing"&&prog(r)<1?since(r):0;
 // ---------- three ----------
-const cv=$("c"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const cv=$("c"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,S.quality==="low"?1.20:S.quality==="high"?2:1.60));
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,60);let zoom=1;
-const hl=new THREE.HemisphereLight(0xffffff,0x6b5a4a,.95);sc.add(hl);const dl=new THREE.DirectionalLight(0xfff2dd,1.1);dl.position.copy(SUN_DIR).multiplyScalar(8);sc.add(dl);
-const rimLight=new THREE.DirectionalLight(0xd0e9ff,.55);rimLight.position.set(-4,3,-2);sc.add(rimLight);
+// Restore the original soft studio-like illumination as a steady base.
+// A much weaker moving sunlight accent follows the time of day without
+// turning the stone harshly dark or overly bright during a 90-minute cycle.
+const hl=new THREE.HemisphereLight(0xffffff,0x6b5a4a,.95);sc.add(hl);
+const dl=new THREE.DirectionalLight(0xfff2dd,1.0);dl.position.set(3,5,4);sc.add(dl);
+const movingSun=new THREE.DirectionalLight(0xffe6bb,.10);movingSun.position.copy(SUN_DIR).multiplyScalar(9);sc.add(movingSun);
+const rimLight=new THREE.DirectionalLight(0xd0e9ff,.10);rimLight.position.set(-4,3,-2);sc.add(rimLight);
 // The sun stays in a fixed direction and does not need a visible positioning gizmo.
 function rs(){const w=$("app").clientWidth,h=$("app").clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  // The small-screen studio uses a split workspace: the rock remains visible ABOVE the editor.
@@ -328,6 +455,7 @@ function mkPlant(p,d){
   let tot=0;geos.forEach(x=>tot+=x.attributes.position.count);const P=new Float32Array(tot*3),N=new Float32Array(tot*3),C=new Float32Array(tot*3);let off=0;
   for(const x of geos){P.set(x.attributes.position.array,off*3);N.set(x.attributes.normal.array,off*3);C.set(x.attributes.color.array,off*3);off+=x.attributes.position.count}
   const G=new THREE.BufferGeometry();G.setAttribute("position",new THREE.BufferAttribute(P,3));G.setAttribute("normal",new THREE.BufferAttribute(N,3));G.setAttribute("color",new THREE.BufferAttribute(C,3));
+  geos.forEach(geo=>geo.dispose());
   const mesh=new THREE.Mesh(G,VM);mesh.name=layer;g.add(mesh);if(layer==="bloom")g.userData.bloom=mesh;if(layer==="bud")g.userData.bud=mesh;
  }
  if(isArrangement(p)){
@@ -351,6 +479,7 @@ const ps=p=>isArrangement(p)?p.s:p.born?p.s*(p.k==="bonsai"?.35+.65*Math.min(1,a
 function fit(g){
  const p=g.userData.p,s=ps(p),age=ageDays(p);
  g.visible=!p.hidden&&(p.born?viewTime()>=p.born&&(!p.life||viewTime()<=p.born+p.life*DAY):p.t===undefined||p.t<=pp());
+ const fatigue=p.life&&p.born?clamp((age/p.life-.70)/.30):0;
  if(isArrangement(p)){
   const ar={...arrangementDefaults(p.k),...(p.arr||{})};
   // Height is a true uniform scale: trunk thickness, branch width, leaves and blossoms grow together.
@@ -381,10 +510,11 @@ function fit(g){
   if(p.k==="moss")g.scale.set(g.scale.x*b,g.scale.y*(1+(b-1)*.22),g.scale.z*b);
   else g.scale.multiplyScalar(b);
  }
+ if(fatigue>0)g.scale.multiplyScalar(1-fatigue*.42);
  if(g.userData.bloom){let b=p.born?Math.min(1,Math.max(.15,(age-.15)/1.65)):1;
   if(p.k==="bonsai")b=Math.min(1,Math.max(.15,age/24));
   if((p.k==="pink"||p.k==="yellow")&&season===3)b*=.7;
-  g.userData.bloom.scale.setScalar(b);
+  g.userData.bloom.scale.setScalar(b*(1-.7*fatigue));
   if(g.userData.bud){g.userData.bud.visible=b<.9;g.userData.bud.scale.setScalar(Math.max(.12,1-b*.8))}
  }
 }
@@ -592,7 +722,7 @@ function makeFaceClimate(g){
   const p=a.clone().add(b).add(c).multiplyScalar(1/3);
   const radial=p.clone().normalize();
   const depression=clamp((1-n.dot(radial))*.95);
-  const face={p:p.toArray(),n:n.toArray(),sun:clamp(n.dot(SUN_DIR)),crease:depression*.36,adj:0,occluded:null};
+  const face={p:p.toArray(),n:n.toArray(),sun:clamp(n.dot(sunWorldDirection())),crease:depression*.36,adj:0,occluded:null};
   faces.push(face);
   for(const [v,w] of [[a,b],[b,c],[c,a]]){
    const k=[key(v.toArray()),key(w.toArray())].sort().join('|');
@@ -613,6 +743,13 @@ function makeFaceClimate(g){
 function siteClimate(r,faceIndex,p,n,checkShadow=true){
  const info=faceClimate[faceIndex]||null;
  const light=sunVector(r),radial=p.clone().normalize(),baseSun=clamp(n.dot(light));
+ // Only reuse a shadow test while the moving sunlight has approximately
+ // the same direction. Avoid stale bright/shaded faces after a sunrise.
+ const sunlight=sunWorldDirection();
+ if(!lastSunShadowDirection||lastSunShadowDirection.angleTo(sunlight)>.10){
+  for(const f of faceClimate)f.occluded=null;
+  lastSunShadowDirection=sunlight.clone();
+ }
  let sun=baseSun,crevice=info?info.crease:clamp(.09+(1-n.dot(radial))*.4);
  // Light exposure follows the current rock rotation, including vertical tilt.
  // Raycasting once per visited face detects rock walls that cast actual shadows.
@@ -696,6 +833,10 @@ function plantSuitability(kind,c){
  return .35;
 }
 function weatherDescription(r,at=Date.now()){
+ if(r===V&&worldWeather.kind!=="clear"&&!r.weatherOff){
+  const labels={shower:"A quiet rain shower",mist:"Mist gathering",breeze:"A passing breeze",snow:"Gentle snowfall",petals:"Petals drifting",leaves:"Leaves drifting",sunbeam:"A break in the clouds"};
+  if(labels[worldWeather.kind])return labels[worldWeather.kind]
+ }
  const events=nearbyWeather(r,at);if(!events.length)return "";
  const kind=events[events.length-1].kind;
  return kind==="mist"?"Passing mist in one part of the rock":kind==="sunbreak"?"A brief patch of sunshine":"A gentle breeze is carrying seeds";
@@ -756,7 +897,7 @@ function updateMossCarpet(r){
  // becoming fully covered by day 5. Even when every surface starts near a tuft,
  // the carpet continues to fill in throughout the entire 30-day cycle.
  const coverageLimit=surfaceSum*(.015+.49*Math.pow(clamp(ageOfRock/30),1.08)
-   +.10*clamp((ageOfRock-30)/90));
+   +.10*clamp((ageOfRock-30)/90)+.033*Math.sin(Math.max(0,ageOfRock-24)*Math.PI/82));
  // Every rock face sees the same deterministic plant positions. The contour
  // expands every day, not just when a free slot for a new plant is found.
  for(let f=0;f<faceClimate.length&&anchors.length;f++){
@@ -789,7 +930,7 @@ function updateMossCarpet(r){
   // crevices slightly affect which new surface facets colonize first.
   const score=-nearest+.085*site.wet+.060*site.crevice-.032*site.sun
     +.014*(edge-.88);
-  candidates.push({f,score,area:surfaceCDF[f]-(f?surfaceCDF[f-1]:0)});
+  candidates.push({f,score,wet:site.wet,area:surfaceCDF[f]-(f?surfaceCDF[f-1]:0)});
  }
  candidates.sort((a,b)=>b.score-a.score||a.f-b.f);
  for(const candidate of candidates){
@@ -801,12 +942,15 @@ function updateMossCarpet(r){
   const h=.0095;
   const ncol=palette[((Math.imul(f+1,1664525)^(r.seed|0))>>>0)%palette.length];
   const colour=ncol||palette[1];
-  const variation=.89+.08*Math.sin(fp[0]*16.1+fp[1]*7.2+fp[2]*12.3);
+  const drying=clamp(.28-candidate.wet);
+  const dryTone=clamp(drying*1.5,0,.32);
+  const tint=colour.clone().lerp(new THREE.Color(0xa29959),dryTone);
+  const variation=(.89-drying*.15)+.08*Math.sin(fp[0]*16.1+fp[1]*7.2+fp[2]*12.3);
   for(let j=0;j<3;j++){
    const k=first+j*3;
    xyz.push(pData[k]+fn[0]*h,pData[k+1]+fn[1]*h,pData[k+2]+fn[2]*h);
    normals.push(fn[0],fn[1],fn[2]);
-   rgb.push(colour.r*variation,colour.g*variation,colour.b*variation);
+   rgb.push(tint.r*variation,tint.g*variation,tint.b*variation);
   }
   usedArea+=candidate.area;
  }
@@ -836,10 +980,25 @@ function waterImpact(r,spotPoints,at=Date.now()){
  r.eco.waterings.push({at,spots});r.eco.waterings=r.eco.waterings.filter(w=>at-w.at<7*DAY).slice(-20);
  return true;
 }
+// Dispose generated geometry/materials when a rock or base is rebuilt.
+// Shared primitives and palette materials belong to the renderer and stay alive.
+function disposeGenerated(root){
+ if(!root)return;
+ const shared=new Set([SPH,CON,CYL]);
+ const palette=new Set([...mt.g,...Object.values(mt).filter(v=>!Array.isArray(v))]);
+ root.traverse(o=>{
+  if(o.geometry&&!shared.has(o.geometry)&&o.geometry.dispose)o.geometry.dispose();
+  if(o.material&&o.material!==VM&&o.material!==DEAD){
+   const release=m=>{if(m&&!palette.has(m)&&m!==VM&&m!==DEAD&&m.dispose)m.dispose()};
+   Array.isArray(o.material)?o.material.forEach(release):release(o.material)
+  }
+ })
+}
 function build(r){
  mossCarpet=null;mossCarpetRock=null;mossCoverage=0;mossRenderedDay=-1;
- rockColorTween=null;
- clearForecast();crit.forEach(c=>c.o.parent&&c.o.parent.remove(c.o));crit=[];if(pivot)sc.remove(pivot);if(tray)sc.remove(tray);
+ rockColorTween=null;lastSunShadowDirection=null;
+ clearCrevicePools();
+ clearForecast();crit.forEach(c=>c.o.parent&&c.o.parent.remove(c.o));crit=[];if(pivot&&pivot.parent===sc){sc.remove(pivot);disposeGenerated(pivot)}if(tray&&tray.parent===sc){sc.remove(tray);disposeGenerated(tray)}
  const T=(t=>({...t,sc:[t.sc[0]*(r.w||1),t.sc[1]*(r.h||1),t.sc[2]*(r.w||1)],a:t.a*(r.ro||1)}))(ROCKS.find(t=>t.id===r.type)),rnd=mul(r.seed),ph=[0,0,0,0,0,0].map(()=>rnd()*6.28),g=new THREE.IcosahedronGeometry(1,14),CUT=[0,0,0,0,0].map(()=>({n:new THREE.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),d:.8+rnd()*.12})),P=g.attributes.position,v=new THREE.Vector3();
  for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).normalize();const f=T.f,n=Math.sin(v.x*f+ph[0])*Math.sin(v.y*f+ph[1])+.7*Math.sin(v.z*f*1.3+ph[2])*Math.sin(v.x*f*1.7+ph[3])+.3*Math.sin(v.y*f*2.9+ph[4])*Math.sin(v.z*f*2.3+ph[5]);
   v.multiplyScalar(1+T.a*n*.5+.03*Math.sin(v.x*17+ph[1])*Math.sin(v.y*19+ph[2])*Math.sin(v.z*15+ph[3]));v.x*=T.sc[0];v.y*=T.sc[1];v.z*=T.sc[2];
@@ -855,21 +1014,95 @@ function build(r){
  let A=0;surfaceCDF=[];{const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();for(let f=0;f<P.count;f+=3){a.fromBufferAttribute(P,f);b.fromBufferAttribute(P,f+1).sub(a);c.fromBufferAttribute(P,f+2).sub(a);A+=b.cross(c).length()/2;surfaceCDF.push(A)}}surfaceSum=A;rockN=Math.max(40,Math.min(520,Math.round(2*A/.06)));
  g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
  rockOuterRadius=g.boundingSphere.radius;
-  pivot=new THREE.Group();rockMesh=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({vertexColors:true,flatShading:true,roughness:.82,metalness:.01,clearcoat:.13,clearcoatRoughness:.22}));pivot.add(rockMesh);sc.add(pivot);
+  pivot=new THREE.Group();rockMesh=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({vertexColors:true,flatShading:true,roughness:.94,metalness:0,clearcoat:.045,clearcoatRoughness:.7}));pivot.add(rockMesh);sc.add(pivot);
   pivot.quaternion.copy(rockOrientation(r));
   baseRockColors=g.attributes.color.array.slice();wetMask=new Float32Array(g.attributes.position.count);lastWet=-1;
   faceClimate=makeFaceClimate(g);
   updateWet(r);
  rockMinY=g.boundingBox.min.y;rockRad=Math.max(T.sc[0],T.sc[2])*1.3+.2;replaceTray(r,rockRad);
  pivot.updateMatrixWorld(true);let ch=0;const vv=new THREE.Vector3();
- r.plants.forEach(p=>{if(!p.v){vv.fromArray(p.p);if(vv.lengthSq()>1e-6){vv.normalize();ray.set(vv.clone().multiplyScalar(6),vv.clone().negate());const h=ray.intersectObject(rockMesh)[0];if(h){const pt=h.point.clone().addScaledVector(h.face.normal,-.01);p.p=pt.toArray().map(x=>+x.toFixed(3));p.n=h.face.normal.toArray().map(x=>+x.toFixed(3));ch=1}}p.v=2}addPlant(p)});if(ch&&!r.tmp)save();(r.auto||[]).forEach(addPlant);evolve(r);updateMossCarpet(r);addBrushPreview()}
+ r.plants.forEach(p=>{if(!p.v){vv.fromArray(p.p);if(vv.lengthSq()>1e-6){vv.normalize();ray.set(vv.clone().multiplyScalar(6),vv.clone().negate());const h=ray.intersectObject(rockMesh)[0];if(h){const pt=h.point.clone().addScaledVector(h.face.normal,-.01);p.p=pt.toArray().map(x=>+x.toFixed(3));p.n=h.face.normal.toArray().map(x=>+x.toFixed(3));ch=1}}p.v=2}addPlant(p)});if(ch&&!r.tmp)save();(r.auto||[]).forEach(addPlant);evolve(r);updateMossCarpet(r);addBrushPreview();updateCrevicePools(r,true)}
 // All display bases share the same contact height, so they can be swapped without moving the stone.
 function replaceTray(r,rad=rockRad){
- if(tray&&tray.parent)tray.parent.remove(tray);
+ if(tray&&tray.parent===sc){tray.parent.remove(tray);disposeGenerated(tray)}
  const t=r&&TRAYS[r.tray]?r.tray:"ceramic",g=new THREE.Group(),make=(geo,color,roughness=.65,opacity=1)=>new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness,transparent:opacity<1,opacity}));
  const disk=(rad0,depth,color,roughness=.7,n=48)=>make(new THREE.CylinderGeometry(rad0,rad0*.96,depth,n),color,roughness);
  const band=(inside,outside,y,color,opacity=1)=>{const a=new THREE.Mesh(new THREE.RingGeometry(inside,outside,60),new THREE.MeshBasicMaterial({color,transparent:opacity<1,opacity,side:THREE.DoubleSide}));a.rotation.x=-Math.PI/2;a.position.y=y;g.add(a)};
- if(t==="ceramic"){
+ if(t==="float"){
+  // Deliberately empty: no dish or invisible ground plane. The stone hangs alone.
+ }else if(t==="shore"){
+  // Small natural landscape, not a circular pedestal: the land slopes into
+  // an irregular pond, while the rock rests naturally within the bank.
+  const rnd=mul((r.seed||1234)^141291),pondX=rad*1.02,pondZ=-rad*.23;
+  const terr=new THREE.Group(),N=72,rings=6;
+  const verts=[],colors=[],indices=[];
+  const bankColor=[new THREE.Color(0x536d50),new THREE.Color(0x6a825b),new THREE.Color(0x73845d),new THREE.Color(0x56694b)];
+  const edge=[];
+  for(let k=0;k<N;k++){
+   const a=k*2*Math.PI/N;
+   edge.push(1+.075*Math.sin(a*3+1.4)+.065*Math.sin(a*7-.8)+.035*Math.sin(a*11+2));
+  }
+  for(let ring=0;ring<=rings;ring++){
+   for(let k=0;k<N;k++){
+    const a=k*2*Math.PI/N,frac=ring/rings;
+    const rr=rad*1.52*frac*edge[k],x=Math.cos(a)*rr-.12*rad,z=Math.sin(a)*rr*.83;
+    const y=.20-.145*Math.pow(frac,2.7)+.018*Math.cos(a*4+frac*8)*frac;
+    verts.push(x,y,z);
+    const c=bankColor[(Math.floor((Math.sin(a*9+frac*8)+1)*1.7)+k%3)%bankColor.length].clone();
+    c.multiplyScalar(.94+.13*Math.sin(a*7+frac*11));colors.push(c.r,c.g,c.b);
+   }
+  }
+  for(let ring=0;ring<rings;ring++)for(let k=0;k<N;k++){
+   const k2=(k+1)%N,a=ring*N+k,b=ring*N+k2,c=(ring+1)*N+k,d=(ring+1)*N+k2;
+   indices.push(a,b,c,b,d,c);
+  }
+  const terrain=new THREE.BufferGeometry();terrain.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));terrain.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrain.setIndex(indices);terrain.computeVertexNormals();
+  terr.add(new THREE.Mesh(terrain,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,flatShading:false})));
+  // A shaped water surface extends beyond the land to the right, with no
+  // thick plastic rim or cylinder wall.
+  const poolX=pondX+.22*rad,poolZ=pondZ,px=rad*1.48,pz=rad*1.28;
+  const shorePts=[],waterPositions=[poolX,.067,poolZ],waterUVs=[.5,.5],waterIdx=[];
+  const waterSegments=80;
+  for(let k=0;k<=waterSegments;k++){
+   const a=k*2*Math.PI/waterSegments,sh=1+.045*Math.sin(5*a+2)+.04*Math.sin(9*a-.5);
+   const x=poolX+Math.cos(a)*px*sh,z=poolZ+Math.sin(a)*pz*sh;
+   shorePts.push([x,z]);waterPositions.push(x,.068,z);waterUVs.push((x-poolX)/(2*px)+.5,(z-poolZ)/(2*pz)+.5);
+   if(k<waterSegments)waterIdx.push(0,k+1,k+2);
+  }
+  const waterGeo=new THREE.BufferGeometry();waterGeo.setAttribute('position',new THREE.Float32BufferAttribute(waterPositions,3));waterGeo.setAttribute('uv',new THREE.Float32BufferAttribute(waterUVs,2));waterGeo.setIndex(waterIdx);waterGeo.computeVertexNormals();
+  const waterMat=new THREE.MeshPhysicalMaterial({color:0x5d9fa1,roughness:.27,metalness:.02,transparent:true,opacity:.81,clearcoat:.4,clearcoatRoughness:.2,side:THREE.DoubleSide,depthWrite:false});
+  const pondSurface=new THREE.Mesh(waterGeo,waterMat);pondSurface.renderOrder=-2;terr.add(pondSurface);
+  // Stagger the water and land, to avoid a cut-out pond that looks like a tray.
+  // The bank is raised over the shallow pond along their overlap.
+  for(let i=0;i<38;i++){
+   const a=rnd()*Math.PI*2,dist=rad*(.98+rnd()*.49),x=Math.cos(a)*dist-.12*rad,z=Math.sin(a)*dist*.83;
+   if(x>rad*.64&&z>pondZ-rad*.7&&z<pondZ+rad*.9)continue;
+   const stone=make(new THREE.IcosahedronGeometry(.020+rnd()*.047,1),rnd()<.5?0x90978a:0x737e72,1);
+   stone.scale.set(1,.35+rnd()*.28,.70+rnd()*.25);stone.position.set(x,.16-(dist/rad-1)*.07,z);stone.rotation.y=rnd()*Math.PI;terr.add(stone);
+  }
+  for(let i=0;i<42;i++){
+   const a=rnd()*Math.PI*2,dist=rad*(1.02+rnd()*.40),x=Math.cos(a)*dist-.12*rad,z=Math.sin(a)*dist*.83;
+   if(x>rad*.46&&z>pondZ-rad*.75&&z<pondZ+rad*.95)continue;
+   const stem=make(new THREE.ConeGeometry(.008+rnd()*.009,.09+rnd()*.19,5),rnd()<.42?0x759164:0x436a4d,1);
+   stem.position.set(x,.19-(dist/rad-1)*.06,z);stem.rotation.z=(rnd()-.5)*.6;stem.rotation.x=(rnd()-.5)*.6;terr.add(stem)
+  }
+  // Small reeds on the pond's far bank, grouped and nonuniform.
+  for(let i=0;i<14;i++){
+   const a=1.5+rnd()*.96,x=poolX+Math.cos(a)*px*.89,z=poolZ+Math.sin(a)*pz*.85;
+   const reed=make(new THREE.CylinderGeometry(.003,.007,.19+rnd()*.20,5),rnd()<.6?0x527b5a:0x75966a,1);
+   reed.position.set(x,.17,z);reed.rotation.z=(rnd()-.5)*.35;terr.add(reed)
+  }
+  // Animated ripples are deliberately sparse; a quiet pond between events.
+  g.userData.pondRipples=[];
+  for(let i=0;i<3;i++){
+   const x=poolX+(rnd()-.5)*px*.85,z=poolZ+(rnd()-.5)*pz*.8;
+   const ring=new THREE.Mesh(new THREE.RingGeometry(.93,1.04,48),new THREE.MeshBasicMaterial({color:0xc9f0e2,transparent:true,opacity:.09,depthWrite:false,side:THREE.DoubleSide}));
+   ring.rotation.x=-Math.PI/2;ring.position.set(x,.081,z);ring.scale.setScalar(.05+i*.13);g.add(ring);
+   g.userData.pondRipples.push({mesh:ring,phase:i/3})
+  }
+  // Water first, then bank in visual depth; no bowl, plate or thick rim.
+  g.add(terr);
+ }else if(t==="ceramic"){
   g.add(make(new THREE.CylinderGeometry(rad,rad*.89,.14,52),0xe2e8e8,.3));const glaze=disk(rad*.92,.015,0x6a9cbb,.19);glaze.position.y=.078;g.add(glaze);band(rad*.84,rad*.98,.087,0xd4e7e8,.8)
  }else if(t==="clay"){
   g.add(make(new THREE.CylinderGeometry(rad,rad*.83,.16,48),0xb97650,.86));const insert=disk(rad*.88,.018,0xcf9469,.9);insert.position.y=.08;g.add(insert);band(rad*.8,rad*.98,.09,0xe6b28a)
@@ -882,8 +1115,16 @@ function replaceTray(r,rad=rockRad){
  }else if(t==="pond"){
   g.add(make(new THREE.CylinderGeometry(rad*1.09,rad,.15,56),0x647b7d,.75));const water=disk(rad*.99,.014,0x4d95a6,.12);water.position.y=.084;g.add(water);band(rad*.96,rad*1.06,.091,0xd5ded7,.9);band(rad*.50,rad*.55,.094,0xb6ebdf,.23)
  }
- g.position.y=rockMinY-.1;tray=g;sc.add(tray);
+ g.position.y=rockMinY-(t==="float"?.45:.1);tray=g;sc.add(tray);
  if(V&&V.tmp)layoutBuilder();
+}
+function updatePondRipples(t){
+ if(!tray||!tray.userData.pondRipples||document.hidden)return;
+ for(const o of tray.userData.pondRipples){
+  const phase=(t*.000038+o.phase)%1;
+  o.mesh.scale.setScalar(.045+phase*.19);
+  o.mesh.material.opacity=.13*Math.sin(Math.PI*phase);
+ }
 }
 function layoutBuilder(){
  if(!V||!V.tmp||!pivot||!tray||!document.body.classList.contains("builder"))return;
@@ -892,7 +1133,7 @@ function layoutBuilder(){
  let dx=0,dy=0;
  if(w>720){const freeLeft=modal.right,center=(freeLeft+w)/2;dx=(center-w/2)*units}
  else{const freeH=Math.max(150,modal.top);dy=(h/2-freeH/2)*units}
- pivot.position.set(dx,dy,0);tray.position.set(dx,rockMinY-.1+dy,0)
+ pivot.position.set(dx,dy,0);tray.position.set(dx,rockMinY-(V.tray==="float"?.45:.1)+dy,0)
 }
 // Uniform surface samples let spores reach faraway faces rather than circling one crowded patch.
 function globalSurface(rng=Math.random){
@@ -1003,6 +1244,88 @@ function updateWet(r,animate=false,wateredPoints=null){
   rockColorTween=null;color.needsUpdate=true;
  }
 }
+
+// ---- Rainwater caught in sheltered surface crevices ----
+const POOL_LIFETIME=95*60*1000;
+function clearCrevicePools(){
+ if(crevicePools&&crevicePools.parent)crevicePools.parent.remove(crevicePools);
+ if(crevicePools)crevicePools.traverse(o=>{
+  if(o.geometry&&o.geometry.dispose)o.geometry.dispose();
+  if(o.material&&o.material.dispose)o.material.dispose();
+ });
+ crevicePools=null;poolVisuals=[];poolSignature="";lastPoolRefresh=0;
+}
+function poolFaceForSpot(spot,rng){
+ // Only upward-facing concavities can hold visible standing water.
+ const source=new THREE.Vector3(...spot),up=new THREE.Vector3(0,1,0);
+ const q=pivot.quaternion,best={face:null,score:-1e9};
+ for(let f=0;f<faceClimate.length;f+=2){
+  const face=faceClimate[f];if(!face)continue;
+  const n=face.n,normal=new THREE.Vector3(n[0],n[1],n[2]).applyQuaternion(q);
+  if(normal.dot(up)<.53)continue;
+  const dx=face.p[0]-source.x,dy=face.p[1]-source.y,dz=face.p[2]-source.z;
+  const dist2=dx*dx+dy*dy+dz*dz;
+  if(dist2>.48*.48)continue;
+  const depression=face.crease||0;
+  const score=depression*.95+normal.y*.19-dist2*2.7+rng()*.025;
+  if(score>best.score){best.face=face;best.score=score}
+ }
+ return best.face;
+}
+function createCrevicePool(face,rng,at){
+ // A low-opacity irregular lens follows the face normal and partially sinks
+ // into adjacent geometry. Depth testing hides the covered parts naturally.
+ const N=20,positions=[0,0,0],indices=[],w=.052+rng()*.048,d=.040+rng()*.033,phase=rng()*Math.PI*2;
+ for(let i=0;i<N;i++){
+  const a=i/N*Math.PI*2,r=1+.09*Math.sin(a*3+phase)+.055*Math.cos(a*7+phase*.7);
+  positions.push(Math.cos(a)*w*r,0,Math.sin(a)*d*r);
+  indices.push(0,i+1,(i+1)%N+1);
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(positions),3));geo.setIndex(indices);geo.computeVertexNormals();
+ const material=new THREE.MeshBasicMaterial({color:0x8dbbc1,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ const mesh=new THREE.Mesh(geo,material);mesh.renderOrder=2;
+ mesh.position.fromArray(face.p).addScaledVector(new THREE.Vector3(...face.n),.013);
+ mesh.quaternion.setFromUnitVectors(UP,new THREE.Vector3(...face.n).normalize());
+ crevicePools.add(mesh);
+ poolVisuals.push({mesh,material,at,strength:.16+rng()*.09});
+}
+function updateCrevicePools(r,force=false){
+ if(!r||r.tmp||!pivot||!rockMesh||shelfG||S.waterFxOff){
+  if(crevicePools)clearCrevicePools();return;
+ }
+ const now=Date.now();
+ const events=((r.eco&&r.eco.waterings)||[]).filter(e=>e&&Number.isFinite(e.at)&&now>=e.at&&now-e.at<POOL_LIFETIME&&Array.isArray(e.spots));
+ const signature=r.id+"/"+events.map(e=>e.at+":"+e.spots.length).join("|");
+ if(force||signature!==poolSignature){
+  clearCrevicePools();poolSignature=signature;
+  if(events.length){
+   crevicePools=new THREE.Group();crevicePools.name="Temporary crevice water";pivot.add(crevicePools);
+   const rng=mul(((r.seed||1829)|0)^((events[events.length-1].at/60000)|0));
+   const used=[];
+   // Most recent water takes precedence, with a maximum of six quiet patches.
+   for(const event of events.slice().reverse()){
+    const spots=event.spots.slice();
+    for(let i=0;i<spots.length&&poolVisuals.length<6;i++){
+     const spot=spots[i];if(!spot||!Array.isArray(spot.p))continue;
+     // Sparse patches rather than a blue spot at every sampled water drop.
+     if(i%2!==0&&rng()<.66)continue;
+     const face=poolFaceForSpot(spot.p,rng);
+     if(!face)continue;
+     const p=new THREE.Vector3(...face.p);
+     if(used.some(u=>u.distanceToSquared(p)<.12*.12))continue;
+     used.push(p);createCrevicePool(face,rng,event.at);
+    }
+    if(poolVisuals.length>=6)break;
+   }
+  }
+ }
+ for(const water of poolVisuals){
+  const age=Math.max(0,now-water.at);
+  const appearance=clamp(age/9000),evaporation=clamp((POOL_LIFETIME-age)/(POOL_LIFETIME*.75));
+  water.material.opacity=water.strength*appearance*evaporation;
+ }
+}
+
 function stepRockColorTween(now){
  const tween=rockColorTween;
  if(!tween)return;
@@ -1136,7 +1459,24 @@ function evolve(r){
   r.eco.lastStep=Math.max(0,target-1);r.eco.spreadVersion=4;changed=true
  }
  const expired=r.auto.filter(p=>p.born&&p.life&&Date.now()>p.born+p.life*DAY);
- if(expired.length){const gone=new Set(expired);r.auto=r.auto.filter(p=>!gone.has(p));pivot.children.filter(c=>c.userData.p&&gone.has(c.userData.p)).forEach(c=>pivot.remove(c));changed=true}
+ if(expired.length){const gone=new Set(expired);r.auto=r.auto.filter(p=>!gone.has(p));pivot.children.filter(c=>c.userData.p&&gone.has(c.userData.p)).forEach(c=>{pivot.remove(c);disposePlantGeometry(c)});changed=true}
+ // Even a six-month-old rock has room for new life. Older self-sown moss
+ // occasionally recedes, making space for succession, never deleting hand placements.
+ if(target>50&&r.eco.turnoverDay!==target){
+  r.eco.turnoverDay=target;changed=true;
+  if(r.auto.length>MAXAUTO*.68){
+   const old=r.auto.filter(p=>p.k==="moss"&&p.born&&Date.now()-p.born>DAY*75);
+   if(old.length){
+    const rng=mul((r.seed||23)^Math.imul(target,312297)),count=Math.min(2,old.length);
+    for(let i=0;i<count;i++){
+     const victim=old.splice(Math.floor(rng()*old.length),1)[0];
+     r.auto=r.auto.filter(p=>p!==victim);
+     const obj=layerRoot(victim);if(obj&&obj.parent){obj.parent.remove(obj);disposePlantGeometry(obj)}
+    }
+    if(target%30===0)logEvent(r,"Older moss gave way to a few fresh growing spaces.");
+   }
+  }
+ }
  const start=Math.max(r.eco.lastStep||0,target-90);
  if(simulateDays(r,start,target,r.auto,false))changed=true;
  for(let d=start+1;d<=target;d++){
@@ -1253,14 +1593,82 @@ let pinch=null;cv.addEventListener("touchmove",e=>{if(e.touches.length===2){paus
 // Ecosystem evolution is time-based and continues for mature rocks. All five species can spread.
 // ---- critters ----
 const cm={y:M(0xf5c518),k:M(0x2a2a2a),w:new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.6}),sh:M(0xa0693a),sb:M(0xd9ccb0)},ez=u=>u*u*(3-2*u),rr=a=>a[Math.random()*a.length|0];
-let nextC=8;
+// Visitor settings are independent of weather and garden growth.
+// A visit is scheduled only after a successful arrival, so failed attempts
+// cannot silently consume several minutes of the ambient experience.
+let nextC=32;
+const wildlifeRate=()=>["quiet","balanced","lively"].includes(S.wildlifeRate)?S.wildlifeRate:"balanced";
+function visitorGap(){
+ const rate=wildlifeRate();
+ if(rate==="quiet")return 115+Math.random()*125;
+ if(rate==="lively")return 28+Math.random()*40;
+ return (isWatching()?46:55)+Math.random()*(isWatching()?65:70);
+}
+function maxVisitors(){return wildlifeRate()==="quiet"?1:wildlifeRate()==="lively"?3:2}
+
 // Ambient micro-growth is intentionally slow and bounded. No daily progress is
 // advanced by leaving the page open, and hidden tabs never accumulate a backlog.
-const ambient={rock:null,nextAt:0,surpriseAt:0,checked:0,animated:new Set(),motes:[],watchYaw:0};
+const ambient={rock:null,nextAt:0,surpriseAt:0,checked:0,animated:new Set(),motes:[],watchYaw:0,watchStarted:0};
+// Weather is a rare, short event in the foreground, not a perpetual particle loop.
+const worldWeather={kind:"clear",nextAt:0,until:0,rock:null,rain:null,rainDrops:[],lastAt:0,shade:1};
+function removeRain(){if(worldWeather.rain){sc.remove(worldWeather.rain);worldWeather.rain.geometry.dispose();worldWeather.rain.material.dispose();worldWeather.rain=null}worldWeather.rainDrops=[]}
+function resetWorldWeather(r){removeRain();worldWeather.kind="clear";worldWeather.rock=r;worldWeather.until=0;worldWeather.nextAt=performance.now()+78000+Math.random()*140000;worldWeather.shade=1;skyLastAt=-1}
+function startWorldWeather(kind,t){
+ worldWeather.kind=kind;worldWeather.until=t+((kind==="shower"||kind==="snow")?35000+Math.random()*30000:19000+Math.random()*43000);
+ if(kind==="shower"){
+  const count=S.quality==="low"?34:66,arr=new Float32Array(count*6),drops=[];
+  for(let i=0;i<count;i++)drops.push({x:(Math.random()-.5)*5.5,y:Math.random()*4-1.6,z:(Math.random()-.5)*4.5,speed:2.1+Math.random()*2.2});
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(arr,3));
+  worldWeather.rain=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xbadadf,transparent:true,opacity:.32,depthWrite:false}));
+  worldWeather.rain.frustumCulled=false;sc.add(worldWeather.rain);worldWeather.rainDrops=drops;
+  if(canGrow(V)){
+   const hits=[];for(let i=0;i<8;i++){const face=globalSurface(Math.random);if(face&&face.p)hits.push(face.p.toArray())}
+   if(hits.length){waterImpact(V,hits,Date.now());updateCrevicePools(V,true);logEvent(V,"A gentle rain shower left a few sheltered patches damp.");save()}
+  }
+  if(AC&&!S.mute)rain()
+ }else if(kind==="mist"&&V&&canGrow(V)){
+  logEvent(V,"A soft veil of mist drifted across the stone.");save()
+ }else if(kind==="snow"&&V&&canGrow(V)){
+  logEvent(V,"Snowflakes floated past the little garden.");save()
+ }
+ if(kind==="breeze"&&Math.random()<.66)ambientMotes();
+ if(isWatching())watchNote({shower:"A light rain has begun.",mist:"Mist is gathering.",breeze:"A gentle breeze passes.",snow:"Snow is falling.",petals:"A few petals drift down.",leaves:"Leaves drift past.",sunbeam:"Sunlight breaks through."}[kind]||"");
+ sky(true)
+}
+function chooseWorldWeather(){
+ const q=Math.random(),winter=season===0,autumn=season===3,spring=season===1;
+ if(winter&&q<.25)return"snow";
+ if(spring&&q<.21)return"petals";
+ if(autumn&&q<.20)return"leaves";
+ return q<.38?"shower":q<.59?"mist":q<.84?"breeze":"sunbeam"
+}
+function worldWeatherStep(t,dt){
+ if(!V||V.tmp||!pivot||shelfG||document.hidden||V.weatherOff){
+  if(worldWeather.kind!=="clear"){removeRain();worldWeather.kind="clear";clearSeasonalParticles();skyLastAt=-1}
+  return
+ }
+ if(worldWeather.rock!==V)resetWorldWeather(V);
+ if(worldWeather.kind!=="clear"&&t>=worldWeather.until){
+  removeRain();worldWeather.kind="clear";clearSeasonalParticles();
+  worldWeather.nextAt=t+210000+Math.random()*330000;sky(true)
+ }
+ if(worldWeather.kind==="clear"&&t>=worldWeather.nextAt)startWorldWeather(chooseWorldWeather(),t);
+ const shadeGoal=worldWeather.kind==="shower"?.79:worldWeather.kind==="mist"?.88:worldWeather.kind==="snow"?.78:1;
+ worldWeather.shade+=(shadeGoal-worldWeather.shade)*clamp(dt*.38,0,1);
+ if(worldWeather.rain){
+  const att=worldWeather.rain.geometry.attributes.position,arr=att.array;
+  worldWeather.rainDrops.forEach((p,i)=>{
+   p.y-=Math.min(.1,dt)*p.speed;
+   if(p.y< -1.6){p.y=2.7+Math.random()*1.0;p.x=(Math.random()-.5)*5.5;p.z=(Math.random()-.5)*4.5}
+   const j=i*6;arr[j]=p.x;arr[j+1]=p.y;arr[j+2]=p.z;arr[j+3]=p.x-.025;arr[j+4]=p.y+.13;arr[j+5]=p.z
+  });att.needsUpdate=true
+ }
+}
+
 const ambientParticlesMaterial=new THREE.MeshBasicMaterial({color:0xb8c777,transparent:true,opacity:.76,depthWrite:false});
 function isWatching(){return document.body.classList.contains("watching")}
 function watchNote(message){
- if(!isWatching())return;
+ if(!isWatching()||S.quietEvents!==false)return;
  const n=$("watchNote");n.textContent=message;n.style.opacity=".90";
  clearTimeout(watchNote.timer);watchNote.timer=setTimeout(()=>{n.style.opacity="0"},6500)
 }
@@ -1289,12 +1697,18 @@ function toggleWatch(force){
  if(enable){
   if(!$('modal').hidden)closeM();
   if(tool==="arrange"){tool="hand";selectLayer(null);ui()}
-  cinema.pausedUntil=0;ambient.watchYaw=cinema.yaw;
+  tool="hand";gardenOpen=false;closeMore();ui();
+  cinema.pausedUntil=0;ambient.watchYaw=cinema.yaw;ambient.watchStarted=Date.now();
   document.body.classList.add("watching");
   watchNote("A little world, changing at its own pace.");
  }else{
   document.body.classList.remove("watching");
-  $("watchNote").style.opacity="0";resetCinema();rs()
+  $("watchNote").style.opacity="0";resetCinema();rs();
+  if(V&&!V.tmp&&ambient.watchStarted){
+   const updates=(V.eco?.events||[]).filter(e=>e.at>=ambient.watchStarted);
+   if(updates.length){visitChanges=updates.slice(0,7);ui();toast(updates.length+" small change"+(updates.length===1?"":"s")+" while you watched")}
+  }
+  ambient.watchStarted=0
  }
  refreshWatchButton()
 }
@@ -1375,6 +1789,16 @@ function ambientStep(t,dt){
  // Only touch one or two new meshes periodically; a dense rock may have 1,000+.
  if(t-ambient.checked>=1600){
   ambient.checked=t;
+  if(!RM&&S.ambientLife!==false&&!document.hidden&&scrub===null&&pivot&&!shelfG){
+   let swayed=0;
+   for(const g of pivot.children){
+    const p=g.userData.p;
+    if(!p||!isArrangement(p)||p.hidden||(p.k!=="reeds"&&p.k!=="stem"&&p.k!=="branch"))continue;
+    fit(g);const drift=Math.sin(t*.00048+(p.r||0)*.0004)*.009;
+    g.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),drift));
+    if(++swayed>=28)break
+   }
+  }
   for(const p of ambient.animated){
    const g=layerRoot(p);
    if(!g){ambient.animated.delete(p);continue}
@@ -1397,32 +1821,35 @@ function ambientStep(t,dt){
 let rockOuterRadius=2.2;
 // Cinematic mode moves ONLY the camera, never the saved rock orientation or its light exposure.
 const cinema={tracked:null,yaw:0,height:.5,look:new THREE.Vector3(),pausedUntil:0};
-function refreshCinemaButton(){
- const b=$("cinematictoggle");if(!b)return;
- const enabled=!!S.cinematic;
- b.classList.toggle("on",enabled);b.setAttribute("aria-pressed",String(enabled));
- b.title=enabled?"Cinematic wildlife camera (on)":"Cinematic wildlife camera (off)";
+// Older collections have no orbitSpeed setting; default is more noticeable than v21.
+const orbitSpeed=()=>Math.min(5,Math.max(.5,Number(S.orbitSpeed)||2.5));
+function orbitSpeedText(mult=orbitSpeed()){
+ const mins=(2*Math.PI/(.0085*mult*60));
+ return mult.toFixed(1)+"× · about "+(mins<5?mins.toFixed(1):Math.round(mins))+" min per Watch orbit";
 }
+// Camera orbit is a part of Watch. Legacy S.cinematic is ignored, not erased.
 function resetCinema(){cinema.tracked=null;cinema.yaw=0;cinema.height=.5;cinema.look.set(0,0,0)}
 function pauseCinema(ms=6500){
  cinema.pausedUntil=performance.now()+ms;cinema.tracked=null;
  // A deliberate user action always restores an ordinary, predictable view.
- if(Math.abs(cinema.yaw)>.001||Math.abs(cinema.height-.5)>.001||cinema.look.lengthSq()>.0001){resetCinema();rs()}
+ if(Math.abs(cinema.yaw)>.001||Math.abs(cinema.height-.5)>.001||cinema.look.lengthSq()>.0001){resetCinema();ambient.watchYaw=0;rs()}
 }
 function followCritter(c){
- if((!S.cinematic&&!isWatching())||RM||performance.now()<cinema.pausedUntil||document.hidden)return;
- if(!cinema.tracked||cinema.tracked.done)cinema.tracked=c;
+ if(!isWatching()||RM||performance.now()<cinema.pausedUntil||document.hidden)return;
+ // In Watch mode a rare bird arrival takes priority over an older visitor.
+ if(c.kind==="bird"||!cinema.tracked||cinema.tracked.done)cinema.tracked=c;
 }
 function cinematicStep(dt){
- const permitted=(!!S.cinematic||isWatching())&&!RM&&!document.hidden&&V&&!V.tmp&&pivot&&!shelfG&&
+ const permitted=isWatching()&&!RM&&!document.hidden&&V&&!V.tmp&&pivot&&!shelfG&&
   !drag&&!wm&&scrub===null&&tool!=="arrange"&&!document.body.classList.contains("photo")&&
   $("modal").hidden&&performance.now()>=cinema.pausedUntil;
  const animal=permitted&&cinema.tracked&&!cinema.tracked.done?cinema.tracked:null;
  let desiredYaw=0,desiredHeight=.5;const lookGoal=new THREE.Vector3();
- if(permitted&&isWatching()){
-  // A slow camera orbit (about one revolution every 12 minutes) changes the
-  // viewpoint only. It never rotates the stone or alters its saved sunlight.
-  ambient.watchYaw=(ambient.watchYaw+Math.max(0,dt)*.0085)%(Math.PI*2);
+ if(permitted){
+  // An idle orbit works in both Cinema and Ambient mode. The moving camera
+  // does not change the stored rock rotation or ecological light exposure.
+  const speed=.0085*orbitSpeed(); // camera only, never the saved rock orientation
+  ambient.watchYaw=(ambient.watchYaw+Math.max(0,dt)*speed)%(Math.PI*2);
   desiredYaw=ambient.watchYaw
  }
  if(animal&&animal.o.parent){
@@ -1436,22 +1863,53 @@ function cinematicStep(dt){
    const max=rockOuterRadius*.55;if(lookGoal.length()>max)lookGoal.setLength(max);
   }
  }else if(cinema.tracked&&cinema.tracked.done)cinema.tracked=null;
- const easing=1-Math.exp(-Math.max(0,dt)*(animal?1.12:isWatching()?.30:1.6));
+ const easing=1-Math.exp(-Math.max(0,dt)*(animal?1.12:permitted?.34:1.6));
  const yawDiff=Math.atan2(Math.sin(desiredYaw-cinema.yaw),Math.cos(desiredYaw-cinema.yaw));
- cinema.yaw+=clamp(yawDiff*easing,-(isWatching()?.24:.62)*dt,(isWatching()?.24:.62)*dt);cinema.look.lerp(lookGoal,easing);
+ const yawSpeed=permitted?(animal?.30:.20):.62;
+ cinema.yaw+=clamp(yawDiff*easing,-yawSpeed*dt,yawSpeed*dt);cinema.look.lerp(lookGoal,easing);
  cinema.height+=(desiredHeight-cinema.height)*easing;
  if(Math.abs(cinema.yaw)<.0008&&Math.abs(cinema.height-.5)<.0008&&cinema.look.lengthSq()<.000003&&!animal)return;
  const dist=Math.max(6,5.2/cam.aspect)*zoom;
  cam.position.set(Math.sin(cinema.yaw)*dist,cinema.height,Math.cos(cinema.yaw)*dist);
  cam.lookAt(cinema.look);
+
 }
 
 function part(g,m,x,y,z,sx,sy,sz){const o=new THREE.Mesh(SPH,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o}
-function mkBee(){const g=new THREE.Group();part(g,cm.y,0,0,0,.03,.03,.045);part(g,cm.k,0,0,.012,.031,.031,.008);part(g,cm.k,0,0,-.016,.031,.031,.008);part(g,cm.k,0,0,.05,.02,.02,.02);
- g.userData.w=[part(g,cm.w,.03,.03,0,.032,.004,.016),part(g,cm.w,-.03,.03,0,.032,.004,.016)];g.scale.setScalar(1.8);return g}
-function mkSnail(){const g=new THREE.Group();part(g,cm.sb,0,.014,0,.022,.016,.07);part(g,cm.sb,0,.026,.065,.018,.018,.02);part(g,cm.sh,0,.05,-.012,.04,.04,.036);part(g,cm.sb,.012,.052,.085,.004,.016,.004);part(g,cm.sb,-.012,.052,.085,.004,.016,.004);return g}
-function critStep(dt){sparks(dt);flakes(dt);nextC-=dt;if(nextC<=0){nextC=18+Math.random()*30;if(V&&!V.tmp&&!dead(V)&&pivot&&crit.length<2&&!RM&&!document.hidden)spawn()}
- crit.forEach(c=>c.f(dt));crit=crit.filter(c=>{if(c.done)c.o.parent&&c.o.parent.remove(c.o);return!c.done})}
+function mkBee(){
+ const g=new THREE.Group();part(g,cm.y,0,0,0,.03,.03,.045);part(g,cm.k,0,0,.012,.031,.031,.008);part(g,cm.k,0,0,-.016,.031,.031,.008);part(g,cm.k,0,0,.05,.02,.02,.02);
+ const hinges=[];
+ for(const sign of [-1,1]){
+  const wing=new THREE.Group();wing.position.set(sign*.018,.027,-.004);g.add(wing);
+  part(wing,cm.w,sign*.044,.006,-.007,.052,.004,.021);
+  hinges.push(wing)
+ }
+ g.userData.w=hinges;g.scale.setScalar(1.8);return g
+}
+function mkSnail(){
+ const g=new THREE.Group();part(g,cm.sb,0,.014,0,.022,.016,.07);part(g,cm.sb,0,.026,.065,.018,.018,.02);part(g,cm.sh,0,.05,-.012,.04,.04,.036);
+ const feelers=[];
+ for(const x of [-.012,.012]){
+  const a=new THREE.Group();a.position.set(x,.04,.070);g.add(a);
+  part(a,cm.sb,0,.014,.013,.004,.017,.004);
+  part(a,cm.k,0,.031,.021,.005,.005,.005);feelers.push(a)
+ }
+ g.userData.feelers=feelers;return g
+}
+function critStep(dt){
+ sparks(dt);flakes(dt);nextC-=dt;
+ if(nextC<=0){
+  if(!V||V.tmp||dead(V)||!pivot||shelfG||RM||document.hidden||!$("modal").hidden){nextC=12}
+  else if(crit.length>=maxVisitors()){nextC=11+Math.random()*9}
+  else{
+   const before=crit.length;
+   spawn();
+   nextC=crit.length>before?visitorGap():14+Math.random()*13;
+  }
+ }
+ crit.forEach(c=>c.f(dt));
+ crit=crit.filter(c=>{if(c.done)c.o.parent&&c.o.parent.remove(c.o);return!c.done})
+}
 function mkDragonfly(){
  const g=new THREE.Group(),body=M(0x397b8a),tail=M(0x315e75),wings=new THREE.MeshStandardMaterial({color:0xc2e4df,transparent:true,opacity:.65,side:THREE.DoubleSide});
  part(g,body,0,0,0,.023,.023,.052);part(g,tail,0,0,-.10,.011,.014,.12);
@@ -1479,8 +1937,157 @@ function dragonfly(){
  };
  crit.push(c)
 }
-function spawn(){const hr=new Date().getHours();if((hr>=20||hr<6)&&Math.random()<.4)return firefly();if(Math.random()<.085)return dragonfly();if(Math.random()<.06)return frog();const pc=pivot.children.filter(g=>g.userData.p&&!g.userData.forecast&&g.visible),fl=pc.filter(g=>/pink|yellow/.test(g.userData.p.k)&&!g.userData.busy),mo=pc.filter(g=>g.userData.p.k==="moss");
- if(fl.length&&(Math.random()<.5||mo.length<2))bee(rr(fl),Math.random()<.4);else if(mo.length>1)snail(mo,Math.random()<.35)}
+function spawn(){
+ const hr=worldHour(),night=hr>=20.5||hr<5.5;
+ const pc=pivot.children.filter(g=>g.userData.p&&!g.userData.forecast&&g.visible);
+ // Prefer the visible hemisphere; otherwise guests were often behind the rock.
+ pivot.updateMatrixWorld(true);
+ const center=pivot.getWorldPosition(new THREE.Vector3()),towards=cam.position.clone().sub(center).normalize();
+ const front=pc.filter(g=>g.getWorldPosition(new THREE.Vector3()).sub(center).dot(towards)>-.08);
+ const plants=front.length?front:pc;
+ const flowers=plants.filter(g=>/pink|yellow/.test(g.userData.p.k)&&!g.userData.busy);
+ const moss=plants.filter(g=>g.userData.p.k==="moss");
+ const before=crit.length,q=Math.random();
+ if(night){
+  if(q<.53)firefly();else if(q<.82)moth();else if(moss.length>1)snail(moss,Math.random()<.32);else firefly();
+ }else if(V.tray==="shore"&&q<.12&&tray){
+  frog();
+ }else if(q<.22){
+  bird();
+ }else if(q<.44){
+  dragonfly();
+ }else if(flowers.length&&q<.81){
+  bee(rr(flowers),Math.random()<.38);
+ }else if(moss.length>1){
+  snail(moss,Math.random()<.32);
+ }else if(flowers.length){
+  bee(rr(flowers),Math.random()<.38);
+ }else{
+  dragonfly();
+ }
+ // Make a failed perch/route attempt inexpensive, not a multi-minute silence.
+ if(crit.length===before){if(night)firefly();else dragonfly()}
+}
+// Birds fold their wings when perched. The pivot at each shoulder opens for
+// flight and flaps vertically; there are no permanently outstretched T-pose wings.
+function mkBird(){
+ const g=new THREE.Group(),body=M(0x877967),chest=M(0xc5b69a),wingMat=M(0x655b51),feather=M(0x786e62),head=M(0x948777),beak=M(0xcba061),feet=M(0x685142);
+ part(g,body,0,.050,0,.071,.061,.099);
+ part(g,chest,0,.041,.070,.050,.043,.039);
+ const neck=new THREE.Group();neck.position.set(0,.084,.063);g.add(neck);
+ part(neck,head,0,.024,.016,.049,.048,.052);
+ const bill=new THREE.Mesh(new THREE.ConeGeometry(.014,.036,5),beak);
+ bill.rotation.x=Math.PI/2;bill.position.set(0,.014,.078);neck.add(bill);
+ for(const sign of [-1,1])part(neck,cm.k,sign*.044,.035,.038,.007,.008,.007);
+ const hinged=[];
+ for(const sign of [-1,1]){
+  const shoulder=new THREE.Group();shoulder.position.set(sign*.061,.073,-.005);g.add(shoulder);
+  // The wings point outward in flight, then sweep back against the body on landing.
+  part(shoulder,wingMat,sign*.054,-.012,-.018,.074,.013,.032);
+  part(shoulder,feather,sign*.099,-.016,-.046,.050,.009,.023);
+  part(shoulder,feather,sign*.084,-.014,-.069,.043,.008,.019);
+  hinged.push(shoulder);
+ }
+ const tail=part(g,wingMat,0,.035,-.124,.028,.016,.058);tail.rotation.x=-.14;
+ for(const x of [-.034,.034]){
+  part(g,feet,x,-.016,.031,.006,.029,.006);
+  part(g,feet,x,-.046,.052,.009,.006,.031);
+ }
+ g.userData.birdHead=neck;g.userData.birdTail=tail;
+ g.userData.birdWings=hinged;g.scale.setScalar(.87);
+ return g;
+}
+function bird(){
+ if(!V||!pivot||!rockMesh)return;
+ pivot.updateMatrixWorld(true);
+ const center=pivot.getWorldPosition(new THREE.Vector3());
+ const view=cam.position.clone().sub(center).normalize();
+ let target=null,perchSurface=null,up=null,best=-1e9;
+ // Prefer a broad, upward-facing, camera-visible ledge on the actual rotated rock.
+ for(let i=0;i<110;i++){
+  const sample=globalSurface(Math.random);if(!sample)break;
+  const n=sample.n.clone().applyQuaternion(pivot.quaternion).normalize();
+  const pt=pivot.localToWorld(sample.p.clone());
+  const outward=pt.clone().sub(center).normalize();
+  if(n.y<.58||outward.dot(view)<-.04||pt.y<center.y-.12)continue;
+  const score=n.y*.6+outward.dot(view)*.45+Math.random()*.22;
+  if(score>best){best=score;target=sample;perchSurface=pt;up=n}
+ }
+ if(!target)return;
+ // The bird's feet extend below its origin, hence the small vertical clearance.
+ const perch=perchSurface.clone().addScaledVector(up,.090).add(new THREE.Vector3(0,.037,0));
+ const perchDir=perch.clone().sub(center).normalize();
+ const outer=Math.max(rockOuterRadius+1.25,perch.distanceTo(center)+.95);
+ const shell=center.clone().addScaledVector(perchDir,outer);
+ const hover=perch.clone().addScaledVector(up,.60);
+ const startDir=perchDir.clone().applyAxisAngle(UP,1.08).normalize();
+ const exitDir=perchDir.clone().applyAxisAngle(UP,-1.16).normalize();
+ const tangent=new THREE.Vector3(1,0,0).addScaledVector(up,-up.x).normalize();
+ const o=mkBird(),previous=new THREE.Vector3(),motion=new THREE.Vector3();
+ const c={o,kind:"bird",done:0,t:0};
+ o.position.copy(center).add(flightArc(startDir,perchDir,0,outer));
+ sc.add(o);followCritter(c);
+ // Long quiet visits, but with purposeful motion rather than rigid hovering.
+ c.f=dt=>{
+  c.t+=dt;const t=c.t;previous.copy(o.position);
+  if(t<6)o.position.copy(center).add(flightArc(startDir,perchDir,t/6,outer));
+  else if(t<8)o.position.lerpVectors(shell,hover,ez((t-6)/2));
+  else if(t<10)o.position.lerpVectors(hover,perch,ez((t-8)/2));
+  else if(t<60){
+   // Hops travel tangentially to the rock, not straight into its surface.
+   const hop1=t>=23&&t<24.6?Math.sin(Math.PI*(t-23)/1.6):0;
+   const hop2=t>=42&&t<43.6?Math.sin(Math.PI*(t-42)/1.6):0;
+   const along=ez(clamp((t-23)/1.6))*.046-ez(clamp((t-42)/1.6))*.022;
+   o.position.copy(perch).addScaledVector(tangent,along).addScaledVector(up,Math.max(hop1,hop2)*.075);
+   o.position.y+=Math.sin(t*1.35)*.002;
+  }
+  else if(t<62)o.position.lerpVectors(perch,hover,ez((t-60)/2));
+  else if(t<64)o.position.lerpVectors(hover,shell,ez((t-62)/2));
+  else if(t<71)o.position.copy(center).add(flightArc(perchDir,exitDir,(t-64)/7,outer));
+  else{c.done=1;return}
+  const flying=t<10||t>=60;
+  if(flying){
+   // Control pitch and heading separately so the bird doesn't roll or tumble.
+   motion.subVectors(o.position,previous);
+   const horiz=Math.hypot(motion.x,motion.z);
+   if(motion.lengthSq()>1e-8){
+    const yaw=Math.atan2(motion.x,motion.z);
+    const pitch=clamp(-Math.atan2(motion.y,Math.max(.00001,horiz))*.28,-.26,.26);
+    o.rotation.set(pitch,yaw,0,'YXZ');
+   }
+  }else{
+   const eye=cam.position.clone().sub(o.position);
+   o.rotation.set(0,Math.atan2(eye.x,eye.z)+Math.sin(t*.22)*.10,0,'YXZ');
+  }
+  const flight=t<6?1:t<10?1-ez((t-6)/4):t<59.8?0:t<64?ez((t-59.8)/4.2):1;
+  const stretch=!flying&&((t>=17&&t<19)||(t>=48&&t<50))?
+   .35*Math.sin(Math.PI*(t<19?(t-17)/2:(t-48)/2)):0;
+  const open=clamp(flight+stretch);
+  const flap=Math.sin(t*21)*.78*flight;
+  // Shoulder yaw folds each wing back along the torso at rest.
+  o.userData.birdWings[0].rotation.y=-1.38*(1-open);
+  o.userData.birdWings[1].rotation.y=1.38*(1-open);
+  o.userData.birdWings[0].rotation.z=-flap-.08*open;
+  o.userData.birdWings[1].rotation.z=flap+.08*open;
+  o.userData.birdWings[0].rotation.x=-.03*open;
+  o.userData.birdWings[1].rotation.x=-.03*open;
+  const neck=o.userData.birdHead;
+  if(neck){
+   neck.rotation.y=flying?0:Math.sin(t*.53)*.21+Math.sin(t*.19)*.12;
+   neck.rotation.x=flying?0:(t%13>8&&t%13<10?-.24*Math.sin(Math.PI*(t%13-8)/2):Math.sin(t*.42)*.045);
+  }
+  if(o.userData.birdTail)o.userData.birdTail.rotation.x=-.14+.045*Math.sin(t*.72);
+  o.scale.setScalar(.87*ez(clamp(t/1.5))*ez(clamp((71-t)/2.5)));
+ };
+ crit.push(c);
+ if(canGrow(V)){logEvent(V,"A small bird perched for a while and explored the rock.");save()}
+ watchNote("A little bird found somewhere to rest.");
+}
+function moth(){
+ // The existing butterfly geometry works with muted evening colours and a slower hover.
+ const fl=pivot&&pivot.children.filter(g=>g.userData.p&&/pink|yellow/.test(g.userData.p.k)&&g.visible);
+ if(fl&&fl.length)bee(rr(fl),true);else firefly()
+}
 // Travel between safe radial waypoints instead of cutting through the stone.
 function flightArc(a,b,u,radius){
  const q=new THREE.Quaternion().setFromUnitVectors(a,b);
@@ -1531,8 +2138,8 @@ function bee(f,bf){
    }
   }
   movement.subVectors(o.position,previous);if(movement.lengthSq()>1e-7)o.lookAt(o.position.clone().add(movement));
-  const flying=t<4.2||(t>=6.5&&t<11.2)||t>=13,fl=Math.sin(t*(flying?80:12))*(flying?.9:.2);
-  o.userData.w[0].rotation.z=fl;o.userData.w[1].rotation.z=-fl
+  const flying=t<4.2||(t>=6.5&&t<11.2)||t>=13,fl=Math.sin(t*(flying?(bf?19:65):bf?7:12))*(flying?.86:.22);
+  o.userData.w[0].rotation.z=-fl;o.userData.w[1].rotation.z=fl
  };
  crit.push(c)
 }
@@ -1614,14 +2221,22 @@ function snail(list,ld){
   x.crossVectors(up,fw).normalize();z.crossVectors(x,up);
   o.quaternion.setFromRotationMatrix(m.makeBasis(x,up,z));
   const fadeIn=ez(clamp(c.t/2)),fadeOut=ez(clamp((T-c.t)/3));
-  o.scale.setScalar(1.4*fadeIn*fadeOut)
+  o.scale.setScalar(1.4*fadeIn*fadeOut);
+  // A slow shell rock and tiny sensory feeler movements make the crawler
+  // seem alive, even while it pauses to forage.
+  if(!ld&&o.userData.feelers){
+   o.userData.feelers[0].rotation.z=Math.sin(c.t*.91)*.15;
+   o.userData.feelers[1].rotation.z=-Math.sin(c.t*.84+.7)*.15;
+   o.userData.feelers[0].rotation.x=Math.sin(c.t*.65)*.10;
+   o.userData.feelers[1].rotation.x=Math.sin(c.t*.74+1.3)*.10;
+  }
  };
  crit.push(c)
 }
 
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;cm.r=M(0xd8352a);
 const snap=()=>({p:JSON.parse(JSON.stringify(V.plants)),a:JSON.parse(JSON.stringify(V.auto||[]))});
-function restore(h){clearForecast();selectLayer(null);V.plants=h.p;V.auto=h.a;V.na=h.a.length;pivot.children.filter(g=>g.userData.p).forEach(g=>pivot.remove(g));V.plants.forEach(addPlant);V.auto.forEach(addPlant);updateMossCarpet(V);save();ui()}
+function restore(h){clearForecast();selectLayer(null);V.plants=h.p;V.auto=h.a;V.na=h.a.length;pivot.children.filter(g=>g.userData.p).forEach(g=>{pivot.remove(g);disposePlantGeometry(g)});V.plants.forEach(addPlant);V.auto.forEach(addPlant);updateMossCarpet(V);save();ui()}
 function undo(){if(!hist.length||!editable())return;redo.push(snap());restore(hist.pop())}
 function redoIt(){if(!redo.length||!editable())return;hist.push(snap());restore(redo.pop())}
 function scatter(h){
@@ -1635,11 +2250,75 @@ function scatter(h){
   ray.set(world,direction);const hh=ray.intersectObject(rockMesh)[0];if(hh)place(hh)
  }
 }
-let lastSkyPeriod=-1;
-function sky(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,n=h<6||h>=21?2:h<8||h>=19?1:0;
- if(n===lastSkyPeriod)return; // Watering should not repaint the page backdrop.
- lastSkyPeriod=n;dl.color.setHex([0xfff2dd,0xffb98a,0x8fa6ff][n]);dl.intensity=[1.1,1,.6][n];hl.intensity=[.95,.8,.5][n];$("app").style.background=["","linear-gradient(#f2b59a55,#7fa38a55)","linear-gradient(#0c1424,#1d2b3f)"][n]}
-function mkBut(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:[0xf08a3c,0x5b8def,0xe85d9a][Math.random()*3|0],side:THREE.DoubleSide});part(g,cm.k,0,0,0,.008,.008,.04);g.userData.w=[part(g,m,.035,0,0,.04,.004,.03),part(g,m,-.035,0,0,.04,.004,.03)];g.scale.setScalar(1.8);return g}
+// Continuous visual day/night cycle. The chosen light direction for plant suitability
+// remains stable; only its brightness and warmth evolve. No abrupt scene flashes.
+const SKY_KEYS=[
+ {h:0,t:0x101b31,b:0x283b53,lit:.18,hem:.30},
+ {h:4,t:0x192a3f,b:0x46596b,lit:.25,hem:.37},
+ {h:6,t:0x667c91,b:0xe9a78f,lit:.48,hem:.54},
+ {h:8,t:0x97bec0,b:0xe2d8af,lit:.87,hem:.80},
+ {h:12,t:0x99ccd1,b:0xeaf0d4,lit:1.04,hem:.95},
+ {h:17,t:0x9dbdc4,b:0xe9d2ac,lit:.83,hem:.76},
+ {h:19,t:0x65758d,b:0xefad88,lit:.51,hem:.58},
+ {h:21,t:0x25354b,b:0x687487,lit:.25,hem:.40},
+ {h:24,t:0x101b31,b:0x283b53,lit:.18,hem:.30}
+];
+let skyLastAt=-1;
+function worldHour(){
+ if(S.timeMode==="still")return 12.4;
+ if(S.timeMode==="fast"){
+  const delta=(Date.now()-(S.timeAnchor||Date.now()))/5400000*24;
+  return((7+delta)%24+24)%24;
+ }
+ const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600
+}
+function blendHex(a,b,t){const A=new THREE.Color(a),B=new THREE.Color(b);return A.lerp(B,t)}
+function sky(force=false){
+ const tick=performance.now();if(!force&&tick-skyLastAt<1500)return;skyLastAt=tick;
+ const h=worldHour(),idx=SKY_KEYS.findIndex(e=>e.h>=h),i=Math.max(1,idx),a=SKY_KEYS[i-1],b=SKY_KEYS[i],u=clamp((h-a.h)/(b.h-a.h));
+ const weatherShade=Number.isFinite(worldWeather.shade)?worldWeather.shade:1;
+ const daylight=clamp((h-5.3)/2.6)*clamp((21-h)/2.6),night=1-daylight;
+ // No horizon or background gradient: only a subtle, uniform day/night wash.
+ // Rain darkens the atmosphere slightly without changing the saved colour.
+ const wash=$("skyWash");
+ const late=clamp((Math.abs(h-12)-5.8)/6.1);
+ wash.style.backgroundColor="#0b172a";
+ wash.style.opacity=String(clamp(night*.52+(1-weatherShade)*.20+late*.025,0,.68));
+ $("skyStars").style.opacity=String(Math.pow(night,2)*.82);
+ $("skyMoon").style.opacity=String(Math.pow(night,1.8)*.70);
+ const aMoon=((h+8)%24)/24;
+ $("skyMoon").style.left=(7+81*aMoon)+"%";
+ $("skyMoon").style.top=(55-27*Math.sin(Math.PI*aMoon))+"%";
+ $("skyCloud").style.opacity=worldWeather.kind==="mist"?".76":worldWeather.kind==="shower"?".85":worldWeather.kind==="snow"?".64":worldWeather.kind==="breeze"?".28":".10";
+ const lit=a.lit+(b.lit-a.lit)*u,hem=a.hem+(b.hem-a.hem)*u;
+ const worldSun=sunWorldDirection(h);
+ // Stable, soft illumination follows the original single-colour rock aesthetic.
+ // The small accent (not the whole key light) travels with the invisible sun.
+ movingSun.position.copy(worldSun).multiplyScalar(10);
+ movingSun.intensity=(.035+.16*daylight)*weatherShade;
+ dl.intensity=(.87+.13*daylight)*(.93+.07*weatherShade);
+ hl.intensity=(.86+.09*daylight)*(.96+.04*weatherShade);
+ // A changing light direction invalidates static self-shadow results. This
+ // is cheap (only every few degrees), not a per-frame rock repaint.
+ if(!lastSunShadowDirection||lastSunShadowDirection.angleTo(worldSun)>.10){
+  for(const face of faceClimate)face.occluded=null;
+  lastSunShadowDirection=worldSun.clone();
+  if(envMode==="sun"&&V&&!V.tmp)updateWet(V);
+ }
+ dl.color.setHex(0xfff2dd);
+ const golden=clamp((Math.exp(-Math.pow((h-7.5)/2.3,2))+Math.exp(-Math.pow((h-18.2)/2.3,2)))*.65);
+ movingSun.color.setHex(0xffedc4).lerp(new THREE.Color(0xffc68c),golden*.35);
+ rimLight.intensity=.075+.055*daylight;
+}
+function mkBut(){
+ const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:[0xf08a3c,0x5b8def,0xe85d9a][Math.random()*3|0],side:THREE.DoubleSide});
+ part(g,cm.k,0,0,0,.008,.008,.04);
+ const wings=[];for(const sign of [-1,1]){
+  const hinge=new THREE.Group();hinge.position.set(sign*.009,0,0);g.add(hinge);
+  part(hinge,m,sign*.040,0,-.008,.046,.004,.036);wings.push(hinge)
+ }
+ g.userData.w=wings;g.scale.setScalar(1.8);return g
+}
 function mkLady(){const g=new THREE.Group();part(g,cm.r,0,.02,0,.03,.022,.036);part(g,cm.k,0,.016,.034,.016,.014,.012);part(g,cm.k,.011,.038,.004,.006,.004,.006);part(g,cm.k,-.011,.038,-.01,.006,.004,.006);return g}
 // Web Audio needs a real user gesture in Firefox/Chrome. Explicitly resume the
 // context on a click/press and provide a test sound so silent browsers are obvious.
@@ -1715,6 +2394,7 @@ function waterStep(dt){
   if(r===S.active&&r.status==="growing")r.last=when;
   // Plant growth and wet-stone shading use the same recorded, local water spots.
   waterImpact(r,wateredSpots,when);
+  updateCrevicePools(r,true);
   // No global sparkles, material flash, or immediate full-world tick after a pour.
   // Only the damp contact patch receives a gradual, colour-only update.
   save();rain();lastWet=-1;
@@ -1722,8 +2402,8 @@ function waterStep(dt){
   toast("Watered here · this patch will stay damp longer");ui()
  }
 }
-function exit3d(){if(shelfG){sc.remove(shelfG);shelfG=null}closeM()}
-function shelf3d(){resetCinema();clearSeasonalParticles();closeM();crit.forEach(c=>c.o.parent&&c.o.parent.remove(c.o));crit=[];if(pivot)sc.remove(pivot);if(tray)sc.remove(tray);pivot=tray=null;VM.color.setHex(0xffffff);
+function exit3d(){if(shelfG){sc.remove(shelfG);disposeGenerated(shelfG);shelfG=null}closeM()}
+function shelf3d(){resetCinema();clearSeasonalParticles();closeM();crit.forEach(c=>c.o.parent&&c.o.parent.remove(c.o));crit=[];if(pivot){sc.remove(pivot);disposeGenerated(pivot)}if(tray){sc.remove(tray);disposeGenerated(tray)}pivot=tray=null;VM.color.setHex(0xffffff);
  shelfG=new THREE.Group();const wood=M(0x8a6a4a),n=Math.min(S.shelf.length,12);
  for(let row=0;row<Math.ceil(n/3);row++){const pl=new THREE.Mesh(new THREE.BoxGeometry(5,.14,1.4),wood);pl.position.y=1.6-row*1.9-.07;shelfG.add(pl)}
  for(let i=0;i<n;i++){
@@ -1743,14 +2423,14 @@ function clearSeasonalParticles(){
 function flakes(dt){
  // Seasonal particles are weather, not decoration. They must obey the nature-events
  // toggle and appear in short, rare bursts instead of falling continuously.
- if(RM||season===2||!V||V.tmp||V.weatherOff||shelfG||document.hidden){
+ if(RM||season===2||!V||V.tmp||V.weatherOff||shelfG||document.hidden||!(worldWeather.kind==="snow"||worldWeather.kind==="petals"||worldWeather.kind==="leaves")){
   if(fl.length||seasonalOwner!==null)clearSeasonalParticles();
   return;
  }
  const now=performance.now()/1000;
  if(seasonalOwner!==V.id){
   clearSeasonalParticles();seasonalOwner=V.id;
-  nextSeasonalBurst=now+35+Math.random()*50;
+  nextSeasonalBurst=now;
  }
  fl=fl.filter(o=>{
   o.position.y-=dt*.35;o.position.x+=Math.sin(o.position.y*4+o.userData.ph)*dt*.15;
@@ -1758,7 +2438,7 @@ function flakes(dt){
  });
  if(now>=nextSeasonalBurst){
   seasonalUntil=now+8+Math.random()*8;
-  nextSeasonalBurst=seasonalUntil+70+Math.random()*90;
+  nextSeasonalBurst=seasonalUntil+100000;
   fT=0;
  }
  if(now>=seasonalUntil||fl.length>=28)return;
@@ -1775,7 +2455,7 @@ function sparkle(){const pc=pivot?pivot.children.filter(g=>g.userData.p&&!g.user
 function sparks(dt){sp=sp.filter(o=>{const u=o.userData;u.l+=dt;o.position.y+=u.v*dt;o.scale.setScalar(.03*Math.max(0,Math.sin(u.l/1.2*Math.PI)));if(u.l>1.2){sc.remove(o);return false}return true})}
 function firefly(){toast("✨ Fireflies are out");const c={o:new THREE.Group(),done:0,t:0},n=3+(Math.random()*3|0);for(let i=0;i<n;i++){const m=new THREE.Mesh(SPH,ffm);m.scale.setScalar(.03);m.userData.q=[Math.random()*6,Math.random()*6,1+Math.random()];c.o.add(m)}sc.add(c.o);
  c.f=dt=>{c.t+=dt;if(c.t>14){c.done=1;return}c.o.children.forEach((m,i)=>{const p=m.userData.q,t=c.t*.5*p[2]+p[0];m.position.set(Math.cos(t)*1.5,Math.sin(t*1.3+p[1])*1.1,Math.sin(t*.8)*1.5);m.scale.setScalar(.03*(.5+.5*Math.sin(c.t*3+i))*Math.min(1,c.t,14-c.t))})};crit.push(c)}
-function frog(){if(!tray)return;toast("🐸 A frog hopped by");const g=new THREE.Group(),gm=M(0x5da64a);part(g,gm,0,.04,0,.07,.05,.09);part(g,gm,.03,.085,.04,.02,.02,.02);part(g,gm,-.03,.085,.04,.02,.02,.02);part(g,cm.k,.03,.09,.055,.008,.008,.008);part(g,cm.k,-.03,.09,.055,.008,.008,.008);
+function frog(){if(!tray||!V||V.tray==="float")return;toast("🐸 A frog hopped by");const g=new THREE.Group(),gm=M(0x5da64a);part(g,gm,0,.04,0,.07,.05,.09);part(g,gm,.03,.085,.04,.02,.02,.02);part(g,gm,-.03,.085,.04,.02,.02,.02);part(g,cm.k,.03,.09,.055,.008,.008,.008);part(g,cm.k,-.03,.09,.055,.008,.008,.008);
  const a=Math.random()*6.28,rad=rockRad*.82,y0=tray.position.y+.1;g.position.set(Math.cos(a)*rad,y0,Math.sin(a)*rad);g.lookAt(0,y0,0);sc.add(g);const c={o:g,done:0,t:0};
  c.f=dt=>{c.t+=dt;if(c.t>9){c.done=1;return}g.position.y=y0+Math.abs(Math.sin(c.t*2))*.07;g.scale.setScalar(2*Math.max(.01,Math.min(1,c.t,9-c.t)))};crit.push(c)}
 function shot(){
@@ -1790,30 +2470,72 @@ function shot(){
 }
 function downloadBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 document.addEventListener("input",e=>{const k={sw:"w",sh:"h",sr:"ro"}[e.target.id];if(k&&V&&V.tmp){sel[k]=V[k]=+e.target.value;build(V);layoutBuilder()}});
+// v25: the runtime owns scheduling; the same established climate/seed rules
+// are reused by daily catch-up, future previews and small live growth events.
+const liveWorld={
+ wildlife(dt){critStep(dt)},
+ ecology(t,dt){ambientStep(t,dt)},
+ weather(t,dt){worldWeatherStep(t,dt);sky();updatePondRipples(t)},
+ water(t,dt){waterStep(dt);stepRockColorTween(t)},
+ camera(dt){cinematicStep(dt)},
+ maintenance(t){
+  if(t-lastPoolRefresh>3600){lastPoolRefresh=t;updateCrevicePools(V)}
+  if(t-lastWetTick>3000&&V&&rockMesh&&!shelfG){lastWetTick=t;updateWet(V)}
+ }
+};
 let T0=performance.now();
 (function loop(t){
  // Limit passive display to ~30 fps. Compute dt *after* the frame skip, or
  // animals would move at half speed on a 60 Hz screen.
- if(isWatching()&&t-(loop.lastRender||0)<31){requestAnimationFrame(loop);return}
+ if(document.hidden){T0=t;requestAnimationFrame(loop);return}
+ const frameMs=S.quality==="low"?49:S.quality==="high"?16:31;
+ if(t-(loop.lastRender||0)<frameMs){requestAnimationFrame(loop);return}
  const dt=Math.min(.05,(t-T0)/1e3);T0=t;loop.lastRender=t;
- critStep(dt);ambientStep(t,dt);waterStep(dt);stepRockColorTween(t);
- cinematicStep(dt);
- if(t-lastWetTick>3000&&V&&rockMesh&&!shelfG){lastWetTick=t;updateWet(V)}
+ liveWorld.wildlife(dt);
+ liveWorld.ecology(t,dt);
+ liveWorld.weather(t,dt);
+ liveWorld.water(t,dt);
+ liveWorld.camera(dt);
+ liveWorld.maintenance(t);
  drops=drops.filter(d=>{d.vy-=9*dt;d.position.y+=d.vy*dt;if(d.position.y<-1.5){sc.remove(d);return false}return true});R.render(sc,cam);requestAnimationFrame(loop)})(T0);
 function water(){const m=new THREE.MeshStandardMaterial({color:0x4aa3e8,transparent:true,opacity:.8});for(let i=0;i<26;i++){const d=new THREE.Mesh(SPH,m);d.scale.setScalar(.04);d.position.set((Math.random()-.5)*1.8,2.2+Math.random()*1.5,(Math.random()-.5)*1.8);d.vy=-1;sc.add(d);drops.push(d)}}
 // ---------- game ----------
 const editable=()=>scrub===null&&canGrow(V)&&(grown(V)||V===S.active);
 function show(r){
- toggleWatch(false);resetCinema();resetAmbientTimers(r);
+ toggleWatch(false);resetCinema();resetAmbientTimers(r);resetWorldWeather(r);gardenOpen=false;tool="hand";closeMore();
+ nextC=visitorGap();
+ // Visits are tracked separately from ecological growth, which continues each day.
+ const lastVisit=!r.tmp&&r.lastVisitAt?Number(r.lastVisitAt):Date.now();
+ visitChanges=[];
  clearForecast();clearSeasonalParticles();hist=[];redo=[];
  selectedArrangement=null;selectedLayer=null;arrangeMarker=null;arrControlEditing=false;arrMoveArmed=false;arrTab="add";document.body.classList.remove("arranging");$("arrangePanel").hidden=true;
  if(wm){wm=null;$("can").style.display="none"}
- scrub=null;V=r;zoom=1;rs();build(r);setEnvMode("off");ui()
+ scrub=null;V=r;zoom=1;rs();build(r);setEnvMode("off");
+ if(!r.tmp){visitChanges=(r.eco?.events||[]).filter(e=>e.at>lastVisit+1000&&e.at<=Date.now()).slice(0,7);r.lastVisitAt=Date.now();save()}
+ ui()
+}
+// Only one editable workspace is open at a time; Watch is the primary viewing mode.
+function closeMore(){moreOpen=false;const p=$("morePanel"),b=$("moretoggle");p.hidden=true;b.setAttribute("aria-expanded","false")}
+function toggleMore(){if(!V||V.tmp)return;const next=!moreOpen;closeMore();if(next){moreOpen=true;$("morePanel").hidden=false;$("moretoggle").setAttribute("aria-expanded","true")}}
+function setGardenMode(open){
+ if(!V||V.tmp)return;
+ closeMore();if(isWatching())toggleWatch(false);
+ gardenOpen=!!open;
+ if(!gardenOpen){tool="hand";arrMoveArmed=false;selectLayer(null);setEnvMode("off");if(wm){wm=null;$("can").style.display="none"}}
+ ui();rs()
+}
+function openCollection(){
+ closeMore();if(isWatching())toggleWatch(false);
+ if(S.shelf.length)shelf();
+ else openM(`<h2>Your collection</h2><p>Your current rock is growing. Finished gardens will appear on the shelf here.</p><div class="row"><button class="pri" data-a="close">Return to rock</button></div>`)
 }
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1800)}
 function ui(){
  const r=V,real=r&&!r.tmp;
- $("top").style.display=real?"flex":"none";$("bot").style.display=real?"flex":"none";if(!real)return;
+ $("top").style.display=real?"flex":"none";$("bot").style.display=real?"flex":"none";
+ $("gardentoggle").classList.toggle("on",!!(real&&gardenOpen));
+ $("gardentoggle").setAttribute("aria-pressed",String(!!(real&&gardenOpen)));
+ if(!real){$("morePanel").hidden=true;return;}
  const p=prog(r),a=r===S.active,ds=since(r),d=dead(r),mature=grown(r)||p>=1;
  $("nm").textContent=r.name;$("bar").firstChild.style.width=p*100+"%";
  $("day").textContent=d?"Withered after "+(Math.floor(p*GROW)+1)+" days":mature?"Mature · Day "+Math.max(30,Math.floor((Date.now()-r.start)/DAY)+1):"Day "+(Math.floor(p*GROW)+1)+" of "+GROW;
@@ -1830,7 +2552,9 @@ function ui(){
  const kinds=new Set(living.map(x=>x.k));
  $("ecostats").textContent=living.length+" plant"+(living.length===1?"":"s")+"  ·  "+kinds.size+" " +(kinds.size===1?"variety":"varieties")+(r.eco&&r.eco.pollinations?"  ·  "+r.eco.pollinations+" pollinations":"")+(r.relaxed?"  ·  Relaxed":"");
  $("eventstatus").textContent=weatherDescription(r);
- const can=editable();$("toolwrap").style.display=can?"flex":"none";
+ const catchup=$("returnSummary");catchup.hidden=!visitChanges.length;
+ if(visitChanges.length)catchup.textContent=visitChanges.length+" little change"+(visitChanges.length===1?"":"s")+" since your last visit · view";
+ const can=editable();$("toolwrap").style.display=can&&gardenOpen?"flex":"none";
  if(can){
   const names=[["hand","✋","Turn"],...Object.entries(PL).map(([k,v])=>[k,v[0],v[1]]),["arrange","✿","Arrange"],["erase","⌫","Erase"]];
   $("tools").innerHTML=names.map(([k,e,n])=>`<button data-t="${k}" aria-label="${n}" title="${n}" class="${tool===k?"on":""}">${e}<small>${n}</small></button>`).join("")+`<span class="toolsep" aria-hidden="true"></span><button data-a="undo" title="Undo" aria-label="Undo" ${hist.length?"":"disabled"}>↶<small>Undo</small></button><button data-a="redo" title="Redo" aria-label="Redo" ${redo.length?"":"disabled"}>↷<small>Redo</small></button>`;
@@ -1838,7 +2562,7 @@ function ui(){
   if(preview&&(tool==="hand"||tool==="erase"||tool==="arrange"))preview.visible=false
  }
  renderArrangePanel();markArrangement();
- $("act").style.display="flex";
+ $("act").style.display=gardenOpen?"flex":"none";
  $("act").innerHTML=wm?`<div id="waterprogress" class="card"><span>Hold or drag across the rock to pour</span><div><i id="meter" style="width:${wm.t/1.5*100}%"></i></div></div><button data-a="water">Cancel</button>`:
    !a?`<button data-a="pv" aria-label="Previous rock">◀</button><button data-a="nx" aria-label="Next rock">▶</button>${grown(r)?'<button class="pri" data-a="water">Water this rock</button>':''}`+(S.active?`<button data-a="back">Back to ${esc(S.active.name)}</button>`:`<button data-a="new">Adopt a new rock</button>`):
    d?`<button class="pri" data-a="rest">Keep on shelf & adopt new</button>`:
@@ -1872,7 +2596,7 @@ function archive(st){
 function adopt(){
  const name=($("in").value.trim()||"Rocky").slice(0,20),now=Date.now();
  const r={id:now.toString(36)+Math.random().toString(36).slice(2,6),name,type:sel.r,tint:sel.c,tray:sel.tray,w:sel.w,h:sel.h,ro:sel.ro,seed:sel.seed,orient:[0,0,0,1],start:now,last:now,wetAt:now,relaxed:!!sel.relaxed,status:"growing",plants:[],auto:[],eco:{lastStep:0,pollinations:0,events:[]}};
- S.defaultRelaxed=!!sel.relaxed;S.active=r;show(r);
+ S.defaultRelaxed=!!sel.relaxed;S.active=r;show(r);gardenOpen=true;
  const k=sel.p,n=k==="moss"?9:k==="bonsai"?1:5;
  for(let i=0;i<n;i++){
   const v=k==="bonsai"?new THREE.Vector3(0,1,0):new THREE.Vector3(Math.random()-.5,Math.random()*.9-.1,Math.random()-.5).normalize();
@@ -1881,7 +2605,7 @@ function adopt(){
  logEvent(r,"You adopted "+name+" and planted the first "+PL[k][1].toLowerCase()+".",now);
  tool="hand";updateMossCarpet(r);save();ui();
  if(!S.seen){S.seen=1;save();openM(`<h2>Welcome to your little world</h2><p>Choose a plant and brush it onto the stone. The glowing circle shows your brush footprint. Plants spread gradually, and insects sometimes carry pollen or spores.</p><p><b>Turn:</b> drag the rock to choose which areas face the fixed light. Its orientation is saved. <b>Water:</b> press and hold on the rock. After day 30, you can still tend it on the shelf.</p><div class="row"><button class="pri" data-a="close">Start gardening</button></div>`)}
- else{closeM();toast(name+" is yours")}
+ else{closeM();toast(name+" is yours");if(S.autoAmbient)requestAnimationFrame(()=>toggleWatch(true))}
 }
 // ---------- modals ----------
 function openM(h,closable=true,builder=false){const m=$("modal");m.hidden=false;m.classList.toggle("builder",builder);document.body.classList.toggle("builder",builder);m.innerHTML=(closable?`<button id="x" data-a="close">✕</button>`:"")+h;if(builder)requestAnimationFrame(layoutBuilder)}
@@ -1894,7 +2618,7 @@ function setRockSeed(seed){
  build(V);layoutBuilder();return true;
 }
 function start(){
- sel.relaxed=sel.relaxed===undefined?!!S.defaultRelaxed:sel.relaxed;
+ sel.relaxed=sel.relaxed===undefined?(S.defaultRelaxed===undefined?true:!!S.defaultRelaxed):sel.relaxed;
  const t=()=>({id:"tmp",tmp:1,type:sel.r,tint:sel.c,tray:sel.tray,w:sel.w,h:sel.h,ro:sel.ro,seed:sel.seed,start:0,last:0,plants:[]});show(t());
  openM(`<h2>Adopt a little rock</h2><p>Start a tiny garden that changes over time. Paint your first plants, let nature spread them, and visit whenever you feel like it. Mature rocks continue growing on your shelf.</p>
  <h3>Choose a stone</h3><div class="grid" id="gr">${ROCKS.map(r=>`<button class="opt ${sel.r===r.id?"on":""}" data-r="${r.id}"><b>${r.n}</b><span>${r.d}</span></button>`).join("")}</div>
@@ -1904,35 +2628,62 @@ function start(){
  <h3>Starter vegetation</h3><div class="grid" id="gp">${Object.entries(PL).map(([k,v])=>`<button class="opt ${sel.p===k?"on":""}" data-p="${k}"><b>${v[0]} ${v[1]}</b><span>Your first little patch</span></button>`).join("")}</div>
  <h3>Shape & shade</h3><div class="row"><label for="sw">Width</label><input type="range" id="sw" min=".6" max="1.5" step=".05" value="${sel.w||1}" style="flex:1;min-width:55px"><label for="sh">Height</label><input type="range" id="sh" min=".6" max="1.5" step=".05" value="${sel.h||1}" style="flex:1;min-width:55px"><label for="sr">Texture</label><input type="range" id="sr" min=".4" max="1.6" step=".05" value="${sel.ro||1}" style="flex:1;min-width:55px"></div>
  <div class="row">Stone: ${[0,0x7a6a58,0x4f6f8a,0x8a4f4f,0x6a7a52].map(c=>`<button class="opt ${sel.c===c?"on":""}" data-c="${c}" style="background:#${(c||0x8a8f94).toString(16).padStart(6,"0")};width:43px;min-height:43px;padding:0" aria-label="Stone shade"></button>`).join("")}</div>
- <h3>Choose a display base</h3>${trayOptions(sel.tray)}
+ <h3>Choose a world</h3><p class="hint">Start with an open-air floating stone, a tiny pond bank, or keep a classic display base.</p>${trayOptions(sel.tray)}
  <h3>Name your rock</h3><div class="row"><input type="text" id="in" maxlength="20" value="${NAMES[Math.random()*NAMES.length|0]}" aria-label="Rock name"></div>
  <label class="checkrow"><input id="relaxed" type="checkbox" ${sel.relaxed?"checked":""}><span><b>Relaxed care</b><br><span class="hint">No withering from missed days. Natural growth still takes time. You can change this later.</span></span></label>
  <div class="row"><button class="pri" data-a="adopt">Adopt this rock</button>${S.shelf.length?`<button data-a="shelf">Your shelf</button>`:""}<button data-a="data">Import collection</button></div>`,false,true)
 }
 function shelf(){openM(`<h2>Shelf</h2><p>${S.shelf.length?"Your miniature worlds. Mature gardens can still be tended, watered and explored.":"Your future gardens will live here. They keep changing after day 30."}</p>`+S.shelf.map((r,i)=>{const T=ROCKS.find(t=>t.id===r.type)||ROCKS[0];return`<div class="item"><span class="dot" style="background:#${T.col.toString(16).padStart(6,"0")}"></span><div><b>${esc(r.name)}</b><br><small>${r.status==="dead"?"Withered":"Living garden"} · ${r.plants.length+(r.auto||[]).length} plants</small></div><button data-v="${i}">View</button></div>`}).join(""))}
 function data(){openM(`<h2>Your collection</h2><p>Copy this JSON and save it in a file to back it up. To restore, paste it below and tap Load.</p><textarea id="ta" aria-label="Collection JSON">${esc(JSON.stringify(S))}</textarea>
- <div class="row"><button class="pri" data-a="copy">Copy</button><button data-a="load">Load pasted JSON</button><button data-a="file">Load .json file</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="row"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Water+my+moss+rock&amp;details=Open+the+moss+rock+page+and+water+it&amp;recur=RRULE:FREQ=DAILY;COUNT=30" target="_blank" rel="noopener" style="color:var(--acc)">Add a daily reminder to Google Calendar</a></div><div class="row"><button data-a="reset" style="color:var(--bad)">Erase everything</button></div>`)}
+ <div class="row"><button class="pri" data-a="backup">Download backup</button><button data-a="copy">Copy JSON</button><button data-a="load">Load pasted JSON</button><button data-a="file">Load .json file</button><input type="file" id="fi" accept=".json,application/json" hidden></div><div class="row"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Water+my+moss+rock&amp;details=Open+the+moss+rock+page+and+water+it&amp;recur=RRULE:FREQ=DAILY;COUNT=30" target="_blank" rel="noopener" style="color:var(--acc)">Add a daily reminder to Google Calendar</a></div><div class="row"><button data-a="reset" style="color:var(--bad)">Erase everything</button></div>`)}
 function settings(){
- const r=V,can=canGrow(r);
- openM(`<h2>Garden settings</h2><p>Choose how you want to care for your miniature world. Your collection is stored locally in this browser.</p>
- ${can?`<label class="checkrow"><input type="checkbox" id="relax-current" ${r.relaxed?"checked":""}><span><b>Relaxed care for ${esc(r.name)}</b><br><span class="hint">Your rock won't die if you miss a few days. Growth still follows real time.</span></span></label>`:""}
- ${can?`<p class="hint"><b>Sunlight:</b> Choose Turn and rotate the rock. The light stays fixed, and the side facing it receives more sunlight. Your rock's angle is saved for future growth. Use Conditions to see the light map.</p>`:""}
- ${can?`<label class="checkrow"><input type="checkbox" id="weather-current" ${r.weatherOff?"":"checked"}><span><b>Occasional nature events</b><br><span class="hint">Brief mist, sunbreaks and breezes can affect your rock. Seasonal snow and falling petals appear only in occasional short bursts. Disabling this stops all weather effects and falling particles.</span></span></label>`:""}
- <label class="checkrow"><input type="checkbox" id="wet-fx" ${S.waterFxOff?"":"checked"}><span><b>Wet-stone visuals</b><br><span class="hint">Show a gentle darkening where you water. Turn this off if your browser shows any flashes; watering still influences plant growth.</span></span></label>
- <label class="checkrow"><input type="checkbox" id="ambient-life" ${S.ambientLife===false?"":"checked"}><span><b>Living garden · subtle real-time growth</b><br><span class="hint">Every few minutes a seed may take root or a small moss tuft expands. Sprouts open slowly while you watch; the 30-day timeline is unchanged. This runs only while the garden is visible.</span></span></label>
- <label class="checkrow"><input type="checkbox" id="cinematic-current" ${S.cinematic?"checked":""} ${RM?"disabled":""}><span><b>Cinematic wildlife camera</b><br><span class="hint">Gently pans and orbits the view when a bee, butterfly, snail or ladybug visits. It never rotates your saved rock or changes sunlight. You can also toggle it with the Cinema button.${RM?" Disabled because reduced motion is enabled in your system.":""}</span></span></label>
- <h3>Sound</h3><div class="soundrow"><strong>Volume</strong><input type="range" id="soundvol" min="0" max="100" step="5" value="${Math.round(volume()*100)}" aria-label="Sound effects volume"><output id="soundvolvalue">${Math.round(volume()*100)}%</output><button type="button" data-a="sound-test">Test sound</button></div>
- <p class="hint">Gentle sound effects occur when painting, watering and when some creatures visit. There is no continuous soundtrack. Your browser may require a click before sound can play.</p>
- ${r&&!r.tmp?`<h3>Stone seed</h3><div class="seedrow"><label for="savedseed">Seed</label><input id="savedseed" type="text" readonly value="${esc(r.seed)}" aria-label="Saved rock seed"><button data-a="seed-copy">Copy seed</button></div><p class="seedhint">Use this seed with the same stone type, dimensions and shade when adopting another rock to recreate its original stone.</p><h3>Display base</h3>${trayOptions(r.tray)}`:""}
- <div class="row"><button data-a="data">Export / import collection</button><button data-a="help">How to play</button></div>
- <p class="hint">Tip: use M for moss, G for grass, F for flowers, A for Arrange, H for rotate and Ctrl+Z to undo.</p>`)
+ closeMore();const r=V,can=canGrow(r);
+ openM(`<h2>Preferences</h2><p>Keep the world calm, or adjust just the details you notice.</p>
+ <details class="settings-section" open><summary>Appearance & time</summary><div class="settings-content">
+ ${skyPickerMarkup()}
+ <div class="world-row"><label for="clock-mode">Day & night</label><select id="clock-mode" aria-label="Day and night pace"><option value="real" ${!S.timeMode||S.timeMode==="real"?"selected":""}>Real local time</option><option value="fast" ${S.timeMode==="fast"?"selected":""}>One day every 90 minutes</option><option value="still" ${S.timeMode==="still"?"selected":""}>Always gentle daylight</option></select></div>
+ <div class="world-row"><label for="wildlife-rate">Wildlife visits</label><select id="wildlife-rate" aria-label="Wildlife visit frequency"><option value="quiet" ${wildlifeRate()==="quiet"?"selected":""}>Quiet · occasional</option><option value="balanced" ${wildlifeRate()==="balanced"?"selected":""}>Balanced · every 1-2 min</option><option value="lively" ${wildlifeRate()==="lively"?"selected":""}>Lively · every 30-70 sec</option></select></div>
+ <div class="soundrow"><label for="soundvol">Sound volume</label><input type="range" id="soundvol" min="0" max="100" step="5" value="${Math.round(volume()*100)}" aria-label="Sound effects volume"><output id="soundvolvalue">${Math.round(volume()*100)}%</output><button type="button" data-a="sound-test">Test</button></div>
+ </div></details>
+ <details class="settings-section"><summary>Watch & performance</summary><div class="settings-content">
+ <div class="soundrow" id="orbit-setting"><label for="orbit-speed"><b>Camera speed</b></label><input id="orbit-speed" type="range" min="0.5" max="5" step="0.5" value="${orbitSpeed()}" ${RM?"disabled":""} aria-label="Watch camera orbit speed"><output id="orbit-speed-value" style="min-width:135px;font-size:12px">${orbitSpeedText()}</output></div>
+ <div class="world-row"><label for="quality-mode">Performance</label><select id="quality-mode" aria-label="Display performance"><option value="balanced" ${!S.quality||S.quality==="balanced"?"selected":""}>Balanced · 30 fps</option><option value="low" ${S.quality==="low"?"selected":""}>Low power · 20 fps</option><option value="high" ${S.quality==="high"?"selected":""}>Smooth · up to 60 fps</option></select></div>
+ <label class="checkrow"><input type="checkbox" id="quiet-events" ${S.quietEvents===false?"":"checked"}><span><b>Quiet Watch mode</b><br><span class="hint">No visitor messages during Watch. Encounters still appear in History.</span></span></label>
+ <label class="checkrow"><input type="checkbox" id="auto-ambient" ${S.autoAmbient?"checked":""}><span><b>Start in Watch mode</b><br><span class="hint">Open existing gardens directly in the second-monitor view.</span></span></label>
+ </div></details>
+ <details class="settings-section"><summary>Garden & advanced options</summary><div class="settings-content">
+ ${can?`<label class="checkrow"><input type="checkbox" id="relax-current" ${r.relaxed?"checked":""}><span><b>Relaxed care</b><br><span class="hint">No withering from missed watering days.</span></span></label>`:""}
+ ${can?`<label class="checkrow"><input type="checkbox" id="weather-current" ${r.weatherOff?"":"checked"}><span><b>Occasional weather</b><br><span class="hint">Short showers, mist and passing seasonal particles.</span></span></label>`:""}
+ <label class="checkrow"><input type="checkbox" id="wet-fx" ${S.waterFxOff?"":"checked"}><span><b>Wet-stone visuals</b><br><span class="hint">Show gradual wetting and crevice pools. Turn off if the renderer flashes.</span></span></label>
+ <label class="checkrow"><input type="checkbox" id="ambient-life" ${S.ambientLife===false?"":"checked"}><span><b>Small real-time growth</b><br><span class="hint">Occasional sprouts while the garden is visible, without advancing the 30-day clock.</span></span></label>
+ ${r&&!r.tmp?`<h3>Rock & display</h3><div class="seedrow"><label for="savedseed">Seed</label><input id="savedseed" type="text" readonly value="${esc(r.seed)}" aria-label="Saved rock seed"><button data-a="seed-copy">Copy</button></div>${trayOptions(r.tray)}`:""}
+ <div class="row"><button data-a="data">Backup / restore</button><button data-a="help">How to play</button></div>
+ </div></details>`)
 }
-function help(){openM(`<h2>How your rock grows</h2><p><b>Watch mode:</b> Choose Watch for a clean, second-monitor view. The camera slowly circles the garden and follows visiting animals without rotating the rock. Use Exit watch or Esc to return. <b>Living garden</b> (Settings) adds small real-time sprouts and moss changes every few minutes while the garden is visible. This does not fast-forward the 30-day growth cycle. Snails explore slowly and pause to forage.</p><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate & sunlight:</b> Select Turn and drag to rotate the rock. The light stays fixed, so turning and tilting it changes which areas receive sunlight, and your orientation is saved for future growth. Use Conditions to inspect its sunlight map. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss first forms tufts, then creeps over the stone as a thin carpet. From day 1 to 30 its patches widen and merge, while dry, sunny parts remain exposed. Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Wildlife camera:</b> Turn Cinema on or off from the top toolbar or Settings. The camera gently follows visiting animals and moves around the rock; the stone itself does not move, so growing conditions stay the same. Manually rotating or zooming pauses the camera. The effect respects reduced-motion settings.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Arrange / ikebana:</b> Select Arrange and open Add to place Branches, Reeds or Blossoms, or use Layers to select any manually planted or naturally grown element. Hide, lock, name, reorder and select individual layers. The Edit tab changes size, rotation, lean, curve and foliage; Height scales the whole arrangement proportionally. Drag a selected unlocked piece over the rock to move it. Use the Three-line study as a starting point. Arranged pieces do not self-propagate. A opens Arrange mode.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
-function journal(){
- if(!V||V.tmp)return;const r=V,events=(r.eco&&r.eco.events||[]),days=Math.max(1,Math.floor((Date.now()-r.start)/DAY)+1),natural=(r.auto||[]).filter(p=>p.born).length;
- const rows=events.length?events.map(e=>`<div class="journalentry"><time>Day ${Math.max(1,Math.floor((e.at-r.start)/DAY)+1)}</time><span>${esc(e.what)}</span></div>`).join(""):`<p>New events will appear as your rock grows.</p>`;
- openM(`<h2>${esc(r.name)}'s journal</h2><p>Day ${days} · ${r.plants.length} placed plants · ${natural} natural sprouts · ${(r.eco&&r.eco.pollinations)||0} pollinations</p><div class="row"><button data-a="compare">Compare before / after</button><button data-a="tl">Browse days</button></div><h3>Little discoveries</h3>${rows}`)
+function help(){openM(`<h2>How Moss Rock works</h2><p><b>Watch</b> gently circles the rock and follows wildlife without changing the saved rock orientation. Esc returns to the normal view. <b>Garden</b> opens the brushes, watering and Arrange studio.</p><p><b>Grow:</b> Paint moss, grass or flowers. Over time, moss spreads across damp stone and flowers prefer brighter patches. Daily growth continues when you return, while a few small changes happen as you watch.</p><p><b>Arrange:</b> Add branches, reeds or blossoms. The Layers view lets you select, move, hide and lock individual elements.</p><p><b>History:</b> Timeline, Before / after and Journal live together under More. Future days are previews and never change your saved rock.</p><p><b>World:</b> Adjust background colour, time of day, visitors and sound in Settings. For a low-power second-monitor view, use Watch with 20 fps.</p><p><b>Saving:</b> Your collection is stored locally in this browser. Use More → Backup / restore before switching devices or browsers.</p><div class="row"><button class="pri" data-a="close">Done</button></div>`)}
+function historyTabs(){return `<div id="historyTabs" role="group" aria-label="Growth history view">${[["timeline","Timeline"],["compare","Before / after"],["journal","Journal"]].map(([key,title])=>`<button data-history-tab="${key}" class="${historyTab===key?"on":""}" aria-pressed="${historyTab===key}">${title}</button>`).join("")}</div>`}
+function openHistory(tab="timeline"){
+ if(!V||V.tmp)return;
+ closeMore();historyTab=["timeline","compare","journal"].includes(tab)?tab:"timeline";
+ // A future preview never becomes real when changing panels.
+ clearForecast();if(scrub!==null){scrub=null;refreshPlants();updateMossCarpet(V);lastWet=-1;updateWet(V)}
+ const r=V;
+ let content="";
+ if(historyTab==="timeline"){
+  const today=todayNumber(r),max=Math.max(GROW,today),dd=Math.min(max,today);
+  content=`<p>Watch the garden develop over 30 days. Future days are previews, not saved growth.</p><input type="range" id="sl" min="1" max="${max}" value="${dd}" style="width:100%" aria-label="Growth day"><div id="sd" aria-live="polite">Day ${dd}</div><p id="forecastnote" class="hint" hidden>Future preview only — nothing is added to your saved garden.</p>`;
+ }else if(historyTab==="journal"){
+  const events=(r.eco&&r.eco.events||[]),days=Math.max(1,Math.floor((Date.now()-r.start)/DAY)+1),natural=(r.auto||[]).filter(p=>p.born).length;
+  const rows=events.length?events.slice(-80).reverse().map(e=>`<div class="journalentry"><time>Day ${Math.max(1,Math.floor((e.at-r.start)/DAY)+1)}</time><span>${esc(e.what)}</span></div>`).join(""):`<p>Nothing new recorded yet. Return to see what changed.</p>`;
+  content=`<p>Day ${days} · ${r.plants.length} placed · ${natural} natural sprouts · ${(r.eco&&r.eco.pollinations)||0} pollinations</p><div class="history-body">${rows}</div>`;
+ }else{
+  const latest=Math.max(1,Math.floor((Date.now()-r.start)/DAY)+1),old=captureAt(1),now=captureAt(latest);
+  content=`<p>Same rock, same angle. Drag the divider to compare day 1 with today.</p><div id="comparebox"><img alt="Current rock" src="${now}"><img id="before" alt="Rock on day one" src="${old}"><div id="split" class="split"></div></div><div class="row"><span class="hint">Day 1</span><input type="range" id="wipe" min="0" max="100" value="50" style="flex:1" aria-label="Reveal before and after"><span class="hint">Day ${latest}</span></div><p class="hint">Older imported plants without planting dates are treated as early growth.</p>`;
+ }
+ openM(`<h2>Growth history</h2>${historyTabs()}<div class="history-body">${content}</div>`);
+ if(historyTab==="timeline")updateTimelineDay(Math.min(Math.max(GROW,todayNumber(r)),todayNumber(r)));
 }
+function journal(){openHistory("journal")}
 function captureAt(day){
  if(!V||V.tmp||!pivot)return "";
  const was=scrub,oldPreview=preview&&preview.visible,oldArrMarker=arrangeMarker&&arrangeMarker.visible,vis=crit.map(c=>c.o.visible);
@@ -1942,17 +2693,10 @@ function captureAt(day){
  scrub=was;pivot.children.forEach(g=>g.userData.p&&fit(g));updateMossCarpet(V);lastWet=-1;updateWet(V);
  crit.forEach((c,i)=>c.o.visible=vis[i]);if(preview)preview.visible=oldPreview;if(arrangeMarker)arrangeMarker.visible=oldArrMarker;R.render(sc,cam);return img
 }
-function compare(){
- if(!V||V.tmp)return;
- clearForecast();if(scrub!==null){scrub=null;pivot.children.forEach(g=>g.userData.p&&fit(g));lastWet=-1;updateWet(V)}
- const latest=Math.max(1,Math.floor((Date.now()-V.start)/DAY)+1),old=captureAt(1),now=captureAt(latest);
- openM(`<h2>Then & now</h2><p>Same rock, same angle. Drag the divider to reveal its first day against its appearance today.</p>
- <div id="comparebox"><img alt="Current rock" src="${now}"><img id="before" alt="Rock on day one" src="${old}"><div id="split" class="split"></div></div>
- <div class="row"><span class="hint">Day 1</span><input type="range" id="wipe" min="0" max="100" value="50" style="flex:1" aria-label="Reveal before and after"><span class="hint">Day ${latest}</span></div>
- <p class="hint">Plants are shown according to their planting dates. Older imported plants without planting dates are treated as early growth.</p>`)
-}
+function compare(){openHistory("compare")}
 let armed=null;
 document.addEventListener("click",e=>{
+ if(moreOpen&&!e.target.closest("#morePanel,#moretoggle"))closeMore();
  const b=e.target.closest("button");if(!b)return;const D=b.dataset;
  if(!S.mute)unlockAudio();
  if(D.t){arrMoveArmed=false;tool=D.t;if(tool!=="arrange")selectArrangement(null);if(preview)preview.visible=false;ui();rs();return}
@@ -1962,6 +2706,8 @@ document.addEventListener("click",e=>{
  if(D.layerMore){arrMoreWild+=45;renderArrangePanel();return}
  if(D.layerSelect){selectLayer(layerFromKey(D.layerSelect),true);return}
  if(D.layerEye){layerOperation("eye",layerFromKey(D.layerEye));return}
+ if(D.historyTab){openHistory(D.historyTab);return}
+ if(D.skyPreset){setSkyColor(D.skyPreset);return}
  if(D.layerLock){layerOperation("lock",layerFromKey(D.layerLock));return}
  if(D.layerAllEye){layerBulkVisibility(D.layerAllEye);return}
  if(D.tray){
@@ -2001,24 +2747,27 @@ document.addEventListener("click",e=>{
  }
  else if(a==="close")closeM();
  else if(a==="undo")undo();else if(a==="redo")redoIt();
- else if(a==="photo"){document.body.classList.toggle("photo");if(preview)preview.visible=false}
- else if(a==="tl"){
-  if(!V||V.tmp)return;
-  const today=todayNumber(V),max=Math.max(GROW,today),dd=Math.min(max,today);
-  openM(`<h2>Growth timeline</h2><p>Explore how small moss patches expand into connected carpets across all 30 days. Future growth is only a preview. Close this panel to return to your real garden.</p><input type="range" id="sl" min="1" max="${max}" value="${dd}" style="width:100%" aria-label="Growth day"><div id="sd" aria-live="polite">Day ${dd}</div><p id="forecastnote" class="hint" hidden>Future preview only. These plants aren't saved or added to your living rock. Each day shows its end-of-day growth; actual growth depends on time and care.</p><div class="row"><button data-a="compare">Compare day 1 and today</button></div>`);
-  updateTimelineDay(dd)
+ else if(a==="photo"){closeMore();document.body.classList.toggle("photo");if(preview)preview.visible=false}
+ else if(a==="tl"||a==="history"){openHistory("timeline")}
+ else if(a==="catchup"){
+  const rows=visitChanges.map(e=>`<div class="journalentry"><time>${new Date(e.at).toLocaleDateString()}</time><span>${esc(e.what)}</span></div>`).join("");
+  openM(`<h2>While you were away</h2><p>Your little world continued at its own pace.</p>${rows||"<p>It's been a quiet visit.</p>"}<div class="row"><button data-a="journal">Open journal</button><button class="pri" data-a="close">Back to garden</button></div>`);
+  visitChanges=[];$("returnSummary").hidden=true;
  }
  else if(a==="compare")compare();else if(a==="journal")journal();else if(a==="settings")settings();else if(a==="help")help();
  else if(a==="watch")toggleWatch();
- else if(a==="cinematic"){
-  S.cinematic=!S.cinematic;save();refreshCinemaButton();
-  if(!S.cinematic&&!isWatching()){resetCinema();rs()}else{cinema.pausedUntil=0;toast(RM?"Cinematic mode follows your system motion setting":"Cinematic wildlife camera on")}
- }
+ else if(a==="garden")setGardenMode(!gardenOpen);
+ else if(a==="collection")openCollection();
+ else if(a==="more")toggleMore();
  else if(a==="conditions"){
-  if(V&&!V.tmp){const next=envMode==="off"?"moisture":envMode==="moisture"?"light":"off";setEnvMode(next)}
+  closeMore();if(V&&!V.tmp){const next=envMode==="off"?"moisture":envMode==="moisture"?"light":"off";setEnvMode(next)}
  }
  else if(a==="sound-test"){
   if(S.mute){S.mute=false;save();refreshSoundButton()}chime()
+ }
+ else if(a==="fullscreen"){
+  if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{})}
+  else document.documentElement.requestFullscreen?.().catch(()=>toast("Fullscreen is restricted by this browser"));
  }
  else if(a==="snap")shot();
  else if(a==="seed-copy"){
@@ -2027,13 +2776,13 @@ document.addEventListener("click",e=>{
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(field.value).then(()=>toast("Stone seed copied"),()=>{if(document.execCommand("copy"))toast("Stone seed copied");else toast("Select the seed to copy it")})}
   else if(document.execCommand("copy"))toast("Stone seed copied");else toast("Select the seed to copy it")
  }
- else if(a==="mute"){S.mute=!S.mute;save();refreshSoundButton();if(!S.mute)chime();else toast("Sound off")}
+ else if(a==="mute"){closeMore();S.mute=!S.mute;save();refreshSoundButton();if(!S.mute)chime();else toast("Sound off")}
  else if(a==="exit3d"){exit3d();S.active?show(S.active):start()}
  else if(a==="list"){exit3d();S.active?show(S.active):start();shelf()}
  else if(a==="nx"||a==="pv"){
   const i=S.shelf.indexOf(V)+(a==="nx"?1:-1);if(S.shelf[i])show(S.shelf[i])
  }
- else if(a==="adopt")adopt();else if(a==="shelf")(S.shelf.length?shelf3d():shelf());else if(a==="data")data();
+ else if(a==="adopt")adopt();else if(a==="shelf")openCollection();else if(a==="data"){closeMore();data()}
  else if(a==="water"){
   if(wm){wm=null;$("can").style.display="none";toast("Watering cancelled")}
   else if(canGrow(V)){wm={t:0,down:false,x:0,y:0,samples:[],sampleT:0};tool="hand";if(preview)preview.visible=false;toast("Hold on a particular area to water that patch")}
@@ -2041,6 +2790,10 @@ document.addEventListener("click",e=>{
  }
  else if(a==="back")show(S.active);else if(a==="new")start();
  else if(a==="done")archive("grown");else if(a==="rest")archive("dead");
+ else if(a==="backup"){
+  const payload=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  downloadBlob(payload,"moss-rock-collection.json");toast("Backup downloaded")
+ }
  else if(a==="copy"){
   const t=$("ta");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast("Copied"),()=>{document.execCommand("copy");toast("Copied")})
  }
@@ -2064,26 +2817,51 @@ document.addEventListener("change",e=>{
  }
  if(e.target.id==="fi"&&e.target.files[0]){const f=new FileReader();f.onload=()=>doLoad(f.result);f.readAsText(e.target.files[0])}
  if(e.target.id==="relaxed")sel.relaxed=e.target.checked;
+ if(e.target.id==="clock-mode"){
+  S.timeMode=e.target.value;if(S.timeMode==="fast")S.timeAnchor=Date.now();save();sky(true)
+ }
+ if(e.target.id==="sky-custom-hex"){
+  if(!setSkyColor(e.target.value)){
+   const err=$("sky-custom-error");if(err)err.hidden=false;
+   e.target.value=selectedSkyColor();
+  }
+ }
+ if(e.target.id==="orbit-speed"){
+  S.orbitSpeed=Math.min(5,Math.max(.5,Number(e.target.value)||2.5));save();
+  const out=$("orbit-speed-value");if(out)out.textContent=orbitSpeedText();
+ }
+ if(e.target.id==="wildlife-rate"){S.wildlifeRate=e.target.value;save();nextC=12+Math.random()*16}
+ if(e.target.id==="quality-mode"){S.quality=e.target.value;R.setPixelRatio(Math.min(devicePixelRatio,S.quality==="low"?1.20:S.quality==="high"?2:1.60));rs();save()}
+ if(e.target.id==="quiet-events"){S.quietEvents=e.target.checked;save()}
+ if(e.target.id==="auto-ambient"){S.autoAmbient=e.target.checked;save()}
  if(e.target.id==="ambient-life"){
   S.ambientLife=e.target.checked;save();
   if(S.ambientLife)resetAmbientTimers(V);
  }
- if(e.target.id==="cinematic-current"){
-  S.cinematic=e.target.checked;save();refreshCinemaButton();
-  if(!S.cinematic&&!isWatching()){resetCinema();rs()}else cinema.pausedUntil=0;
- }
  if(e.target.id==="wet-fx"){
   S.waterFxOff=!e.target.checked;save();rockColorTween=null;
-  if(V&&!V.tmp&&rockMesh){lastWet=-1;updateWet(V)}
+  if(V&&!V.tmp&&rockMesh){lastWet=-1;updateWet(V);updateCrevicePools(V,true)}
  }
  if(e.target.id==="relax-current"&&V&&!dead(V)){V.relaxed=e.target.checked;save();ui()}
  if(e.target.id==="weather-current"&&V&&!dead(V)){
   V.weatherOff=!e.target.checked;
   // Stop snowfall/petals immediately, not after their animation finishes.
-  clearSeasonalParticles();if(V.weatherOff)clearAmbientParticles();save();lastWet=-1;updateWet(V);updateMossCarpet(V);ui()
+  clearSeasonalParticles();if(V.weatherOff){clearAmbientParticles();removeRain();worldWeather.kind="clear";worldWeather.nextAt=performance.now()+180000}save();lastWet=-1;updateWet(V);updateMossCarpet(V);ui()
  }
 });
 document.addEventListener("input",e=>{
+ if(e.target.id==="orbit-speed"){
+  S.orbitSpeed=Math.min(5,Math.max(.5,Number(e.target.value)||2.5));save();
+  const out=$("orbit-speed-value");if(out)out.textContent=orbitSpeedText();return;
+ }
+ if(e.target.id==="sky-custom-picker"){
+  setSkyColor(e.target.value);return
+ }
+ if(e.target.id==="sky-custom-hex"){
+  const color=normalizedSkyColor(e.target.value);
+  if(color)setSkyColor(color);
+  return
+ }
  if(e.target.dataset.arrField&&selectedArrangement&&!selectedLayer.locked){
   if(!arrControlEditing){arrangeRemember();arrControlEditing=true}
   applyArrangementControl(e.target.dataset.arrField,+e.target.value);save();return
@@ -2096,9 +2874,11 @@ document.addEventListener("input",e=>{
  if(e.target.id==="wipe"){$("before").style.clipPath="inset(0 "+(100-e.target.value)+"% 0 0)";$("split").style.left=e.target.value+"%"}
 });
 document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&moreOpen){closeMore();return}
  if((e.key==="Escape"&&isWatching())||((e.key.toLowerCase()==="w")&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!=="INPUT"&&e.target.tagName!=="TEXTAREA"&&$("modal").hidden)){
   e.preventDefault();toggleWatch(e.key.toLowerCase()==="w"?!isWatching():false);return
  }
+ if(e.target.id==="sky-custom-hex"&&e.key==="Enter"){e.preventDefault();e.target.blur();return}
  if(e.target.id==="rockseed"&&e.key==="Enter"){e.preventDefault();e.target.blur();return}
  if(e.target.closest("input,textarea")||!$("modal").hidden)return;
  if(tool==="arrange"&&selectedLayer&&(e.key==="Delete"||e.key==="Backspace")){e.preventDefault();removeSelectedLayer();return}
@@ -2106,7 +2886,7 @@ document.addEventListener("keydown",e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redoIt();return}
  if(!editable())return;
  const shortcuts={h:"hand",m:"moss",g:"grass",f:"pink",y:"yellow",u:"mush",a:"arrange",e:"erase"},k=shortcuts[e.key.toLowerCase()];
- if(k){tool=k;if(k!=="arrange")selectLayer(null);ui();rs()}
+ if(k){gardenOpen=true;tool=k;if(k!=="arrange")selectLayer(null);ui();rs()}
 });
-refreshSoundButton();refreshCinemaButton();refreshWatchButton();sel.relaxed=!!S.defaultRelaxed;rs();tick();if(S.active)show(S.active);else start();
+refreshSoundButton();refreshWatchButton();refreshBackdrop();sel.relaxed=!!S.defaultRelaxed;rs();tick();if(S.active){show(S.active);if(S.autoAmbient)requestAnimationFrame(()=>toggleWatch(true))}else start();
 </script></body></html>

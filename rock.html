@@ -308,11 +308,9 @@ function localMoisture(r,p,sun,crevice,at,events){
  let moisture=.13+.33*crevice+.16*(1-sun)+.075*(1-clamp((p.y+.3)/1.6));
  if(!r||r.tmp)return clamp(moisture);
  const waters=r.eco&&Array.isArray(r.eco.waterings)?r.eco.waterings:[];
- // Global humidity remains a very small baseline; the targeted water spots
- // contribute the meaningful local change, without drying other areas instantly.
- // Localized waterings should not suddenly brighten or darken the entire stone.
- const hasRecentSpot=waters.some(w=>w&&Number.isFinite(w.at)&&at>=w.at&&at-w.at<7*DAY);
- moisture+=(hasRecentSpot?.025:.13)*currentWetness(r,at);
+ // The ambient climate is fixed to each part of the rock. Completing a pour
+ // must not change any shared humidity term: only the local impact points get wetter.
+ // wetAt is still saved for care reminders, but never tints the whole stone.
  for(const w of waters){
   if(!w||!Number.isFinite(w.at)||w.at>at)continue;
   const age=(at-w.at)/DAY;if(age>7)continue;
@@ -390,7 +388,7 @@ function build(r){
  g.setAttribute("color",new THREE.BufferAttribute(col,3));
  let A=0;surfaceCDF=[];{const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();for(let f=0;f<P.count;f+=3){a.fromBufferAttribute(P,f);b.fromBufferAttribute(P,f+1).sub(a);c.fromBufferAttribute(P,f+2).sub(a);A+=b.cross(c).length()/2;surfaceCDF.push(A)}}surfaceSum=A;rockN=Math.max(40,Math.min(520,Math.round(2*A/.06)));
  g.computeVertexNormals();g.computeBoundingBox();
-  pivot=new THREE.Group();rockMesh=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({vertexColors:true,flatShading:true,roughness:.91,metalness:.015,clearcoat:.06,clearcoatRoughness:.2}));pivot.add(rockMesh);sc.add(pivot);
+  pivot=new THREE.Group();rockMesh=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({vertexColors:true,flatShading:true,roughness:.82,metalness:.01,clearcoat:.13,clearcoatRoughness:.22}));pivot.add(rockMesh);sc.add(pivot);
   pivot.quaternion.setFromAxisAngle(UP,((r.sunYaw||0)*Math.PI/180));
   baseRockColors=g.attributes.color.array.slice();wetMask=new Float32Array(g.attributes.position.count);lastWet=-1;
   faceClimate=makeFaceClimate(g);
@@ -480,29 +478,44 @@ function updateBrushPreview(e){
  const n=h.face.normal.clone().normalize(),p=pivot.worldToLocal(h.point.clone());
  preview.position.copy(p).addScaledVector(n,.022);preview.quaternion.setFromUnitVectors(UP,n);preview.scale.setScalar(brushRadius());preview.visible=true
 }
-// The stone stays free of decorative white dew beads. Moisture is expressed through
-// darker vertex colors and changing material reflections; seasonal snow is separate.
-// Surface-colour painting is done only when the conditions mode changes or
-// after meaningful moisture changes, not for each animation frame.
-function updateWet(r,animate=false){
+// Water affects only rock colour in the touched region. The material itself never
+// changes while watering: changing clearcoat/roughness for the entire mesh caused
+// distracting full-rock highlights on some GPUs. This also avoids a synchronous
+// whole-rock repaint each time the watering animation finishes.
+function updateWet(r,animate=false,wateredPoints=null){
  if(!r||!rockMesh||!baseRockColors||!faceClimate.length)return;
  const at=r.tmp?Date.now():viewTime(),now=Date.now();
  if(!animate&&lastWet>=0&&(
    (envMode==="off"&&now-lastClimatePaint<65000)||
-   (rockColorTween&&now-lastClimatePaint<1200)
+   (rockColorTween&&now-lastClimatePaint<2400)
   ))return;
  lastWet=.1;lastClimatePaint=now;
- const colors=rockMesh.geometry.attributes.color.array;
- // A short fade removes the single-frame wetness jump. Diagnostic condition maps
- // still switch immediately because the user explicitly requested a different view.
+ const color=rockMesh.geometry.attributes.color,colors=color.array;
+ // A user-selectable fallback if a browser has problematic WebGL colour updates.
+ // Climate simulation still uses the water spots even with wet visuals off.
+ if(S.waterFxOff&&envMode==="off"){
+  rockColorTween=null;colors.set(baseRockColors);color.needsUpdate=true;return;
+ }
+ const localOnly=animate&&envMode==="off"&&Array.isArray(wateredPoints)&&wateredPoints.length>0;
  const doFade=animate;
- const target=doFade?new Float32Array(colors.length):colors;
+ const target=doFade?colors.slice():colors;
  const ev=nearbyWeather(r,at),dry=new THREE.Color(0xb3a282),wetColor=new THREE.Color(0x398d9c),
   shadeColor=new THREE.Color(0x354c66),sunColor=new THREE.Color(0xf6d783);
- const base=new THREE.Color(),shade=new THREE.Color();let wetSum=0;
+ const base=new THREE.Color(),shade=new THREE.Color();
  for(let f=0;f<faceClimate.length;f++){
-  const face=faceClimate[f],p=new THREE.Vector3(...face.p),
-   c=conditionsAt(r,p,new THREE.Vector3(...face.n),at,f,ev,true);wetSum+=c.wet;
+  const face=faceClimate[f];
+  if(localOnly){
+   // Restrict post-watering recolouring to the region that was actually watered.
+   // Two squared world-independent distances avoid temporary Vector3 allocations.
+   let nearby=false;
+   for(const spot of wateredPoints){
+    const dx=face.p[0]-spot[0],dy=face.p[1]-spot[1],dz=face.p[2]-spot[2];
+    if(dx*dx+dy*dy+dz*dz<.72*.72){nearby=true;break}
+   }
+   if(!nearby)continue;
+  }
+  const p=new THREE.Vector3(...face.p),
+   c=conditionsAt(r,p,new THREE.Vector3(...face.n),at,f,ev,true);
   for(let j=0;j<3;j++){
    const off=f*9+j*3;
    base.setRGB(baseRockColors[off],baseRockColors[off+1],baseRockColors[off+2]);
@@ -514,15 +527,11 @@ function updateWet(r,animate=false){
    target[off]=base.r;target[off+1]=base.g;target[off+2]=base.b;
   }
  }
- const average=wetSum/faceClimate.length,mat=rockMesh.material;
- const roughness=.89-.27*average,clearcoat=.08+.46*average,coatRoughness=.23-.09*average;
  if(doFade){
-  rockColorTween={mesh:rockMesh,from:colors.slice(),to:target,start:performance.now(),duration:850,
-   rough0:mat.roughness,rough1:roughness,coat0:mat.clearcoat,coat1:clearcoat,
-   coatRough0:mat.clearcoatRoughness,coatRough1:coatRoughness};
+  rockColorTween={mesh:rockMesh,from:colors.slice(),to:target,
+   start:performance.now(),duration:1800};
  }else{
-  rockColorTween=null;mat.roughness=roughness;mat.clearcoat=clearcoat;
-  mat.clearcoatRoughness=coatRoughness;rockMesh.geometry.attributes.color.needsUpdate=true;
+  rockColorTween=null;color.needsUpdate=true;
  }
 }
 function stepRockColorTween(now){
@@ -532,10 +541,6 @@ function stepRockColorTween(now){
  const t=clamp((now-tween.start)/tween.duration),smooth=t*t*(3-2*t);
  const color=rockMesh.geometry.attributes.color;
  for(let i=0;i<color.array.length;i++)color.array[i]=tween.from[i]+(tween.to[i]-tween.from[i])*smooth;
- const mat=rockMesh.material;
- mat.roughness=tween.rough0+(tween.rough1-tween.rough0)*smooth;
- mat.clearcoat=tween.coat0+(tween.coat1-tween.coat0)*smooth;
- mat.clearcoatRoughness=tween.coatRough0+(tween.coatRough1-tween.coatRough0)*smooth;
  color.needsUpdate=true;
  if(t>=1)rockColorTween=null;
 }
@@ -896,8 +901,11 @@ function waterStep(dt){
   if(r===S.active&&r.status==="growing")r.last=when;
   // Plant growth and wet-stone shading use the same recorded, local water spots.
   waterImpact(r,wateredSpots,when);
-  save();rain();sparkle();lastWet=-1;updateWet(r,true);
-  toast("Watered here · this patch will stay damp longer");tick()
+  // No global sparkles, material flash, or immediate full-world tick after a pour.
+  // Only the damp contact patch receives a gradual, colour-only update.
+  save();rain();lastWet=-1;
+  if(!S.waterFxOff)updateWet(r,true,wateredSpots);
+  toast("Watered here · this patch will stay damp longer");ui()
  }
 }
 function exit3d(){if(shelfG){sc.remove(shelfG);shelfG=null}closeM()}
@@ -1085,13 +1093,14 @@ function settings(){
  ${can?`<label class="checkrow"><input type="checkbox" id="relax-current" ${r.relaxed?"checked":""}><span><b>Relaxed care for ${esc(r.name)}</b><br><span class="hint">Your rock won't die if you miss a few days. Growth still follows real time.</span></span></label>`:""}
  ${can?`<p class="hint"><b>Sun-facing position:</b> ${(r.sunYaw||0)}°. Close Settings and choose Sun to rotate the stone towards the light. This only changes future growth.</p>`:""}
  ${can?`<label class="checkrow"><input type="checkbox" id="weather-current" ${r.weatherOff?"":"checked"}><span><b>Occasional nature events</b><br><span class="hint">Brief mist, sunbreaks and breezes can affect your rock. Seasonal snow and falling petals appear only in occasional short bursts. Disabling this stops all weather effects and falling particles.</span></span></label>`:""}
+ <label class="checkrow"><input type="checkbox" id="wet-fx" ${S.waterFxOff?"":"checked"}><span><b>Wet-stone visuals</b><br><span class="hint">Show a gentle darkening where you water. Turn this off if your browser shows any flashes; watering still influences plant growth.</span></span></label>
  <h3>Sound</h3><div class="soundrow"><strong>Volume</strong><input type="range" id="soundvol" min="0" max="100" step="5" value="${Math.round(volume()*100)}" aria-label="Sound effects volume"><output id="soundvolvalue">${Math.round(volume()*100)}%</output><button type="button" data-a="sound-test">Test sound</button></div>
  <p class="hint">Gentle sound effects occur when painting, watering and when some creatures visit. There is no continuous soundtrack. Your browser may require a click before sound can play.</p>
  ${r&&!r.tmp?`<h3>Stone seed</h3><div class="seedrow"><label for="savedseed">Seed</label><input id="savedseed" type="text" readonly value="${esc(r.seed)}" aria-label="Saved rock seed"><button data-a="seed-copy">Copy seed</button></div><p class="seedhint">Use this seed with the same stone type, dimensions and shade when adopting another rock to recreate its original stone.</p><h3>Display base</h3>${trayOptions(r.tray)}`:""}
  <div class="row"><button data-a="data">Export / import collection</button><button data-a="help">How to play</button></div>
  <p class="hint">Tip: use M for moss, G for grass, F for flowers, H for rotate and Ctrl+Z to undo.</p>`)
 }
-function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate:</b> Select Turn and drag to inspect without affecting the ecosystem. Select Sun to turn the rock toward the visible sun and influence future growth. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
+function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate:</b> Select Turn and drag to inspect without affecting the ecosystem. Select Sun to turn the rock toward the visible sun and influence future growth. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
 function journal(){
  if(!V||V.tmp)return;const r=V,events=(r.eco&&r.eco.events||[]),days=Math.max(1,Math.floor((Date.now()-r.start)/DAY)+1),natural=(r.auto||[]).filter(p=>p.born).length;
  const rows=events.length?events.map(e=>`<div class="journalentry"><time>Day ${Math.max(1,Math.floor((e.at-r.start)/DAY)+1)}</time><span>${esc(e.what)}</span></div>`).join(""):`<p>New events will appear as your rock grows.</p>`;
@@ -1194,6 +1203,10 @@ document.addEventListener("change",e=>{
  }
  if(e.target.id==="fi"&&e.target.files[0]){const f=new FileReader();f.onload=()=>doLoad(f.result);f.readAsText(e.target.files[0])}
  if(e.target.id==="relaxed")sel.relaxed=e.target.checked;
+ if(e.target.id==="wet-fx"){
+  S.waterFxOff=!e.target.checked;save();rockColorTween=null;
+  if(V&&!V.tmp&&rockMesh){lastWet=-1;updateWet(V)}
+ }
  if(e.target.id==="relax-current"&&V&&!dead(V)){V.relaxed=e.target.checked;save();ui()}
  if(e.target.id==="weather-current"&&V&&!dead(V)){
   V.weatherOff=!e.target.checked;

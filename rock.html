@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moss Rock · Living Microclimates & Sun</title>
+<title>Moss Rock · Ikebana Studio</title>
 <style>
 :root{--bg1:#edf4e9;--bg2:#a7c7b1;--ink:#24382e;--mut:#5a7765;--card:rgba(249,253,246,.90);--acc:#387954;--onacc:#fff;--bd:rgba(50,91,66,.16);--bad:#a74c3d;--shadow:0 12px 40px rgba(32,64,43,.12);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1a2921;--bg2:#344b3b;--ink:#e7f2e7;--mut:#b2c5b6;--card:rgba(30,46,36,.92);--acc:#8bd1a2;--onacc:#152a1c;--bd:rgba(220,244,221,.19);--bad:#e09b86;--shadow:0 12px 40px rgba(0,0,0,.2);color-scheme:dark}}
@@ -100,6 +100,62 @@ textarea{height:120px;font:12px/1.3 ui-monospace,monospace}
 #comparebox #before{clip-path:inset(0 50% 0 0)}#comparebox .split{position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #fff;filter:drop-shadow(0 0 2px #111);pointer-events:none}
 .journalentry{border-top:1px solid var(--bd);padding:10px 0;display:grid;grid-template-columns:84px 1fr;gap:10px}.journalentry time{color:var(--mut);font:550 11px system-ui,sans-serif;padding-top:3px}
 .checkrow{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid var(--bd);border-radius:11px}.checkrow input{margin-top:4px}
+/* Layer-based arrangement studio. A short dock, not a blocking modal. */
+#arrangePanel{position:absolute;z-index:3;top:clamp(107px,15dvh,175px);bottom:175px;right:12px;width:min(355px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:13px 14px;pointer-events:auto;font:12px/1.45 system-ui,sans-serif}
+#arrangePanel[hidden]{display:none}
+#arrangePanel h3{margin:0;font:650 15px/1.35 system-ui,sans-serif}
+#arrangePanel .arr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+#arrangePanel .arr-head-buttons{display:flex;align-items:center;gap:5px}#arrangePanel .arr-head button{min-height:32px;font:550 12px system-ui,sans-serif;padding:4px 9px}
+#arrangePanel .arr-hint{margin:6px 0 10px;color:var(--mut);font-size:11px;line-height:1.55}
+#arrangeContents{display:flex;flex:1;flex-direction:column;min-height:0;gap:9px}
+#arrangePanel .arr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex-shrink:0}
+#arrangePanel .arr-tabs button{font:650 12px system-ui,sans-serif;min-height:37px;padding:5px 3px}
+#arrangePanel .arr-tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#arrangePanel .arr-workspace{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:3px;scrollbar-width:thin}
+#arrangePanel .arr-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}
+#arrangePanel .arr-choices button{padding:9px 3px;min-height:68px;font:550 11px/1.3 system-ui,sans-serif}
+#arrangePanel .arr-choices button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#arrangePanel .arr-choices .arr-symbol{font-size:23px;display:block;margin-bottom:5px}
+#arrangePanel .arr-selected{padding-top:3px}
+#arrangePanel .arr-selected strong{display:block;font-size:13px;margin:4px 0 8px}
+#arrangePanel .arr-control{display:grid;grid-template-columns:80px minmax(0,1fr) 43px;gap:7px;align-items:center;margin:10px 0}
+#arrangePanel .arr-control input{min-width:0;width:100%;margin:0;cursor:pointer}
+#arrangePanel .arr-control output{text-align:right;font-size:11px;font-variant-numeric:tabular-nums;color:var(--mut)}
+#arrangePanel .arr-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#arrangePanel .arr-actions button{flex:1 1 43%;padding:7px;min-height:37px;font:550 11px system-ui,sans-serif}
+#arrangePanel .arr-actions button.danger{color:var(--bad)}
+#arrangePanel .arr-empty{padding:11px;border:1px dashed var(--bd);border-radius:11px;color:var(--mut);line-height:1.55}
+#arrangePanel .arr-layergroup{margin:7px 0 13px;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+#arrangePanel .arr-grouphead{display:flex;gap:5px;align-items:center;padding:5px;background:rgba(127,151,131,.09)}
+#arrangePanel .arr-grouphead button{font:600 11px system-ui,sans-serif;padding:4px 6px;min-height:32px}
+#arrangePanel .arr-grouphead .arr-group-toggle{flex:1;text-align:left;background:transparent;border:0}
+#arrangePanel .arr-grouphead .arr-layercount{font-variant-numeric:tabular-nums;color:var(--mut)}
+#arrangePanel .arr-layerrow{display:flex;align-items:center;gap:3px;padding:3px 4px;border-top:1px solid var(--bd);min-width:0}
+#arrangePanel .arr-layerrow.active{background:rgba(94,159,117,.18)}
+#arrangePanel .arr-layername{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;background:transparent;min-height:36px;font:550 12px system-ui,sans-serif;padding:5px 4px}
+#arrangePanel .arr-layername small{font-weight:400;color:var(--mut)}
+#arrangePanel .arr-iconbtn{flex:none;min-width:31px;width:33px;height:33px;min-height:33px;border-radius:9px;border:1px solid transparent;background:transparent;padding:4px;font:14px system-ui,sans-serif}
+#arrangePanel .arr-iconbtn:hover{border-color:var(--bd);background:var(--card)}
+#arrangePanel .arr-iconbtn.dim{opacity:.5}
+#arrangePanel .arr-layername.dim{text-decoration:line-through;opacity:.5}
+#arrangePanel .arr-layerhint{padding:7px 9px;font:11px system-ui,sans-serif;color:var(--mut)}
+#arrangePanel .arr-namefield{display:block;margin:7px 0 12px}
+#arrangePanel .arr-namefield input{width:100%;margin-top:5px;font:13px system-ui,sans-serif;padding:9px}
+#arrangePanel .arr-more{display:block;width:100%;border:0;border-top:1px solid var(--bd);border-radius:0;font:550 11px system-ui,sans-serif;padding:7px}
+#arrangePanel.compact{width:auto;max-width:min(290px,calc(100vw - 20px));bottom:auto}
+#arrangePanel.compact #arrangeContents{display:none}
+.photo #arrangePanel{display:none!important}
+@media(max-width:720px){#arrangePanel{left:8px;right:auto;top:auto;bottom:211px;max-height:min(43dvh,390px);width:min(330px,calc(100vw - 16px));padding:10px 11px}#arrangePanel.compact{width:auto}#arrangePanel .arr-control{grid-template-columns:72px 1fr 40px;gap:5px}}
+@media(max-height:620px) and (min-width:721px){#arrangePanel{top:89px;bottom:156px}}
+/* Picking a new location temporarily shrinks the dock, so it never blocks the rock. */
+#arrangePanel.move-target{top:clamp(120px,16dvh,165px);bottom:auto;height:auto;width:auto;max-width:min(275px,80vw);max-height:58px}
+#arrangePanel.move-target #arrangeContents{display:none}
+@media(max-width:720px){
+ body.arranging #bot{display:none!important}
+ #arrangePanel:not(.compact):not(.move-target){left:0;right:0;top:auto;bottom:0;width:100%;height:min(45dvh,405px);max-height:min(45dvh,405px);border:1px solid var(--bd);border-bottom:0;border-radius:20px 20px 0 0;padding:13px 15px}
+ #arrangePanel.move-target{left:8px;right:auto;top:clamp(133px,18dvh,174px);bottom:auto;width:auto;max-width:80vw;max-height:58px}
+}
+
 @media(min-width:1050px){#side .txt{display:inline}}
 @media(max-width:650px){#top{left:8px;right:8px;top:max(8px,env(safe-area-inset-top))}#info{width:calc(100% - 135px);padding:11px 12px}#nm{font-size:20px}#ecostats{font-size:10px}#side{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}#side button{min-width:39px;min-height:37px;padding:6px}#side .ico{font-size:16px}#bot{bottom:max(7px,env(safe-area-inset-bottom));gap:5px}#tools button{min-width:44px;min-height:48px;font-size:18px;padding:6px}#tools button small{font-size:9px;margin-top:2px}#toolwrap{padding:4px}#brushpanel{padding:5px 8px 2px}#act button{padding:9px 13px;font-size:12px}#modal{max-height:76dvh;padding:17px}#modal h2{font-size:23px}}
 @media(max-height:550px){#info{padding:7px 11px}#bar{margin:5px 0}#ecostats{display:none}#tools button{min-height:40px}#bot{gap:4px}}
@@ -115,6 +171,7 @@ textarea{height:120px;font:12px/1.3 ui-monospace,monospace}
  <div class="sunhint">Drag the rock left or right, or use the slider. Future plants favor the new light.</div>
  <div class="sunactions"><button data-a="sunreset">Reset facing</button><button class="pri" data-a="sundone">Done</button></div>
  </div><div id="toolwrap" class="card"><div id="tools"></div><div id="brushpanel" hidden><label for="bs">Brush size</label><input id="bs" type="range" min="0" max="5" step="1" value="2" aria-label="Brush size"><span id="brushtext">Small</span></div></div><div id="act"></div></div>
+<aside id="arrangePanel" class="card" hidden aria-label="Arrange ikebana stems"><div class="arr-head"><h3>Arrange studio</h3><div class="arr-head-buttons"><button data-a="arr-min" id="arrmin" aria-label="Collapse arrangement controls">Minimize</button><button data-a="arr-done" title="Close the arrangement studio">Done</button></div></div><div id="arrangeContents"></div></aside>
 <div id="can" style="display:none;position:absolute;font-size:44px;pointer-events:none;transform:translate(-50%,-50%)">🚿</div><div id="toast" class="card"></div><button id="ph" data-a="photo" aria-label="Exit photo mode">✕</button><button id="sn" data-a="snap" aria-label="Share picture">📸</button>
 <div id="modal" class="card" hidden></div>
 </div>
@@ -126,6 +183,9 @@ const ROCKS=[{id:"pebble",n:"River pebble",d:"Round and calm",sc:[1,.85,1],f:2.2
 {id:"scholar",n:"Scholar’s rock",d:"Tall and craggy",sc:[.8,1.35,.8],f:3.2,a:.4,col:0x6f7a76},
 {id:"slab",n:"Flat slab",d:"Wide, lots of room",sc:[1.35,.6,1.05],f:2.6,a:.28,col:0x9a8f84},
 {id:"lump",n:"Lava lump",d:"Rough and pitted",sc:[1.1,.95,1],f:4,a:.45,col:0x5f6770}];
+const ARR_TYPES={branch:{name:"Branch",icon:"⌇",hint:"A sculptural twig with sparse leaves"},reeds:{name:"Reeds",icon:"≋",hint:"Airy, asymmetrical tall grasses"},stem:{name:"Blossoms",icon:"✿",hint:"A few carefully placed flowers"}};
+const isArrangement=p=>!!p&&Object.hasOwn(ARR_TYPES,p.k);
+const arrangementDefaults=k=>({branch:{yaw:0,tilt:10,height:1,curve:.38,fullness:.25},reeds:{yaw:0,tilt:8,height:1,curve:.25,fullness:.45},stem:{yaw:0,tilt:9,height:1,curve:.32,fullness:.55}}[k]||{yaw:0,tilt:0,height:1,curve:.25,fullness:.5});
 const PL={moss:["🟢","Moss"],grass:["🌾","Grass"],pink:["🌸","Pink"],yellow:["🌼","Yellow"],mush:["🍄","Mushroom"],bonsai:["🌳","Bonsai"]};
 const TRAYS={ceramic:{n:"Glazed ceramic",d:"Light, cool blue",c:"#bdd2da"},clay:{n:"Terracotta",d:"Warm earthenware",c:"#b77850"},slate:{n:"Slate plate",d:"Dark and minimal",c:"#52666c"},wood:{n:"Wooden stand",d:"Natural timber",c:"#966b46"},pond:{n:"Water bowl",d:"A shallow pool",c:"#5897a6"}};
 const trayOptions=(selected)=>`<div class="grid traygrid">${Object.entries(TRAYS).map(([id,t])=>`<button class="opt ${id===(selected||"ceramic")?"on":""}" data-tray="${id}" aria-pressed="${id===(selected||"ceramic")}"><b><span class="tray-swatch" style="background:${t.c}"></span>${t.n}</b><span>${t.d}</span></button>`).join("")}</div>`;
@@ -136,6 +196,7 @@ const parseRockSeed=value=>{const s=String(value).trim();if(!/^\d{1,10}$/.test(s
 let S=load(),V=null,tool="hand",pivot,tray,rockMesh,sel={r:"pebble",p:"moss",c:0,tray:"ceramic",relaxed:false,seed:randomRockSeed()},drops=[],rockN=100,rockMinY=-1,crit=[],hist=[],redo=[],brush=2,scrub=null,wm=null,pt=0,shelfG=null,preview=null,baseRockColors=null,wetMask=null,lastWet=-1,lastWetTick=0,rockRad=1,surfaceCDF=[],surfaceSum=0,forecast=null,forecastBuildingMeshes=[],forecastViewing=false;
 // Climate is evaluated on demand and on daily growth steps, never every animation frame.
 let faceClimate=[],envMode="off",lastClimatePaint=0,sunMode=false,prevSunEnv="off";
+let arrangeKind="branch",selectedArrangement=null,selectedLayer=null,arrangeMarker=null,arrPanelCompact=false,arrControlEditing=false,arrTab="add",arrOpenGroups={arrangements:true,planted:true,wild:false},arrMoreWild=45,arrMoveArmed=false;
 // Fade moisture/material changes after watering instead of recolouring the whole rock in a single frame.
 let rockColorTween=null;
 const SUN_DIR=new THREE.Vector3(.46,.79,.43).normalize();
@@ -167,7 +228,11 @@ for(let i=0;i<10;i++){
  beam.rotation.z=a-Math.PI/2;sunVisual.add(beam)
 }
 sunVisual.position.copy(SUN_DIR).multiplyScalar(2.55);sunVisual.visible=false;sc.add(sunVisual);
-function rs(){const w=$("app").clientWidth,h=$("app").clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,.5,Math.max(6,5.2/cam.aspect)*zoom);cam.lookAt(0,0,0);if(V&&V.tmp)layoutBuilder()}
+function rs(){const w=$("app").clientWidth,h=$("app").clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ // The small-screen studio uses a split workspace: the rock remains visible ABOVE the editor.
+ const shift=w<=720&&tool==="arrange"&&!arrPanelCompact&&!arrMoveArmed&&V&&!V.tmp?-.62:0;
+ cam.position.set(0,.5+shift,Math.max(6,5.2/cam.aspect)*zoom);cam.lookAt(0,shift,0);
+ if(V&&V.tmp)layoutBuilder()}
 new ResizeObserver(rs).observe($("app"));
 const M=c=>new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.9}),DEAD=M(0x6b5a45);
 const mt={g:[0x2f5d2e,0x3f7a35,0x4f8a3c,0x6aa845,0x8dba4f,0xa7b84e,0x7a8f3a].map(M),st:M(0x4a8a3a),pink:M(0xf06fa0),yellow:M(0xf5c82e),ctr:M(0xfff1a8),cap:M(0xd23b30),stem:M(0xf1e8d4),blade:M(0x7fb04a),bark:M(0x795b40),leaf:M(0x39743d),leaf2:M(0x659449)};
@@ -175,7 +240,60 @@ const VM=new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roug
 function mkPlant(p,d){
  const g=new THREE.Group(),q=mul(p.r),k=p.k,parts={base:[],bloom:[],bud:[]};
  const A=(geo,m,x,y,z,sx,sy,sz,layer="base")=>{const o=new THREE.Mesh(geo,d?DEAD:m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parts[layer].push([o,d?DEAD:m]);return o};
- if(k==="moss"){
+ if(isArrangement(p)){
+  const ar={...arrangementDefaults(k),...(p.arr||{})},curve=clamp(+ar.curve||0),full=clamp(+ar.fullness||0);
+  const pt=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+  const twig=(a,b,mat,rad=.012)=>{
+   const dr=b.clone().sub(a),len=dr.length();if(len<.001)return;
+   const o=A(CYL,mat,(a.x+b.x)*.5,(a.y+b.y)*.5,(a.z+b.z)*.5,rad,len,rad);
+   o.quaternion.setFromUnitVectors(UP,dr.multiplyScalar(1/len));
+  };
+  const leaf=(x,y,z,angle,size=.056,m=mt.leaf)=>{
+   const o=A(SPH,m,x,y,z,.014,size,.022);o.rotation.z=angle;o.rotation.x=.25+q()*.4;
+  };
+  const blossom=(x,y,z,size=.04)=>{
+   A(SPH,mt.ctr,x,y,z,.012,.013,.012);
+   const colour=q()<.72?mt.pink:mt.yellow;
+   for(let j=0;j<5;j++){
+    const a=j*6.283/5;
+    A(SPH,colour,x+Math.cos(a)*size*.62,y+Math.sin(a)*size*.62,z+.008,size*.40,size*.42,.009);
+   }
+  };
+  if(k==="branch"){
+   const pts=[pt(0,0,0),pt(.05+curve*.015,.24,-.005),pt(.05+curve*.115,.46,.016),pt(.075+curve*.22,.71,.025),pt(.09+curve*.32,.94,.045)];
+   for(let j=0;j<4;j++)twig(pts[j],pts[j+1],mt.bark,.022-j*.004);
+   for(let j=1;j<=3;j++){
+    const a=pts[j],sign=j%2?-1:1,tip=a.clone().add(pt(sign*(.14+q()*.09),.12+q()*.11,(q()-.5)*.12));
+    twig(a,tip,mt.bark,.012-j*.001);
+    if(q()<full*.85+.12)leaf(tip.x,tip.y+.01,tip.z,sign*.55,.039+q()*.029,q()<.5?mt.leaf:mt.leaf2);
+    if(q()<full*.7)leaf((a.x+tip.x)*.5,(a.y+tip.y)*.5,(a.z+tip.z)*.5,-sign*.55,.043);
+   }
+   for(let j=0;j<Math.floor(full*7);j++){
+    const a=pts[2+(j%3)],sign=j%2?-1:1;
+    leaf(a.x+sign*(.04+q()*.06),a.y+(q()-.5)*.1,a.z+q()*.06,sign*(.3+q()*.6),.036+q()*.02,j%2?mt.leaf:mt.leaf2)
+   }
+  }else if(k==="reeds"){
+   const count=3+Math.round(full*4);
+   for(let j=0;j<count;j++){
+    const angle=j*2.399+q()*.36,swing=(.13+curve*.27)*(j%2?1:-1),height=.64+q()*.40;
+    const root=pt(Math.cos(angle)*.033,0,Math.sin(angle)*.033);
+    const mid=pt(root.x+swing*.32,height*.55,root.z+(q()-.5)*.14),tip=pt(root.x+swing,height,root.z+(q()-.5)*.22);
+    twig(root,mid,j%2?mt.st:mt.blade,.010);twig(mid,tip,j%2?mt.st:mt.blade,.006);
+    if(j%3===0){A(SPH,mt.g[5],tip.x,tip.y+.024,tip.z,.017,.041,.018)}
+    if(j%2===0){const blade=A(CON,j%3?mt.leaf2:mt.blade,root.x+swing*.27,height*.28,root.z,.016,height*.56,.017);blade.rotation.z=-(j%2?1:-1)*(.13+curve*.45)}
+   }
+  }else if(k==="stem"){
+   const count=1+Math.round(full*2);
+   for(let j=0;j<count;j++){
+    const sign=j%2?-1:1,height=.49+j*.13+q()*.06,lean=sign*(.10+curve*.30),root=pt((j-1)*.025,0,0);
+    const mid=pt(root.x+lean*.35,height*.52,(j-1)*.021),tip=pt(root.x+lean,height,(j-1)*.045);
+    twig(root,mid,mt.st,.009);twig(mid,tip,mt.st,.006);
+    leaf(root.x+lean*.34,height*.30,0,-sign*.54,.043,mt.leaf2);
+    if(full>.30)leaf(root.x+lean*.48,height*.54,-.015,sign*.65,.033,mt.leaf);
+    blossom(tip.x,tip.y,tip.z,.041+q()*.018);
+   }
+  }
+ }else if(k==="moss"){
   const tone=q(),n=14+(q()*7|0);
   for(let i=0;i<n;i++){
    const a=q()*6.283,r=Math.sqrt(q())*.14,s=.026+q()*.044,gi=Math.min(mt.g.length-1,Math.floor((tone*.5+q()*.6)*mt.g.length));
@@ -209,15 +327,27 @@ function mkPlant(p,d){
   const G=new THREE.BufferGeometry();G.setAttribute("position",new THREE.BufferAttribute(P,3));G.setAttribute("normal",new THREE.BufferAttribute(N,3));G.setAttribute("color",new THREE.BufferAttribute(C,3));
   const mesh=new THREE.Mesh(G,VM);mesh.name=layer;g.add(mesh);if(layer==="bloom")g.userData.bloom=mesh;if(layer==="bud")g.userData.bud=mesh;
  }
+ if(isArrangement(p)){
+  // The stems are thin, so give each a wider invisible target for selecting them.
+  const collider=new THREE.Mesh(new THREE.CylinderGeometry(k==="stem"?.13:.105,k==="stem"?.13:.105,.82,8),new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide}));
+  collider.position.y=.43;collider.name="selection-hitbox";g.add(collider);
+ }
  return g;
 }
 const pp=()=>scrub!==null?Math.min(1,scrub):prog(V);
 const ageDays=p=>p.born?Math.max(0,(viewTime()-p.born)/DAY):Math.max(0,pp()*GROW);
-const ps=p=>p.born?p.s*(p.k==="bonsai"?.35+.65*Math.min(1,ageDays(p)/28):.66+.34*Math.min(1,ageDays(p)/({moss:3,grass:2,pink:2,yellow:2,mush:1.2}[p.k]||2))):p.t!==undefined?p.s*(.35+.65*Math.max(0,Math.min(1,(pp()-p.t)/.15))):(.3+.7*pp())*p.s;
+const ps=p=>isArrangement(p)?p.s:p.born?p.s*(p.k==="bonsai"?.35+.65*Math.min(1,ageDays(p)/28):.66+.34*Math.min(1,ageDays(p)/({moss:3,grass:2,pink:2,yellow:2,mush:1.2}[p.k]||2))):p.t!==undefined?p.s*(.35+.65*Math.max(0,Math.min(1,(pp()-p.t)/.15))):(.3+.7*pp())*p.s;
 function fit(g){
  const p=g.userData.p,s=ps(p),age=ageDays(p);
- g.visible=p.born?viewTime()>=p.born&&(!p.life||viewTime()<=p.born+p.life*DAY):p.t===undefined||p.t<=pp();
- g.scale.set(s,s*(dead(V)?.6:1-.12*Math.min(3,Math.max(0,thirst(V)-1))),s);
+ g.visible=!p.hidden&&(p.born?viewTime()>=p.born&&(!p.life||viewTime()<=p.born+p.life*DAY):p.t===undefined||p.t<=pp());
+ if(isArrangement(p)){
+  const ar={...arrangementDefaults(p.k),...(p.arr||{})};
+  // Height is a true uniform scale: trunk thickness, branch width, leaves and blossoms grow together.
+  g.scale.setScalar(s*clamp(Number(ar.height)||1,.4,2.4));
+  g.quaternion.setFromUnitVectors(UP,new THREE.Vector3().fromArray(p.n).normalize());
+  g.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(UP,(+ar.yaw||0)*Math.PI/180));
+  g.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),clamp(+ar.tilt,-60,60)*Math.PI/180));
+ }else g.scale.set(s,s*(dead(V)?.6:1-.12*Math.min(3,Math.max(0,thirst(V)-1))),s);
  if(g.userData.bloom){let b=p.born?Math.min(1,Math.max(.15,(age-.15)/1.65)):1;
   if(p.k==="bonsai")b=Math.min(1,Math.max(.15,age/24));
   if((p.k==="pink"||p.k==="yellow")&&season===3)b*=.7;
@@ -226,6 +356,186 @@ function fit(g){
  }
 }
 function addPlant(p){const g=mkPlant(p,dead(V));g.position.fromArray(p.p);g.quaternion.setFromUnitVectors(UP,new THREE.Vector3().fromArray(p.n));g.userData.p=p;pivot.add(g);fit(g);return g}
+
+function arrangeRoots(){return pivot?pivot.children.filter(g=>g.userData.p&&isArrangement(g.userData.p)&&!g.userData.p.hidden):[]}
+function layerRoot(p){return pivot&&p?pivot.children.find(g=>g.userData.p===p):null}
+function layerKey(p){const a=(V&&V.auto)||[];let i=V?V.plants.indexOf(p):-1;return i>=0?"m:"+i:(i=a.indexOf(p))>=0?"w:"+i:null}
+function layerFromKey(key){if(!V||!key)return null;const [kind,index]=key.split(":"),i=Number(index);if(!Number.isInteger(i)||i<0)return null;return kind==="m"?V.plants[i]||null:kind==="w"?(V.auto||[])[i]||null:null}
+function layerTitle(p){return p.label||(ARR_TYPES[p.k]?ARR_TYPES[p.k].name:PL[p.k]?PL[p.k][1]:p.k||"Plant")}
+function layerSymbol(p){return ARR_TYPES[p.k]?ARR_TYPES[p.k].icon:PL[p.k]?PL[p.k][0]:"*"}
+function arrangeAt(e){
+ if(!pivot)return null;
+ // On the canvas, only arranged stems intercept placement. Small hand-painted plants
+ // remain selectable from Layers, so moss coverage never prevents adding branches.
+ const roots=pivot.children.filter(g=>g.userData.p&&isArrangement(g.userData.p)&&g.visible);
+ const h=hit(e).intersectObjects(roots,true)[0];if(!h)return null;
+ let o=h.object;while(o&&!o.userData.p)o=o.parent;
+ return o&&o.userData.p?o:null
+}
+function ensureArrangeMarker(){
+ if(!pivot)return;
+ const mat=new THREE.MeshBasicMaterial({color:0xffe6a8,transparent:true,opacity:.85,side:THREE.DoubleSide,depthTest:false,depthWrite:false}),
+ ring=new THREE.Mesh(new THREE.RingGeometry(.084,.103,40),mat);
+ ring.rotation.x=-Math.PI/2;ring.renderOrder=13;arrangeMarker=new THREE.Group();arrangeMarker.add(ring);arrangeMarker.visible=false;pivot.add(arrangeMarker)
+}
+function markArrangement(){
+ if(!arrangeMarker)return;
+ const p=selectedLayer&&V&&(V.plants.includes(selectedLayer)||(V.auto||[]).includes(selectedLayer))?selectedLayer:null;
+ arrangeMarker.visible=!!(p&&tool==="arrange"&&!document.body.classList.contains("photo"));
+ if(!p)return;
+ const n=new THREE.Vector3().fromArray(p.n).normalize();
+ arrangeMarker.position.fromArray(p.p);arrangeMarker.position.addScaledVector(n,.025);
+ arrangeMarker.quaternion.setFromUnitVectors(UP,n)
+}
+function selectLayer(p,openEditor=false){
+ selectedLayer=p||null;selectedArrangement=isArrangement(p)?layerRoot(p):null;
+ if(p&&isArrangement(p))arrangeKind=p.k;
+ if(p&&openEditor)arrTab="edit";
+ arrMoveArmed=false;
+ arrControlEditing=false;markArrangement();renderArrangePanel()
+}
+function selectArrangement(g){selectLayer(g&&g.userData.p||null,!!g)}
+function arrangeRemember(){if(!editable())return;hist.push(snap());if(hist.length>60)hist.shift();redo=[]}
+function disposePlantGeometry(g){
+ if(!g)return;
+ for(const mesh of g.children){
+  if(mesh.geometry&&mesh.geometry.dispose)mesh.geometry.dispose();
+  if(mesh.name==="selection-hitbox"&&mesh.material&&mesh.material.dispose)mesh.material.dispose()
+ }
+}
+function placeArrangement(h,kind=arrangeKind,params={},batch=false){
+ if(!canGrow(V)||!ARR_TYPES[kind])return null;
+ if(V.plants.length>=MAXP){toast("This rock is full");return null}
+ if(V.plants.filter(isArrangement).length>=28){toast("Limit of 28 arranged elements per rock");return null}
+ const n=h.face.normal.clone().normalize(),pos=pivot.worldToLocal(h.point.clone()).addScaledVector(n,-.009),now=Date.now();
+ const count=V.plants.filter(p=>p.k===kind).length+1;
+ const p={v:2,k:kind,label:ARR_TYPES[kind].name+" "+count,p:pos.toArray().map(x=>+x.toFixed(3)),n:n.toArray().map(x=>+x.toFixed(3)),s:1,r:(Math.random()*1e9)|0,born:now,arr:{...arrangementDefaults(kind),...params}};
+ V.plants.push(p);const g=addPlant(p);selectLayer(p,true);
+ if(!batch){save();ui();if(!S.mute)rustle()}return g
+}
+function moveArrangement(h){
+ if(!selectedLayer||selectedLayer.locked||!editable())return;
+ const p=selectedLayer,g=layerRoot(p);if(!g)return;
+ const n=h.face.normal.clone().normalize(),pos=pivot.worldToLocal(h.point.clone()).addScaledVector(n,-.009);
+ p.p=pos.toArray().map(x=>+x.toFixed(3));p.n=n.toArray().map(x=>+x.toFixed(3));
+ g.position.fromArray(p.p);fit(g);markArrangement()
+}
+function rebuildArrangement(){
+ // Build the replacement BEFORE discarding the old mesh. Never leave a selected piece empty.
+ const old=selectedArrangement,p=selectedLayer;
+ if(!old||!old.parent||!p||!isArrangement(p))return;
+ const replacement=mkPlant(p,dead(V));
+ replacement.position.fromArray(p.p);replacement.userData.p=p;fit(replacement);
+ const parent=old.parent;
+ parent.add(replacement);
+ parent.remove(old);disposePlantGeometry(old);
+ selectedArrangement=replacement;markArrangement()
+}
+function applyArrangementControl(key,value){
+ const g=selectedArrangement;if(!g||!editable()||!g.userData.p||g.userData.p.locked)return;
+ const p=g.userData.p,ar=p.arr||(p.arr=arrangementDefaults(p.k));
+ const cfg={yaw:[0,359],tilt:[-45,45],height:[.4,2.4],curve:[0,1],fullness:[0,1]};
+ if(!cfg[key]||!Number.isFinite(value))return;
+ ar[key]=clamp(value,cfg[key][0],cfg[key][1]);
+ if(key==="curve"||key==="fullness")rebuildArrangement();else{fit(g);markArrangement()}
+ const out=$("arr-val-"+key);if(out)out.textContent=arrLabel(key,ar[key]);
+}
+function arrLabel(key,n){return key==="yaw"||key==="tilt"?Math.round(n)+" deg":Math.round(n*100)+"%"}
+function layerGroupRows(items,group){
+ if(!items.length)return '<p class="arr-layerhint">No elements here yet.</p>';
+ const max=group==="wild"?arrMoreWild:10000;
+ const result=items.slice(0,max).map(p=>{
+  const key=layerKey(p),active=selectedLayer===p,hidden=!!p.hidden,locked=!!p.locked;
+  return `<div class="arr-layerrow ${active?"active":""}"><button class="arr-layername ${hidden?"dim":""}" data-layer-select="${key}" title="Select ${esc(layerTitle(p))}">${layerSymbol(p)} ${esc(layerTitle(p))}${!isArrangement(p)?'<small> / '+esc(p.k)+'</small>':''}</button><button class="arr-iconbtn ${hidden?"dim":""}" data-layer-eye="${key}" title="${hidden?"Show":"Hide"}" aria-label="${hidden?"Show":"Hide"} ${esc(layerTitle(p))}">${hidden?"&#9675;":"&#9673;"}</button><button class="arr-iconbtn ${locked?"":"dim"}" data-layer-lock="${key}" title="${locked?"Unlock":"Lock"}" aria-label="${locked?"Unlock":"Lock"} ${esc(layerTitle(p))}">${locked?"&#9632;":"&#9633;"}</button></div>`
+ }).join("");
+ return result+(items.length>max?`<button class="arr-more" data-layer-more="wild">Show ${Math.min(45,items.length-max)} more of ${items.length}</button>`:"")
+}
+function layerGroupsHTML(){
+ const arrangements=V.plants.filter(isArrangement),planted=V.plants.filter(p=>!isArrangement(p)),wild=V.auto||[];
+ const groups=[['arrangements','Arrangements',arrangements],['planted','Painted plants',planted],['wild','Natural growth',wild]];
+ return `<p class="arr-hint">Select any element to edit it. Use the eye to hide a layer or the square to lock it. Natural growth is listed separately.</p>`+
+ groups.map(([id,label,rows])=>{
+  const expanded=!!arrOpenGroups[id];return `<section class="arr-layergroup"><div class="arr-grouphead"><button class="arr-group-toggle" data-layer-group="${id}" aria-expanded="${expanded}">${expanded?"&#9662;":"&#9656;"} ${label} <span class="arr-layercount">(${rows.length})</span></button><button class="arr-iconbtn" data-layer-all-eye="${id}" title="Toggle visibility for ${label}" aria-label="Toggle ${label} visibility">&#9673;</button></div>${expanded?layerGroupRows(rows.slice().reverse(),id):''}</section>`
+ }).join("")
+}
+function renderArrangePanel(){
+ const panel=$("arrangePanel");if(!panel)return;
+ const active=tool==="arrange"&&editable()&&!sunMode&&!!pivot&&!shelfG;
+ panel.hidden=!active;panel.classList.toggle("compact",arrPanelCompact);panel.classList.toggle("move-target",arrMoveArmed);
+ const mobile=window.innerWidth<=720;
+ document.body.classList.toggle("arranging",active&&mobile&&!arrPanelCompact&&!arrMoveArmed);
+ $("arrmin").textContent=arrMoveArmed?"Cancel move":arrPanelCompact?"Expand":"Minimize";
+ $("arrmin").setAttribute("aria-label",arrMoveArmed?"Cancel repositioning":arrPanelCompact?"Expand arrangement controls":"Minimize arrangement controls");
+ if(!active)return;
+ const p=selectedLayer&&layerKey(selectedLayer)?selectedLayer:null;
+ if(arrTab==="edit"&&!p)arrTab="layers";
+ const tab=(id,label)=>`<button data-arr-tab="${id}" class="${arrTab===id?"on":""}" aria-pressed="${arrTab===id}">${label}</button>`;
+ let content="";
+ if(arrTab==="add"){
+  const pick=Object.entries(ARR_TYPES).map(([k,item])=>`<button data-arr-kind="${k}" class="${arrangeKind===k?"on":""}" aria-pressed="${arrangeKind===k}" title="${item.hint}"><span class="arr-symbol">${item.icon}</span>${item.name}</button>`).join("");
+  content=`<p class="arr-hint">Choose a material, then click the stone. Drag after placing to move it. Shift-click to add near another stem.</p><div class="arr-choices">${pick}</div><div class="arr-actions"><button data-a="arr-triad">+ Three-line study</button></div><p class="arr-hint">Use Layers to select an existing item. Adjustments to its shape appear in Edit.</p>`
+ }else if(arrTab==="layers")content=layerGroupsHTML();
+ else if(p){
+  const editing=isArrangement(p),locked=!!p.locked;
+  const field=(k,label,min,max,step)=>`<label class="arr-control" for="arr-${k}"><span>${label}</span><input id="arr-${k}" data-arr-field="${k}" type="range" min="${min}" max="${max}" step="${step}" value="${p.arr[k]}" ${locked?"disabled":""} aria-label="${label}"><output id="arr-val-${k}">${arrLabel(k,p.arr[k])}</output></label>`;
+  content=`<div class="arr-selected"><strong>${layerSymbol(p)} ${esc(layerTitle(p))}</strong>${arrMoveArmed?'<p class="arr-empty">Choose a new spot on the rock to place this layer. Nothing new will be added.</p>':''}<label class="arr-namefield">Layer name<input id="arr-layer-label" type="text" maxlength="42" value="${esc(layerTitle(p))}" ${locked?"disabled":""} aria-label="Rename layer"></label>`+
+   (editing?`<p class="arr-hint">Height scales the entire piece (width, thickness, leaves and blooms). Curve changes only the bend; Foliage changes density.</p>`+
+     field("height","Scale",.4,2.4,.05)+field("yaw","Rotate",0,359,1)+field("tilt","Lean",-45,45,1)+field("curve","Curve",0,1,.05)+field("fullness","Foliage",0,1,.05):`<p class="arr-hint">This is a ${esc(p.origin||"hand-painted")} plant. Select it, then drag it over the stone to move it.</p>`)+
+   `<div class="arr-actions"><button data-a="layer-move" ${locked?"disabled":""}>${arrMoveArmed?"Cancel moving":"Move to spot"}</button><button data-a="layer-hide">${p.hidden?"Show":"Hide"}</button><button data-a="layer-lock">${locked?"Unlock":"Lock"}</button><button data-a="layer-up" ${locked?"disabled":""}>Move up</button><button data-a="layer-down" ${locked?"disabled":""}>Move down</button>${editing?`<button data-a="arr-copy" ${locked?"disabled":""}>Duplicate</button><button data-a="arr-prune" ${locked?"disabled":""}>Reduce foliage</button>`:""}<button data-a="arr-remove" class="danger" ${locked?"disabled":""}>Delete layer</button><button data-a="arr-clear">Deselect</button></div><p class="arr-hint">Layer order controls this list; the 3D rock still uses real depth.</p></div>`;
+ }else content='<div class="arr-empty">Choose an item from Layers to edit its position, shape, visibility or name.</div>';
+ $("arrangeContents").innerHTML=`<div class="arr-tabs">${tab("add","+ Add")}${tab("layers","Layers")}${tab("edit","Edit" )}</div><div class="arr-workspace">${content}</div>`
+}
+function addArrangementTrio(){
+ if(!editable())return;arrangeRemember();
+ let placed=0,chosen=[];
+ const recipe=[{k:"branch",arr:{height:1.40,tilt:17,yaw:25,fullness:.16,curve:.55}},
+ {k:"reeds",arr:{height:.90,tilt:-12,yaw:155,fullness:.30,curve:.28}},
+ {k:"stem",arr:{height:.69,tilt:8,yaw:300,fullness:.75,curve:.22}}];
+ for(const row of recipe){
+  let sample=null;
+  for(let tries=0;tries<120;tries++){
+   const candidate=globalSurface(Math.random);if(!candidate||candidate.n.y<.45||candidate.p.y<rockMinY+.28)continue;
+   if(chosen.some(x=>x.distanceTo(candidate.p)<.39))continue;
+   sample=candidate;break
+  }
+  if(!sample)continue;
+  chosen.push(sample.p);
+  pivot.updateMatrixWorld(true);
+  const h={point:pivot.localToWorld(sample.p.clone()),face:{normal:sample.n.clone()}};
+  if(placeArrangement(h,row.k,row.arr,true))placed++
+ }
+ if(!placed){hist.pop();toast("Couldn't find a stable spot on this stone");return}
+ arrTab="layers";save();ui();toast("Three-line study added. Open Layers to edit each piece.")
+}
+function removeSelectedLayer(){
+ const p=selectedLayer;if(!p||!editable()||p.locked)return;
+ arrangeRemember();const g=layerRoot(p);
+ V.plants=V.plants.filter(x=>x!==p);if(V.auto)V.auto=V.auto.filter(x=>x!==p);
+ if(g){pivot.remove(g);disposePlantGeometry(g)}
+ selectLayer(null);arrTab="layers";save();ui()
+}
+function layerOperation(action,p){
+ if(!p||!editable())return;
+ if(action!=="lock"&&p.locked&&action!=="eye"){toast("Unlock this layer to edit it");return}
+ arrangeRemember();
+ if(action==="eye")p.hidden=!p.hidden;
+ if(action==="lock")p.locked=!p.locked;
+ if(action==="up"||action==="down"){
+  const list=V.plants.includes(p)?V.plants:(V.auto||[]);
+  const peers=list.filter(q=>isArrangement(q)===isArrangement(p)),i=peers.indexOf(p),other=peers[i+(action==="up"?1:-1)];
+  if(!other){hist.pop();return}
+  const from=list.indexOf(p),to=list.indexOf(other);[list[from],list[to]]=[list[to],list[from]
+  ]
+ }
+ const g=layerRoot(p);if(g)fit(g);save();markArrangement();renderArrangePanel()
+}
+function layerBulkVisibility(group){
+ const items=group==="arrangements"?V.plants.filter(isArrangement):group==="planted"?V.plants.filter(p=>!isArrangement(p)):V.auto||[];
+ if(!items.length)return;arrangeRemember();const hide=items.some(p=>!p.hidden);
+ for(const p of items){p.hidden=hide;const g=layerRoot(p);if(g)fit(g)}
+ save();renderArrangePanel()
+}
+
 // Forecast plants live only in the scene. None is added to the saved collection.
 function clearForecast(){
  forecastViewing=false;if(!forecast)return;
@@ -457,7 +767,9 @@ function act(e){
  if(tool==="erase"){
   const h=rr.intersectObjects(pivot.children.filter(c=>c.userData.p),true)[0];if(!h)return;
   let o=h.object;while(o&&!o.userData.p)o=o.parent;if(!o)return;
-  const p=o.userData.p;V.plants=V.plants.filter(x=>x!==p);if(V.auto)V.auto=V.auto.filter(x=>x!==p);pivot.remove(o);return
+  const p=o.userData.p;if(p.locked){toast("Unlock this layer to erase it");return}
+  V.plants=V.plants.filter(x=>x!==p);if(V.auto)V.auto=V.auto.filter(x=>x!==p);pivot.remove(o);
+  if(selectedLayer===p)selectLayer(null);return
  }
  const h=rr.intersectObject(rockMesh)[0];if(!h)return;
  const l=pivot.worldToLocal(h.point.clone());
@@ -469,11 +781,11 @@ function addBrushPreview(){
  preview=null;if(!pivot||!rockMesh)return;
  const group=new THREE.Group(),face=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:0xb8e6ab,transparent:true,opacity:.11,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));
  const edge=new THREE.Mesh(new THREE.RingGeometry(.96,1.025,56),new THREE.MeshBasicMaterial({color:0xf6fff2,transparent:true,opacity:.9,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));
- face.renderOrder=10;edge.renderOrder=11;group.add(face,edge);group.visible=false;pivot.add(group);preview=group;
+ face.renderOrder=10;edge.renderOrder=11;group.add(face,edge);group.visible=false;pivot.add(group);preview=group;ensureArrangeMarker();
 }
 function updateBrushPreview(e){
  if(!preview)return;
- if(!editable()||tool==="hand"||tool==="erase"||wm||!$("modal").hidden||document.body.classList.contains("photo")){preview.visible=false;return}
+ if(!editable()||tool==="hand"||tool==="erase"||tool==="arrange"||wm||!$("modal").hidden||document.body.classList.contains("photo")){preview.visible=false;return}
  const h=hit(e).intersectObject(rockMesh)[0];if(!h){preview.visible=false;return}
  const n=h.face.normal.clone().normalize(),p=pivot.worldToLocal(h.point.clone());
  preview.position.copy(p).addScaledVector(n,.022);preview.quaternion.setFromUnitVectors(UP,n);preview.scale.setScalar(brushRadius());preview.visible=true
@@ -562,7 +874,7 @@ function toggleSunMode(force){
  if(active===sunMode)return;
  if(active){
   if(!canGrow(V)||!pivot||shelfG)return;
-  closeM();sunMode=true;prevSunEnv=envMode;tool="hand";
+  selectArrangement(null);closeM();sunMode=true;prevSunEnv=envMode;tool="hand";
   if(wm){wm=null;$("can").style.display="none"}
   // Recenter the displayed stone to its committed placement orientation.
   pivot.quaternion.setFromAxisAngle(UP,((V.sunYaw||0)*Math.PI/180));
@@ -597,7 +909,7 @@ function surfaceNear(parent,radius,rng=Math.random){
  ray.set(o,direction);const h=ray.intersectObject(rockMesh)[0];return h||null
 }
 function seedFrom(parent,kind,born=Date.now(),origin="wild",radius=.30,rng=Math.random,travel=0,pool=null){
- if(!canGrow(V)||!pivot||!rockMesh||kind==="bonsai")return null;
+ if(!canGrow(V)||!pivot||!rockMesh||kind==="bonsai"||ARR_TYPES[kind])return null;
  const auto=pool||(V.auto||(V.auto=[]));
  if(auto.length>=MAXAUTO||auto.length+V.plants.length>=MAXP)return null;
  let point=null,n=null,faceIndex=-1;
@@ -633,7 +945,7 @@ function simulateDays(r,start,target,autoPool,predicting=false){
  let changed=false;
  for(let day=start+1;day<=target;day++){
   const rng=mul((r.seed||39425)^Math.imul(day,1654983)),now=r.start+day*DAY;
-  const parents=r.plants.concat(autoPool).filter(p=>(!p.born||p.born<=now)&&(!p.life||!p.born||p.born+p.life*DAY>=now));
+  const parents=r.plants.concat(autoPool).filter(p=>!isArrangement(p)&&(!p.born||p.born<=now)&&(!p.life||!p.born||p.born+p.life*DAY>=now));
   if(!parents.length)continue;
   // Growth is no longer a guaranteed daily quota: local conditions decide whether seeds take.
   const daily=Math.min(16,6+Math.floor(day/7));let successful=0;
@@ -717,6 +1029,18 @@ cv.onpointerdown=e=>{
  cv.setPointerCapture(e.pointerId);
  if(sunMode){drag={x:e.clientX,y:e.clientY,sun:true};return}
  if(wm){wm.down=true;wm.x=e.clientX;wm.y=e.clientY;$("can").style.display="block";$("can").style.left=e.clientX+"px";$("can").style.top=e.clientY-45+"px";return}
+ if(tool==="arrange"&&editable()){
+  if(arrMoveArmed&&selectedLayer){
+   if(selectedLayer.locked){toast("Unlock this layer first");arrMoveArmed=false;renderArrangePanel();return}
+   const target=hit(e).intersectObject(rockMesh)[0];
+   if(target){arrangeRemember();moveArrangement(target);arrMoveArmed=false;save();renderArrangePanel();rs();toast("Layer moved")}else toast("Click a visible part of the rock");
+   return
+  }
+  const existing=e.shiftKey?null:arrangeAt(e);drag={x:e.clientX,y:e.clientY,arrange:true,moved:false};
+  if(existing){selectLayer(existing.userData.p,true);if(!selectedLayer.locked){arrangeRemember();drag.didRemember=true}}
+  else{const h=hit(e).intersectObject(rockMesh)[0];if(h){arrangeRemember();drag.didRemember=true;placeArrangement(h,arrangeKind);drag.created=true}else drag=null}
+  return
+ }
  drag={x:e.clientX,y:e.clientY};lastP=null;
  if(tool!=="hand"&&editable()){hist.push(snap());if(hist.length>60)hist.shift();redo=[]}
  if(tool!=="hand"){act(e);if(tool!=="erase"&&!S.mute)rustle()}updateBrushPreview(e)
@@ -727,6 +1051,11 @@ cv.onpointermove=e=>{
   return
  }
  if(wm){wm.x=e.clientX;wm.y=e.clientY;$("can").style.left=e.clientX+"px";$("can").style.top=e.clientY-45+"px";return}
+ if(drag&&drag.arrange){
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+  if(drag.moved&&selectedLayer&&!selectedLayer.locked){const h=hit(e).intersectObject(rockMesh)[0];if(h)moveArrangement(h)}
+  return
+ }
  if(!drag){updateBrushPreview(e);return}
  if(tool==="hand"){
   if(!pivot)return;
@@ -738,9 +1067,14 @@ cv.onpointermove=e=>{
 cv.onpointerleave=()=>{if(preview)preview.visible=false};
 cv.onpointerup=cv.onpointercancel=()=>{
  if(sunMode&&drag&&drag.sun)save();
+ if(drag&&drag.arrange){
+  if(drag.moved||drag.created)save();
+  else if(drag.didRemember&&hist.length)hist.pop();
+  drag=null;ui();return
+ }
  if(wm)wm.down=false;
  if(drag&&tool!=="hand"&&editable()){
-  const h=hist[hist.length-1];if(h&&h.p.length===V.plants.length&&h.a.length===(V.auto||[]).length)hist.pop()
+  const h=hist[hist.length-1];if(h&&JSON.stringify(h.p)===JSON.stringify(V.plants)&&JSON.stringify(h.a)===JSON.stringify(V.auto||[]))hist.pop()
  }
  if(drag&&V&&!V.tmp)save();drag=null;ui()
 };
@@ -806,8 +1140,8 @@ function snail(list,ld){const o=ld?mkLady():mkSnail(),UPV=new THREE.Vector3(0,1,
   o.quaternion.setFromRotationMatrix(m.makeBasis(x,up,z));o.scale.setScalar(1.4*Math.max(.01,s))};
  crit.push(c)}
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;cm.r=M(0xd8352a);
-const snap=()=>({p:V.plants.slice(),a:(V.auto||[]).slice()});
-function restore(h){clearForecast();V.plants=h.p;V.auto=h.a;V.na=h.a.length;pivot.children.filter(g=>g.userData.p).forEach(g=>pivot.remove(g));V.plants.forEach(addPlant);V.auto.forEach(addPlant);save();ui()}
+const snap=()=>({p:JSON.parse(JSON.stringify(V.plants)),a:JSON.parse(JSON.stringify(V.auto||[]))});
+function restore(h){clearForecast();selectLayer(null);V.plants=h.p;V.auto=h.a;V.na=h.a.length;pivot.children.filter(g=>g.userData.p).forEach(g=>pivot.remove(g));V.plants.forEach(addPlant);V.auto.forEach(addPlant);save();ui()}
 function undo(){if(!hist.length||!editable())return;redo.push(snap());restore(hist.pop())}
 function redoIt(){if(!redo.length||!editable())return;hist.push(snap());restore(redo.pop())}
 function scatter(h){
@@ -966,8 +1300,9 @@ function frog(){if(!tray)return;toast("🐸 A frog hopped by");const g=new THREE
  c.f=dt=>{c.t+=dt;if(c.t>9){c.done=1;return}g.position.y=y0+Math.abs(Math.sin(c.t*2))*.07;g.scale.setScalar(2*Math.max(.01,Math.min(1,c.t,9-c.t)))};crit.push(c)}
 function shot(){
  if(!V||V.tmp)return;
- if(preview)preview.visible=false;R.render(sc,cam);
+ if(preview)preview.visible=false;const markerWas=arrangeMarker&&arrangeMarker.visible;if(arrangeMarker)arrangeMarker.visible=false;R.render(sc,cam);
  cv.toBlob(b=>{
+  if(arrangeMarker)arrangeMarker.visible=!!markerWas;
   if(!b)return;const f=new File([b],(V.name||"moss-rock").replace(/[^a-z0-9_-]+/gi,"-")+".png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:V.name}).catch(()=>downloadBlob(b,f.name));
   else downloadBlob(b,f.name)
@@ -984,7 +1319,7 @@ function water(){const m=new THREE.MeshStandardMaterial({color:0x4aa3e8,transpar
 const editable=()=>scrub===null&&canGrow(V)&&(grown(V)||V===S.active);
 function show(r){
  clearForecast();clearSeasonalParticles();hist=[];redo=[];
- sunMode=false;sunVisual.visible=false;$("suncontrol").hidden=true;$("suntoggle").classList.remove("on");$("suntoggle").setAttribute("aria-pressed","false");
+ sunMode=false;selectedArrangement=null;selectedLayer=null;arrangeMarker=null;arrControlEditing=false;arrMoveArmed=false;arrTab="add";document.body.classList.remove("arranging");$("arrangePanel").hidden=true;sunVisual.visible=false;$("suncontrol").hidden=true;$("suntoggle").classList.remove("on");$("suntoggle").setAttribute("aria-pressed","false");
  if(wm){wm=null;$("can").style.display="none"}
  scrub=null;V=r;zoom=1;rs();build(r);setEnvMode("off");ui()
 }
@@ -1010,11 +1345,12 @@ function ui(){
  $("eventstatus").textContent=weatherDescription(r);
  const can=editable();$("toolwrap").style.display=can&&!sunMode?"flex":"none";
  if(can){
-  const names=[["hand","✋","Turn"],...Object.entries(PL).map(([k,v])=>[k,v[0],v[1]]),["erase","⌫","Erase"]];
+  const names=[["hand","✋","Turn"],...Object.entries(PL).map(([k,v])=>[k,v[0],v[1]]),["arrange","✿","Arrange"],["erase","⌫","Erase"]];
   $("tools").innerHTML=names.map(([k,e,n])=>`<button data-t="${k}" aria-label="${n}" title="${n}" class="${tool===k?"on":""}">${e}<small>${n}</small></button>`).join("")+`<span class="toolsep" aria-hidden="true"></span><button data-a="undo" title="Undo" aria-label="Undo" ${hist.length?"":"disabled"}>↶<small>Undo</small></button><button data-a="redo" title="Redo" aria-label="Redo" ${redo.length?"":"disabled"}>↷<small>Redo</small></button>`;
-  $("brushpanel").hidden=tool==="hand"||tool==="erase";$("bs").value=brush;$("brushtext").textContent=brushLabel();
-  if(preview&&(tool==="hand"||tool==="erase"))preview.visible=false
+  $("brushpanel").hidden=tool==="hand"||tool==="erase"||tool==="arrange";$("bs").value=brush;$("brushtext").textContent=brushLabel();
+  if(preview&&(tool==="hand"||tool==="erase"||tool==="arrange"))preview.visible=false
  }
+ renderArrangePanel();markArrangement();
  $("act").style.display=sunMode?"none":"flex";
  $("act").innerHTML=wm?`<div id="waterprogress" class="card"><span>Hold or drag across the rock to pour</span><div><i id="meter" style="width:${wm.t/1.5*100}%"></i></div></div><button data-a="water">Cancel</button>`:
    !a?`<button data-a="pv" aria-label="Previous rock">◀</button><button data-a="nx" aria-label="Next rock">▶</button>${grown(r)?'<button class="pri" data-a="water">Water this rock</button>':''}`+(S.active?`<button data-a="back">Back to ${esc(S.active.name)}</button>`:`<button data-a="new">Adopt a new rock</button>`):
@@ -1098,9 +1434,9 @@ function settings(){
  <p class="hint">Gentle sound effects occur when painting, watering and when some creatures visit. There is no continuous soundtrack. Your browser may require a click before sound can play.</p>
  ${r&&!r.tmp?`<h3>Stone seed</h3><div class="seedrow"><label for="savedseed">Seed</label><input id="savedseed" type="text" readonly value="${esc(r.seed)}" aria-label="Saved rock seed"><button data-a="seed-copy">Copy seed</button></div><p class="seedhint">Use this seed with the same stone type, dimensions and shade when adopting another rock to recreate its original stone.</p><h3>Display base</h3>${trayOptions(r.tray)}`:""}
  <div class="row"><button data-a="data">Export / import collection</button><button data-a="help">How to play</button></div>
- <p class="hint">Tip: use M for moss, G for grass, F for flowers, H for rotate and Ctrl+Z to undo.</p>`)
+ <p class="hint">Tip: use M for moss, G for grass, F for flowers, A for Arrange, H for rotate and Ctrl+Z to undo.</p>`)
 }
-function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate:</b> Select Turn and drag to inspect without affecting the ecosystem. Select Sun to turn the rock toward the visible sun and influence future growth. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
+function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate:</b> Select Turn and drag to inspect without affecting the ecosystem. Select Sun to turn the rock toward the visible sun and influence future growth. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Arrange / ikebana:</b> Select Arrange and open Add to place Branches, Reeds or Blossoms, or use Layers to select any manually planted or naturally grown element. Hide, lock, name, reorder and select individual layers. The Edit tab changes size, rotation, lean, curve and foliage; Height scales the whole arrangement proportionally. Drag a selected unlocked piece over the rock to move it. Use the Three-line study as a starting point. Arranged pieces do not self-propagate. A opens Arrange mode.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
 function journal(){
  if(!V||V.tmp)return;const r=V,events=(r.eco&&r.eco.events||[]),days=Math.max(1,Math.floor((Date.now()-r.start)/DAY)+1),natural=(r.auto||[]).filter(p=>p.born).length;
  const rows=events.length?events.map(e=>`<div class="journalentry"><time>Day ${Math.max(1,Math.floor((e.at-r.start)/DAY)+1)}</time><span>${esc(e.what)}</span></div>`).join(""):`<p>New events will appear as your rock grows.</p>`;
@@ -1108,12 +1444,12 @@ function journal(){
 }
 function captureAt(day){
  if(!V||V.tmp||!pivot)return "";
- const was=scrub,oldPreview=preview&&preview.visible,vis=crit.map(c=>c.o.visible);
- if(preview)preview.visible=false;crit.forEach(c=>c.o.visible=false);
+ const was=scrub,oldPreview=preview&&preview.visible,oldArrMarker=arrangeMarker&&arrangeMarker.visible,vis=crit.map(c=>c.o.visible);
+ if(preview)preview.visible=false;if(arrangeMarker)arrangeMarker.visible=false;crit.forEach(c=>c.o.visible=false);
  scrub=(day-1)/GROW;pivot.children.forEach(g=>g.userData.p&&fit(g));lastWet=-1;updateWet(V);R.render(sc,cam);
  const img=cv.toDataURL("image/webp",.82);
  scrub=was;pivot.children.forEach(g=>g.userData.p&&fit(g));lastWet=-1;updateWet(V);
- crit.forEach((c,i)=>c.o.visible=vis[i]);if(preview)preview.visible=oldPreview;R.render(sc,cam);return img
+ crit.forEach((c,i)=>c.o.visible=vis[i]);if(preview)preview.visible=oldPreview;if(arrangeMarker)arrangeMarker.visible=oldArrMarker;R.render(sc,cam);return img
 }
 function compare(){
  if(!V||V.tmp)return;
@@ -1128,7 +1464,15 @@ let armed=null;
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const D=b.dataset;
  if(!S.mute)unlockAudio();
- if(D.t){if(sunMode)toggleSunMode(false);tool=D.t;if(preview)preview.visible=false;ui();return}
+ if(D.t){arrMoveArmed=false;if(sunMode)toggleSunMode(false);tool=D.t;if(tool!=="arrange")selectArrangement(null);if(preview)preview.visible=false;ui();rs();return}
+ if(D.arrKind){arrangeKind=D.arrKind;arrTab="add";renderArrangePanel();return}
+ if(D.arrTab){arrMoveArmed=false;if(D.arrTab==="edit"&&!selectedLayer){toast("Select a layer first");arrTab="layers"}else arrTab=D.arrTab;renderArrangePanel();return}
+ if(D.layerGroup){arrOpenGroups[D.layerGroup]=!arrOpenGroups[D.layerGroup];renderArrangePanel();return}
+ if(D.layerMore){arrMoreWild+=45;renderArrangePanel();return}
+ if(D.layerSelect){selectLayer(layerFromKey(D.layerSelect),true);return}
+ if(D.layerEye){layerOperation("eye",layerFromKey(D.layerEye));return}
+ if(D.layerLock){layerOperation("lock",layerFromKey(D.layerLock));return}
+ if(D.layerAllEye){layerBulkVisibility(D.layerAllEye);return}
  if(D.tray){
   if(!TRAYS[D.tray]||!V)return;
   if(V.tmp){sel.tray=D.tray;V.tray=D.tray}
@@ -1146,7 +1490,25 @@ document.addEventListener("click",e=>{
  }
  if(!D.a)return;
  const a=D.a;if(a!=="reset"&&a!=="load")armed=null;
- if(a==="sun")toggleSunMode();
+ if(a==="arr-min"){if(arrMoveArmed)arrMoveArmed=false;else arrPanelCompact=!arrPanelCompact;renderArrangePanel();rs()}
+ else if(a==="arr-done"){tool="hand";arrMoveArmed=false;selectLayer(null);ui();rs()}
+ else if(a==="arr-clear"){selectLayer(null)}
+ else if(a==="arr-remove"){removeSelectedLayer()}
+ else if(a==="layer-move"&&selectedLayer&&!selectedLayer.locked){arrMoveArmed=!arrMoveArmed;renderArrangePanel();rs();if(arrMoveArmed)toast("Click a new spot on the rock")}
+ else if(a==="layer-hide"){layerOperation("eye",selectedLayer)}
+ else if(a==="layer-lock"){layerOperation("lock",selectedLayer)}
+ else if(a==="layer-up"){layerOperation("up",selectedLayer)}
+ else if(a==="layer-down"){layerOperation("down",selectedLayer)}
+ else if(a==="arr-triad"){addArrangementTrio()}
+ else if(a==="arr-copy"&&selectedArrangement&&!selectedLayer.locked){
+  const p=selectedArrangement.userData.p;arrangeRemember();
+  const h=surfaceNear(p,.21,Math.random);if(h)placeArrangement(h,p.k,{...p.arr,yaw:((+p.arr.yaw||0)+23)%360});
+  else{hist.pop();toast("Couldn't find a nearby place to duplicate")}
+ }
+ else if(a==="arr-prune"&&selectedArrangement&&!selectedLayer.locked){
+  arrangeRemember();applyArrangementControl("fullness",Math.max(0,+(selectedArrangement.userData.p.arr.fullness||0)-.2));save();renderArrangePanel();ui()
+ }
+ else if(a==="sun")toggleSunMode();
  else if(a==="sundone")toggleSunMode(false);
  else if(a==="sunreset"){updateSunYaw(0);save()}
  else if(a==="close")closeM();
@@ -1196,6 +1558,12 @@ document.addEventListener("click",e=>{
  }
 });
 document.addEventListener("change",e=>{
+ if(e.target.id==="arr-layer-label"&&selectedLayer&&!selectedLayer.locked){
+  const name=e.target.value.trim().slice(0,42);
+  if(name&&name!==layerTitle(selectedLayer)){arrangeRemember();selectedLayer.label=name;save();renderArrangePanel()}
+  return
+ }
+ if(e.target.dataset.arrField){arrControlEditing=false;save();renderArrangePanel();ui();return}
  if(e.target.id==="rockseed"){
   const seed=parseRockSeed(e.target.value);
   if(seed===null){e.target.value=String(sel.seed);toast("Enter a seed between 1 and 4294967295")}
@@ -1215,6 +1583,10 @@ document.addEventListener("change",e=>{
  }
 });
 document.addEventListener("input",e=>{
+ if(e.target.dataset.arrField&&selectedArrangement&&!selectedLayer.locked){
+  if(!arrControlEditing){arrangeRemember();arrControlEditing=true}
+  applyArrangementControl(e.target.dataset.arrField,+e.target.value);save();return
+ }
  if(e.target.id==="sunangle"){
   if(sunMode){updateSunYaw(+e.target.value);save()}
  }
@@ -1228,11 +1600,12 @@ document.addEventListener("input",e=>{
 document.addEventListener("keydown",e=>{
  if(e.target.id==="rockseed"&&e.key==="Enter"){e.preventDefault();e.target.blur();return}
  if(e.target.closest("input,textarea")||!$("modal").hidden)return;
+ if(tool==="arrange"&&selectedLayer&&(e.key==="Delete"||e.key==="Backspace")){e.preventDefault();removeSelectedLayer();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redoIt():undo();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redoIt();return}
  if(!editable()||sunMode)return;
- const shortcuts={h:"hand",m:"moss",g:"grass",f:"pink",y:"yellow",u:"mush",e:"erase"},k=shortcuts[e.key.toLowerCase()];
- if(k){tool=k;ui()}
+ const shortcuts={h:"hand",m:"moss",g:"grass",f:"pink",y:"yellow",u:"mush",a:"arrange",e:"erase"},k=shortcuts[e.key.toLowerCase()];
+ if(k){tool=k;if(k!=="arrange")selectLayer(null);ui();rs()}
 });
 refreshSoundButton();sel.relaxed=!!S.defaultRelaxed;rs();tick();if(S.active)show(S.active);else start();
 </script></body></html>

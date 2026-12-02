@@ -191,7 +191,6 @@ let rockColorTween=null;
 // A single fixed world-space light. Rotating the rock changes the light-facing
 // surfaces, with no second orientation or separate Sun positioning mode.
 const SUN_DIR=new THREE.Vector3(.46,.79,.43).normalize();
-dl.position.copy(SUN_DIR).multiplyScalar(8);
 // Legacy v8-v14 collections stored a sunYaw. Read it when no full 3D orientation
 // has been saved yet, so existing gardens retain their former sun-facing side.
 function rockOrientation(r){
@@ -218,7 +217,7 @@ const dead=r=>r&&r.status==="dead";const thirst=r=>r&&r===S.active&&r.status==="
 // ---------- three ----------
 const cv=$("c"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,60);let zoom=1;
-const hl=new THREE.HemisphereLight(0xffffff,0x6b5a4a,.95);sc.add(hl);const dl=new THREE.DirectionalLight(0xfff2dd,1.1);dl.position.set(3,5,4);sc.add(dl);
+const hl=new THREE.HemisphereLight(0xffffff,0x6b5a4a,.95);sc.add(hl);const dl=new THREE.DirectionalLight(0xfff2dd,1.1);dl.position.copy(SUN_DIR).multiplyScalar(8);sc.add(dl);
 const rimLight=new THREE.DirectionalLight(0xd0e9ff,.55);rimLight.position.set(-4,3,-2);sc.add(rimLight);
 // The sun stays in a fixed direction and does not need a visible positioning gizmo.
 function rs(){const w=$("app").clientWidth,h=$("app").clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();

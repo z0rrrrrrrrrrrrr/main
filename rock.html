@@ -178,7 +178,9 @@ textarea{height:120px;font:12px/1.3 ui-monospace,monospace}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const KEY="mossrock.v1",DAY=864e5,GROW=30,MAXP=1200,MAXAUTO=380;
+// Separate the hard rendering ceiling from ecological per-species limits.
+// Densely hand-painted gardens must retain space for natural colonisation.
+const KEY="mossrock.v1",DAY=864e5,GROW=30,MAXP=1900,MAXAUTO=430;
 const ROCKS=[{id:"pebble",n:"River pebble",d:"Round and calm",sc:[1,.85,1],f:2.2,a:.25,col:0x8a8f94},
 {id:"scholar",n:"Scholar’s rock",d:"Tall and craggy",sc:[.8,1.35,.8],f:3.2,a:.4,col:0x6f7a76},
 {id:"slab",n:"Flat slab",d:"Wide, lots of room",sc:[1.35,.6,1.05],f:2.6,a:.28,col:0x9a8f84},
@@ -196,6 +198,9 @@ const parseRockSeed=value=>{const s=String(value).trim();if(!/^\d{1,10}$/.test(s
 let S=load(),V=null,tool="hand",pivot,tray,rockMesh,sel={r:"pebble",p:"moss",c:0,tray:"ceramic",relaxed:false,seed:randomRockSeed()},drops=[],rockN=100,rockMinY=-1,crit=[],hist=[],redo=[],brush=2,scrub=null,wm=null,pt=0,shelfG=null,preview=null,baseRockColors=null,wetMask=null,lastWet=-1,lastWetTick=0,rockRad=1,surfaceCDF=[],surfaceSum=0,forecast=null,forecastBuildingMeshes=[],forecastViewing=false;
 // Climate is evaluated on demand and on daily growth steps, never every animation frame.
 let faceClimate=[],envMode="off",lastClimatePaint=0,sunMode=false,prevSunEnv="off";
+// Moss carpets are a lightweight, surface-hugging mesh. They are derived from
+// existing plants and the day being viewed, never stored as thousands of extra plants.
+let mossCarpet=null,mossCoverage=0,mossRenderedDay=-1,mossCarpetRock=null;
 let arrangeKind="branch",selectedArrangement=null,selectedLayer=null,arrangeMarker=null,arrPanelCompact=false,arrControlEditing=false,arrTab="add",arrOpenGroups={arrangements:true,planted:true,wild:false},arrMoreWild=45,arrMoveArmed=false;
 // Fade moisture/material changes after watering instead of recolouring the whole rock in a single frame.
 let rockColorTween=null;
@@ -336,6 +341,14 @@ function mkPlant(p,d){
 }
 const pp=()=>scrub!==null?Math.min(1,scrub):prog(V);
 const ageDays=p=>p.born?Math.max(0,(viewTime()-p.born)/DAY):Math.max(0,pp()*GROW);
+// A moss clump keeps extending its horizontal footprint even if the rock is too
+// crowded to accept another clump. Computed from time rather than saved data,
+// so timeline preview/history and real growth agree without changing saves.
+function mossFootprint(p){
+ if(!p||p.k!=="moss")return 1;
+ const days=Math.max(0,ageDays(p)-.8);
+ return 1+.44*(1-Math.exp(-days/8))+.12*clamp((days-14)/38);
+}
 const ps=p=>isArrangement(p)?p.s:p.born?p.s*(p.k==="bonsai"?.35+.65*Math.min(1,ageDays(p)/28):.66+.34*Math.min(1,ageDays(p)/({moss:3,grass:2,pink:2,yellow:2,mush:1.2}[p.k]||2))):p.t!==undefined?p.s*(.35+.65*Math.max(0,Math.min(1,(pp()-p.t)/.15))):(.3+.7*pp())*p.s;
 function fit(g){
  const p=g.userData.p,s=ps(p),age=ageDays(p);
@@ -347,7 +360,13 @@ function fit(g){
   g.quaternion.setFromUnitVectors(UP,new THREE.Vector3().fromArray(p.n).normalize());
   g.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(UP,(+ar.yaw||0)*Math.PI/180));
   g.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),clamp(+ar.tilt,-60,60)*Math.PI/180));
- }else g.scale.set(s,s*(dead(V)?.6:1-.12*Math.min(3,Math.max(0,thirst(V)-1))),s);
+  }else{
+  const spread=mossFootprint(p);
+  // More lateral expansion than height: patches creep along stone instead of
+  // turning into tall bulbous balls. Non-moss species keep their old scaling.
+  const vertical=dead(V)?.6:1-.12*Math.min(3,Math.max(0,thirst(V)-1));
+  g.scale.set(s*spread,s*vertical*(p.k==="moss"?Math.sqrt(spread):1),s*spread);
+ }
  if(g.userData.bloom){let b=p.born?Math.min(1,Math.max(.15,(age-.15)/1.65)):1;
   if(p.k==="bonsai")b=Math.min(1,Math.max(.15,age/24));
   if((p.k==="pink"||p.k==="yellow")&&season===3)b*=.7;
@@ -512,7 +531,7 @@ function removeSelectedLayer(){
  arrangeRemember();const g=layerRoot(p);
  V.plants=V.plants.filter(x=>x!==p);if(V.auto)V.auto=V.auto.filter(x=>x!==p);
  if(g){pivot.remove(g);disposePlantGeometry(g)}
- selectLayer(null);arrTab="layers";save();ui()
+ selectLayer(null);arrTab="layers";updateMossCarpet(V);save();ui()
 }
 function layerOperation(action,p){
  if(!p||!editable())return;
@@ -527,13 +546,13 @@ function layerOperation(action,p){
   const from=list.indexOf(p),to=list.indexOf(other);[list[from],list[to]]=[list[to],list[from]
   ]
  }
- const g=layerRoot(p);if(g)fit(g);save();markArrangement();renderArrangePanel()
+ const g=layerRoot(p);if(g)fit(g);updateMossCarpet(V);save();markArrangement();renderArrangePanel()
 }
 function layerBulkVisibility(group){
  const items=group==="arrangements"?V.plants.filter(isArrangement):group==="planted"?V.plants.filter(p=>!isArrangement(p)):V.auto||[];
  if(!items.length)return;arrangeRemember();const hide=items.some(p=>!p.hidden);
  for(const p of items){p.hidden=hide;const g=layerRoot(p);if(g)fit(g)}
- save();renderArrangePanel()
+ updateMossCarpet(V);save();renderArrangePanel()
 }
 
 // Forecast plants live only in the scene. None is added to the saved collection.
@@ -667,6 +686,128 @@ function weatherDescription(r,at=Date.now()){
  const kind=events[events.length-1].kind;
  return kind==="mist"?"Passing mist in one part of the rock":kind==="sunbreak"?"A brief patch of sunshine":"A gentle breeze is carrying seeds";
 }
+// -------- Surface moss carpets (30-day, genuinely visible colonisation) --------
+// Hand-painted tufts retain their original meshes. This thin, green, faceted
+// undergrowth follows the real stone triangles and gradually joins them together.
+// A heavy brush stroke therefore does not need another thousand moss objects.
+function mossPhase(day){
+ if(day<6)return "Establishing";
+ if(day<13)return "Expanding";
+ if(day<22)return "Colonising";
+ return "Maturing";
+}
+function mossAnchors(r,at){
+ if(!r)return [];
+ const list=r.plants.concat(r.auto||[],forecast&&forecast.rock===r?forecast.plants:[]),bins=new Map();
+ for(const p of list){
+  if(p.k!=="moss"||p.hidden||(p.born&&p.born>at)||(p.life&&p.born&&p.born+p.life*DAY<at)||!Array.isArray(p.p)||!Array.isArray(p.n))continue;
+  const a=p.p,cell=.205;
+  const key=Math.floor(a[0]/cell)+","+Math.floor(a[1]/cell)+","+Math.floor(a[2]/cell);
+  const old=bins.get(key);
+  if(!old||((p.born||r.start)<(old.born||r.start)))bins.set(key,p);
+ }
+ return [...bins.values()].map(p=>({p:p.p,n:p.n,born:p.born||r.start,size:clamp(Math.sqrt(Number(p.s)||1),.59,1.35)}));
+}
+function mossCarpetNoise(x,y,z){
+ // Continuously varying boundaries rather than a random dotted checkerboard.
+ return .88+.10*Math.sin(x*9.1+Math.sin(z*5.7))*Math.sin(y*11.3-z*3.1)
+           +.07*Math.sin(x*18.7+y*7.1)*Math.sin(z*13.9-x*5.3);
+}
+function updateMossCarpet(r){
+ if(!r||r.tmp||!pivot||!rockMesh||!faceClimate.length){
+  mossCoverage=0;
+  if(mossCarpet)mossCarpet.visible=false;
+  return 0;
+ }
+ const at=r.status==="dead"&&r.end?Math.min(viewTime(),r.end):viewTime();
+ const ageOfRock=Math.max(0,(at-r.start)/DAY);
+ const anchors=mossAnchors(r,at);
+ if(!mossCarpet){
+  mossCarpet=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({
+   vertexColors:true,flatShading:true,roughness:.98,metalness:0,
+   polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide
+  }));
+  mossCarpet.name="living-moss-carpet";
+  mossCarpet.renderOrder=1;
+  mossCarpet.raycast=()=>{}; // Do not steal brush, sunlight or ikebana clicks.
+  pivot.add(mossCarpet);
+ }
+ const pAtt=rockMesh.geometry.attributes.position,pData=pAtt.array;
+ const xyz=[],rgb=[],normals=[];
+ const palette=[new THREE.Color(0x466e34),new THREE.Color(0x537b39),new THREE.Color(0x628a43),new THREE.Color(0x72954b),new THREE.Color(0x3f6530)];
+ const events=nearbyWeather(r,at);
+ let usedArea=0;
+ const candidates=[];
+ // A progressively expanding area budget prevents dense day-1 paintings from
+ // becoming fully covered by day 5. Even when every surface starts near a tuft,
+ // the carpet continues to fill in throughout the entire 30-day cycle.
+ const coverageLimit=surfaceSum*(.015+.49*Math.pow(clamp(ageOfRock/30),1.08)
+   +.10*clamp((ageOfRock-30)/90));
+ // Every rock face sees the same deterministic plant positions. The contour
+ // expands every day, not just when a free slot for a new plant is found.
+ for(let f=0;f<faceClimate.length&&anchors.length;f++){
+  const face=faceClimate[f],fp=face.p,fn=face.n;
+  if(fp[1]<rockMinY+.095)continue;
+  const site=conditionsAt(r,new THREE.Vector3(...fp),new THREE.Vector3(...fn),at,f,events,true);
+  if(site.sun>.83&&site.wet<.23&&site.crevice<.23)continue;
+  const habitat=clamp(.72+.55*site.wet+.23*site.crevice-.26*site.sun,.46,1.26);
+  const edge=mossCarpetNoise(fp[0],fp[1],fp[2]);
+  let nearest=Infinity;
+  for(const a of anchors){
+   const age=(at-a.born)/DAY;
+   if(age<0)continue;
+   const t=clamp(age/29);
+   // Establishment -> expansion -> colonisation -> maturity. Progress is
+   // deliberately distributed across the WHOLE month, rather than day 1-5.
+   const radius=(.025+.405*Math.pow(t,1.08)+.075*clamp((age-30)/40))
+                *a.size*habitat*edge;
+   const dx=fp[0]-a.p[0],dy=fp[1]-a.p[1],dz=fp[2]-a.p[2];
+   const distSq=dx*dx+dy*dy+dz*dz;
+   if(distSq>radius*radius)continue;
+   // Keep surface patches from jumping to an unrelated back face.
+   const facing=fn[0]*a.n[0]+fn[1]*a.n[1]+fn[2]*a.n[2];
+   if(facing<-.12)continue;
+   if(distSq*(1.13-.13*facing)>radius*radius)continue;
+   nearest=Math.min(nearest,Math.sqrt(distSq));
+  }
+  if(!Number.isFinite(nearest))continue;
+  // Distances favor contiguous growth from existing moss. Moisture and sheltered
+  // crevices slightly affect which new surface facets colonize first.
+  const score=-nearest+.085*site.wet+.060*site.crevice-.032*site.sun
+    +.014*(edge-.88);
+  candidates.push({f,score,area:surfaceCDF[f]-(f?surfaceCDF[f-1]:0)});
+ }
+ candidates.sort((a,b)=>b.score-a.score||a.f-b.f);
+ for(const candidate of candidates){
+  if(usedArea>=coverageLimit)break;
+  const f=candidate.f,face=faceClimate[f],fp=face.p,fn=face.n;
+  const first=f*9;
+  // 3 vertices per stone face: offset only 1 cm along its OWN normal, so the
+  // carpet follows irregular rock contours without floating above crevices.
+  const h=.0095;
+  const ncol=palette[((Math.imul(f+1,1664525)^(r.seed|0))>>>0)%palette.length];
+  const colour=ncol||palette[1];
+  const variation=.89+.08*Math.sin(fp[0]*16.1+fp[1]*7.2+fp[2]*12.3);
+  for(let j=0;j<3;j++){
+   const k=first+j*3;
+   xyz.push(pData[k]+fn[0]*h,pData[k+1]+fn[1]*h,pData[k+2]+fn[2]*h);
+   normals.push(fn[0],fn[1],fn[2]);
+   rgb.push(colour.r*variation,colour.g*variation,colour.b*variation);
+  }
+  usedArea+=candidate.area;
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute("position",new THREE.BufferAttribute(new Float32Array(xyz),3));
+ geometry.setAttribute("normal",new THREE.BufferAttribute(new Float32Array(normals),3));
+ geometry.setAttribute("color",new THREE.BufferAttribute(new Float32Array(rgb),3));
+ if(mossCarpet.geometry)mossCarpet.geometry.dispose();
+ mossCarpet.geometry=geometry;
+ mossCarpet.visible=envMode==="off"&&xyz.length>0;
+ mossCoverage=surfaceSum?Math.round(usedArea/surfaceSum*1000)/10:0;
+ mossRenderedDay=Math.floor((at-r.start)/DAY);
+ mossCarpetRock=r;
+ return mossCoverage;
+}
 function waterImpact(r,spotPoints,at=Date.now()){
  if(!r||r.tmp||!spotPoints.length)return false;
  r.eco=r.eco||{};r.eco.waterings=r.eco.waterings||[];
@@ -682,6 +823,7 @@ function waterImpact(r,spotPoints,at=Date.now()){
  return true;
 }
 function build(r){
+ mossCarpet=null;mossCarpetRock=null;mossCoverage=0;mossRenderedDay=-1;
  rockColorTween=null;
  clearForecast();crit.forEach(c=>c.o.parent&&c.o.parent.remove(c.o));crit=[];if(pivot)sc.remove(pivot);if(tray)sc.remove(tray);
  const T=(t=>({...t,sc:[t.sc[0]*(r.w||1),t.sc[1]*(r.h||1),t.sc[2]*(r.w||1)],a:t.a*(r.ro||1)}))(ROCKS.find(t=>t.id===r.type)),rnd=mul(r.seed),ph=[0,0,0,0,0,0].map(()=>rnd()*6.28),g=new THREE.IcosahedronGeometry(1,14),CUT=[0,0,0,0,0].map(()=>({n:new THREE.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),d:.8+rnd()*.12})),P=g.attributes.position,v=new THREE.Vector3();
@@ -705,7 +847,7 @@ function build(r){
   updateWet(r);
  rockMinY=g.boundingBox.min.y;rockRad=Math.max(T.sc[0],T.sc[2])*1.3+.2;replaceTray(r,rockRad);
  pivot.updateMatrixWorld(true);let ch=0;const vv=new THREE.Vector3();
- r.plants.forEach(p=>{if(!p.v){vv.fromArray(p.p);if(vv.lengthSq()>1e-6){vv.normalize();ray.set(vv.clone().multiplyScalar(6),vv.clone().negate());const h=ray.intersectObject(rockMesh)[0];if(h){const pt=h.point.clone().addScaledVector(h.face.normal,-.01);p.p=pt.toArray().map(x=>+x.toFixed(3));p.n=h.face.normal.toArray().map(x=>+x.toFixed(3));ch=1}}p.v=2}addPlant(p)});if(ch&&!r.tmp)save();(r.auto||[]).forEach(addPlant);evolve(r);addBrushPreview()}
+ r.plants.forEach(p=>{if(!p.v){vv.fromArray(p.p);if(vv.lengthSq()>1e-6){vv.normalize();ray.set(vv.clone().multiplyScalar(6),vv.clone().negate());const h=ray.intersectObject(rockMesh)[0];if(h){const pt=h.point.clone().addScaledVector(h.face.normal,-.01);p.p=pt.toArray().map(x=>+x.toFixed(3));p.n=h.face.normal.toArray().map(x=>+x.toFixed(3));ch=1}}p.v=2}addPlant(p)});if(ch&&!r.tmp)save();(r.auto||[]).forEach(addPlant);evolve(r);updateMossCarpet(r);addBrushPreview()}
 // All display bases share the same contact height, so they can be swapped without moving the stone.
 function replaceTray(r,rad=rockRad){
  if(tray&&tray.parent)tray.parent.remove(tray);
@@ -865,7 +1007,7 @@ function updateSunYaw(value){
  V.sunYaw=next;
  if(delta){pivot.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(UP,delta*Math.PI/180));
   for(const f of faceClimate)f.occluded=null;
-  lastWet=-1;updateWet(V)
+  lastWet=-1;updateWet(V);updateMossCarpet(V)
  }
  const slider=$("sunangle"),out=$("sunangletext");if(slider)slider.value=String(next);if(out)out.textContent=next+"°";
 }
@@ -889,7 +1031,7 @@ function toggleSunMode(force){
  ui();
 }
 function setEnvMode(next){
- envMode=next;
+ envMode=next;if(mossCarpet)mossCarpet.visible=next==="off"&&mossCarpet.geometry.attributes.position.count>0;
  const legend=$("envlegend"),btn=$("conditionstoggle");
  legend.hidden=next==="off";
  if(next==="moisture")legend.textContent="Moisture map · teal = wetter · exposed stone = drier";
@@ -920,12 +1062,16 @@ function seedFrom(parent,kind,born=Date.now(),origin="wild",radius=.30,rng=Math.
  if(point.y<rockMinY+.10)return null;
  const climate=conditionsAt(V,point,n,born,faceIndex);
  if(rng()>plantSuitability(kind,climate))return null;
- const proximity=kind==="moss"?.105:kind==="grass"?.125:kind==="mush"?.14:.18,minSq=proximity*proximity;
+ // The previous fixed .105 exclusion around *every* moss tuft created a large
+ // invisible no-growth zone around densely painted detail-brush strokes.
+ // Account for tuft size so small planted moss does not block a whole region.
+ const proximity=kind==="moss"?.074:kind==="grass"?.11:kind==="mush"?.12:.16;
  const old=V.plants.concat(auto);
  for(const p of old){
   if(p.k!==kind||(p.born&&p.born>born)||(p.born&&p.life&&p.born+p.life*DAY<born))continue;
   const d=p.p,dx=d[0]-point.x,dy=d[1]-point.y,dz=d[2]-point.z;
-  if(dx*dx+dy*dy+dz*dz<minSq)return null
+  const spacing=kind==="moss"?proximity*clamp(.38+.62*(Number(p.s)||1),.59,1.12):proximity;
+  if(dx*dx+dy*dy+dz*dz<spacing*spacing)return null
  }
  point.addScaledVector(n,-.009);
  const p={v:2,k:kind,p:point.toArray().map(x=>+x.toFixed(3)),n:n.toArray().map(x=>+x.toFixed(3)),s:+(.85+rng()*.35).toFixed(2),r:rng()*1e9|0,born,origin};
@@ -943,22 +1089,31 @@ function logEvent(r,what,when=Date.now()){
 // Exactly one spread simulation powers both real elapsed days and the optional future preview.
 function simulateDays(r,start,target,autoPool,predicting=false){
  let changed=false;
+ const paintedCount={};
+ for(const p of r.plants)paintedCount[p.k]=(paintedCount[p.k]||0)+1;
  for(let day=start+1;day<=target;day++){
   const rng=mul((r.seed||39425)^Math.imul(day,1654983)),now=r.start+day*DAY;
   const parents=r.plants.concat(autoPool).filter(p=>!isArrangement(p)&&(!p.born||p.born<=now)&&(!p.life||!p.born||p.born+p.life*DAY>=now));
   if(!parents.length)continue;
   // Growth is no longer a guaranteed daily quota: local conditions decide whether seeds take.
-  const daily=Math.min(16,6+Math.floor(day/7));let successful=0;
-  for(let attempts=0;successful<daily&&attempts<daily*7&&autoPool.length<MAXAUTO;attempts++){
+  const daily=Math.min(14,5+Math.floor(day/6));let successful=0;
+  // Allow more attempts for already dense rocks: unsuccessful candidates do not
+  // imply growth should stop when other faces of the rock remain exposed.
+  const attemptsLimit=daily*9+Math.min(70,Math.floor(r.plants.length/20));
+  for(let attempts=0;successful<daily&&attempts<attemptsLimit&&autoPool.length<MAXAUTO;attempts++){
    const parent=parents[Math.floor(rng()*parents.length)];if(!parent)continue;
    let kind=parent.k==="bonsai"?"moss":parent.k;
    if(kind==="moss"&&rng()<.012)kind="mush";
    if((kind==="pink"||kind==="yellow")&&rng()>.65)continue;
-   const limit=({moss:275,grass:92,pink:74,yellow:74,mush:46}[kind]||40);
+   const limit=({moss:410,grass:110,pink:86,yellow:86,mush:58}[kind]||40);
    if(autoPool.filter(p=>p.k===kind&&(!p.life||!p.born||p.born+p.life*DAY>=now)).length>=limit)continue;
    const weather=nearbyWeather(r,now),breezy=weather.some(e=>e.kind==="breeze");
-   const travel=clamp((kind==="moss"?.17:kind==="mush"?.20:kind==="grass"?.28:.34)+(breezy?.31:0),0,.76);
-   const child=seedFrom(parent,kind,now+(rng()-.5)*DAY,predicting?"forecast":"wild",kind==="moss"?.40:.48,rng,travel,predicting?autoPool:null);
+   // Dense hand-painted tracks crowd out close-range spores. Favor new,
+   // exposed faces in that situation; sparse gardens still spread locally.
+   const paintedKind=paintedCount[kind]||0;
+   const colonisation=clamp((paintedKind-50)/1300,0,.67);
+   const travel=clamp((kind==="moss"?.17:kind==="mush"?.20:kind==="grass"?.28:.34)+colonisation+(breezy?.18:0),0,.91);
+   const child=seedFrom(parent,kind,now-(.10+.80*rng())*DAY,predicting?"forecast":"wild",kind==="moss"?.40:.48,rng,travel,predicting?autoPool:null);
    if(child){parents.push(child);successful++;changed=true}
   }
   if(!predicting&&day%7===0&&successful>0)logEvent(r,"Fresh growth spread into new parts of the rock.",now)
@@ -1016,9 +1171,12 @@ function updateTimelineDay(day){
  if(selected>today)ensureForecast(selected);
  forecastViewing=selected>today;
  scrub=selected/GROW;
- refreshPlants();lastWet=-1;updateWet(V);
- const count=V.plants.concat(V.auto||[],forecast?forecast.plants:[]).filter(p=>p.k==="moss"&&(!p.born||p.born<=viewTime())&&(!p.life||!p.born||viewTime()<=p.born+p.life*DAY)).length;
- const el=$("sd");if(el)el.textContent=`Day ${selected} · ${selected>today?"Future preview":selected===today?"Today":"History"} · ${count} moss clumps`;
+ refreshPlants();updateMossCarpet(V);lastWet=-1;updateWet(V);
+ const visibleMoss=V.plants.concat(V.auto||[],forecast?forecast.plants:[]).filter(p=>p.k==="moss"&&(!p.born||p.born<=viewTime())&&(!p.life||!p.born||viewTime()<=p.born+p.life*DAY));
+ const count=visibleMoss.length;
+ const avgSpread=count?visibleMoss.reduce((sum,p)=>sum+mossFootprint(p),0)/count:1;
+ const growthHint=avgSpread>1.015?` · tufts +${Math.round((avgSpread-1)*100)}% wider`:"";
+ const el=$("sd");if(el)el.textContent=`Day ${selected} · ${selected>today?"Future preview":selected===today?"Today":"History"} · ${mossPhase(selected)} · ${mossCoverage.toFixed(1)}% moss carpet · ${count} tufts${growthHint}`;
  const desc=$("forecastnote");if(desc)desc.hidden=selected<=today;
 }
 
@@ -1076,7 +1234,7 @@ cv.onpointerup=cv.onpointercancel=()=>{
  if(drag&&tool!=="hand"&&editable()){
   const h=hist[hist.length-1];if(h&&JSON.stringify(h.p)===JSON.stringify(V.plants)&&JSON.stringify(h.a)===JSON.stringify(V.auto||[]))hist.pop()
  }
- if(drag&&V&&!V.tmp)save();drag=null;ui()
+ if(drag&&V&&!V.tmp){save();if(tool!=="hand"&&tool!=="arrange")updateMossCarpet(V)}drag=null;ui()
 };
 cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.min(1.7,Math.max(.5,zoom+e.deltaY*.001));rs()},{passive:false});
 let pinch=null;cv.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoom=Math.min(1.7,Math.max(.5,zoom*pinch/d));pinch=d;rs()}},{passive:true});cv.addEventListener("touchend",()=>pinch=null);
@@ -1141,7 +1299,7 @@ function snail(list,ld){const o=ld?mkLady():mkSnail(),UPV=new THREE.Vector3(0,1,
  crit.push(c)}
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;cm.r=M(0xd8352a);
 const snap=()=>({p:JSON.parse(JSON.stringify(V.plants)),a:JSON.parse(JSON.stringify(V.auto||[]))});
-function restore(h){clearForecast();selectLayer(null);V.plants=h.p;V.auto=h.a;V.na=h.a.length;pivot.children.filter(g=>g.userData.p).forEach(g=>pivot.remove(g));V.plants.forEach(addPlant);V.auto.forEach(addPlant);save();ui()}
+function restore(h){clearForecast();selectLayer(null);V.plants=h.p;V.auto=h.a;V.na=h.a.length;pivot.children.filter(g=>g.userData.p).forEach(g=>pivot.remove(g));V.plants.forEach(addPlant);V.auto.forEach(addPlant);updateMossCarpet(V);save();ui()}
 function undo(){if(!hist.length||!editable())return;redo.push(snap());restore(hist.pop())}
 function redoIt(){if(!redo.length||!editable())return;hist.push(snap());restore(redo.pop())}
 function scatter(h){
@@ -1370,7 +1528,9 @@ function tick(){
   // Keep the shared vegetation material neutral: recolouring every plant at once
   // when watering caused an abrupt green flash on heavily planted rocks.
   VM.color.setHex(0xffffff);
-  evolve(V);pivot.children.forEach(g=>g.userData.p&&fit(g));updateWet(V)
+  evolve(V);pivot.children.forEach(g=>g.userData.p&&fit(g));
+  if(mossCarpetRock!==V||mossRenderedDay!==Math.floor((Date.now()-V.start)/DAY))updateMossCarpet(V);
+  updateWet(V)
  }
  ui()
 }
@@ -1390,13 +1550,13 @@ function adopt(){
   ray.set(v.clone().multiplyScalar(5),v.clone().negate());const h=ray.intersectObject(rockMesh)[0];if(h){tool=k;place(h)}
  }
  logEvent(r,"You adopted "+name+" and planted the first "+PL[k][1].toLowerCase()+".",now);
- tool="hand";save();ui();
+ tool="hand";updateMossCarpet(r);save();ui();
  if(!S.seen){S.seen=1;save();openM(`<h2>Welcome to your little world</h2><p>Choose a plant and brush it onto the stone. The glowing circle shows your brush footprint. Plants spread gradually, and insects sometimes carry pollen or spores.</p><p><b>Rotate:</b> choose Turn and drag. <b>Water:</b> press and hold on the rock. After day 30, you can still tend it on the shelf.</p><div class="row"><button class="pri" data-a="close">Start gardening</button></div>`)}
  else{closeM();toast(name+" is yours")}
 }
 // ---------- modals ----------
 function openM(h,closable=true,builder=false){const m=$("modal");m.hidden=false;m.classList.toggle("builder",builder);document.body.classList.toggle("builder",builder);m.innerHTML=(closable?`<button id="x" data-a="close">✕</button>`:"")+h;if(builder)requestAnimationFrame(layoutBuilder)}
-function closeM(){clearForecast();$("modal").hidden=true;$("modal").classList.remove("builder");document.body.classList.remove("builder");if(scrub!==null){scrub=null;if(pivot)pivot.children.forEach(g=>g.userData.p&&fit(g));lastWet=-1;updateWet(V)}}
+function closeM(){clearForecast();$("modal").hidden=true;$("modal").classList.remove("builder");document.body.classList.remove("builder");if(scrub!==null){scrub=null;if(pivot)pivot.children.forEach(g=>g.userData.p&&fit(g));if(V&&!V.tmp&&pivot)updateMossCarpet(V);lastWet=-1;updateWet(V)}}
 // Preview and adoption use the same seed, so the stone never changes when you adopt it.
 function setRockSeed(seed){
  if(!V||!V.tmp||!Number.isSafeInteger(seed)||seed<1||seed>4294967295)return false;
@@ -1436,7 +1596,7 @@ function settings(){
  <div class="row"><button data-a="data">Export / import collection</button><button data-a="help">How to play</button></div>
  <p class="hint">Tip: use M for moss, G for grass, F for flowers, A for Arrange, H for rotate and Ctrl+Z to undo.</p>`)
 }
-function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate:</b> Select Turn and drag to inspect without affecting the ecosystem. Select Sun to turn the rock toward the visible sun and influence future growth. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Arrange / ikebana:</b> Select Arrange and open Add to place Branches, Reeds or Blossoms, or use Layers to select any manually planted or naturally grown element. Hide, lock, name, reorder and select individual layers. The Edit tab changes size, rotation, lean, curve and foliage; Height scales the whole arrangement proportionally. Drag a selected unlocked piece over the rock to move it. Use the Three-line study as a starting point. Arranged pieces do not self-propagate. A opens Arrange mode.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
+function help(){openM(`<h2>How your rock grows</h2><p><b>Paint:</b> Choose moss, grass, a flower or mushrooms. Hover over the rock to see your brush footprint. Adjust the brush size with the slider. The new Detail setting paints a single tiny tuft for careful edges.</p><p><b>Rotate:</b> Select Turn and drag to inspect without affecting the ecosystem. Select Sun to turn the rock toward the visible sun and influence future growth. Scroll or pinch to zoom. Erase removes plants. Undo and redo are beside the tools.</p><p><b>Water:</b> Hold or drag on a chosen part of the stone. That area gets wetter for roughly a day or two; sheltered crevices retain moisture longer. You can disable the visible wet sheen in Settings without affecting growth.</p><p><b>Conditions:</b> Use the Conditions button to show moisture and sunlight maps. These are normally hidden and do not run as animations.</p><p><b>Wait and discover:</b> Moss first forms tufts, then creeps over the stone as a thin carpet. From day 1 to 30 its patches widen and merge, while dry, sunny parts remain exposed. Moss prefers damp crevices, flowers prefer bright places, and mushrooms prefer wet shade. Brief mist, sunshine and breezes affect small areas only occasionally. Bees carry pollen and snails carry spores.</p><p><b>Sound:</b> Settings has a volume slider and a Test sound button. Sounds are occasional and linked to actions, not a looping soundtrack.</p><p><b>Arrange / ikebana:</b> Select Arrange and open Add to place Branches, Reeds or Blossoms, or use Layers to select any manually planted or naturally grown element. Hide, lock, name, reorder and select individual layers. The Edit tab changes size, rotation, lean, curve and foliage; Height scales the whole arrangement proportionally. Drag a selected unlocked piece over the rock to move it. Use the Three-line study as a starting point. Arranged pieces do not self-propagate. A opens Arrange mode.</p><p><b>Bonsai:</b> Grow up to three miniature trees on upward-facing patches; bonsai do not reproduce on their own.</p><p><b>Display base:</b> Choose ceramic, terracotta, slate, timber or a water bowl during adoption, or change it in Settings.</p><p><b>Keep your garden:</b> After day 30, the rock becomes mature. Put it on the shelf; it keeps changing, and you can still paint and water it.</p><div class="row"><button class="pri" data-a="close">Got it</button></div>`)}
 function journal(){
  if(!V||V.tmp)return;const r=V,events=(r.eco&&r.eco.events||[]),days=Math.max(1,Math.floor((Date.now()-r.start)/DAY)+1),natural=(r.auto||[]).filter(p=>p.born).length;
  const rows=events.length?events.map(e=>`<div class="journalentry"><time>Day ${Math.max(1,Math.floor((e.at-r.start)/DAY)+1)}</time><span>${esc(e.what)}</span></div>`).join(""):`<p>New events will appear as your rock grows.</p>`;
@@ -1446,9 +1606,9 @@ function captureAt(day){
  if(!V||V.tmp||!pivot)return "";
  const was=scrub,oldPreview=preview&&preview.visible,oldArrMarker=arrangeMarker&&arrangeMarker.visible,vis=crit.map(c=>c.o.visible);
  if(preview)preview.visible=false;if(arrangeMarker)arrangeMarker.visible=false;crit.forEach(c=>c.o.visible=false);
- scrub=(day-1)/GROW;pivot.children.forEach(g=>g.userData.p&&fit(g));lastWet=-1;updateWet(V);R.render(sc,cam);
+ scrub=day/GROW;pivot.children.forEach(g=>g.userData.p&&fit(g));updateMossCarpet(V);lastWet=-1;updateWet(V);R.render(sc,cam);
  const img=cv.toDataURL("image/webp",.82);
- scrub=was;pivot.children.forEach(g=>g.userData.p&&fit(g));lastWet=-1;updateWet(V);
+ scrub=was;pivot.children.forEach(g=>g.userData.p&&fit(g));updateMossCarpet(V);lastWet=-1;updateWet(V);
  crit.forEach((c,i)=>c.o.visible=vis[i]);if(preview)preview.visible=oldPreview;if(arrangeMarker)arrangeMarker.visible=oldArrMarker;R.render(sc,cam);return img
 }
 function compare(){
@@ -1517,7 +1677,7 @@ document.addEventListener("click",e=>{
  else if(a==="tl"){
   if(!V||V.tmp)return;
   const today=todayNumber(V),max=Math.max(GROW,today),dd=Math.min(max,today);
-  openM(`<h2>Growth timeline</h2><p>Explore your garden's history or move forward to preview how moss might cover the rock. Close this panel to return to your real garden.</p><input type="range" id="sl" min="1" max="${max}" value="${dd}" style="width:100%" aria-label="Growth day"><div id="sd" aria-live="polite">Day ${dd}</div><p id="forecastnote" class="hint" hidden>Future preview only. These plants aren't saved or added to your living rock. Each day shows its end-of-day growth; actual growth depends on time and care.</p><div class="row"><button data-a="compare">Compare day 1 and today</button></div>`);
+  openM(`<h2>Growth timeline</h2><p>Explore how small moss patches expand into connected carpets across all 30 days. Future growth is only a preview. Close this panel to return to your real garden.</p><input type="range" id="sl" min="1" max="${max}" value="${dd}" style="width:100%" aria-label="Growth day"><div id="sd" aria-live="polite">Day ${dd}</div><p id="forecastnote" class="hint" hidden>Future preview only. These plants aren't saved or added to your living rock. Each day shows its end-of-day growth; actual growth depends on time and care.</p><div class="row"><button data-a="compare">Compare day 1 and today</button></div>`);
   updateTimelineDay(dd)
  }
  else if(a==="compare")compare();else if(a==="journal")journal();else if(a==="settings")settings();else if(a==="help")help();
@@ -1579,7 +1739,7 @@ document.addEventListener("change",e=>{
  if(e.target.id==="weather-current"&&V&&!dead(V)){
   V.weatherOff=!e.target.checked;
   // Stop snowfall/petals immediately, not after their animation finishes.
-  clearSeasonalParticles();save();lastWet=-1;updateWet(V);ui()
+  clearSeasonalParticles();save();lastWet=-1;updateWet(V);updateMossCarpet(V);ui()
  }
 });
 document.addEventListener("input",e=>{
